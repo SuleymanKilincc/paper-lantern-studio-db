@@ -1,0 +1,73 @@
+# Paper Lantern Studio — 30 Günde Veritabanı
+
+> 🇬🇧 [English](README.md)
+
+PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığını**, küçük bir oyun stüdyosunun veritabanını gün gün büyüterek öğren.
+
+- **Önce teori ve mantık.** Her gün stüdyonun hikâyesinden bir parça anlatır, arkasındaki fikri açıklar ve ancak ondan sonra gereken kadar SQL gösterir.
+- **Sıfırdan.** Önceden veritabanı bilgisi gerekmez.
+- **İsteğe bağlı meydan okumalar.** Her gün, kod pratiği yapmak isteyenler için bir *Meydan okuma* bölümüyle biter.
+- **Tarayıcında gerçek SQL çalıştır.** Eşlik eden web sitesi PostgreSQL'i sayfanın içinde çalıştırır, hiçbir şey kurmana gerek yok: **[database.suleymankilinc.com](https://database.suleymankilinc.com)** *(yakında)*.
+
+## 📅 Günler
+
+| Gün | Konu | Ne öğreneceksin |
+|----:|------|-----------------|
+| 0 | [Veritabanı nedir?](days/day00-what-is-a-database/README.tr.md) | Büyük resim: bu kurs nedir, 30 gün sonra nerede olacaksın, veri ile enformasyon farkı, veritabanları neden var |
+| 1 | [İlk tablon](days/day01-your-first-table/README.tr.md) | Satırlar, sütunlar ve değerler; şema ile veri; tabloyu sütun sütun büyütmek; sütun ve satır seçmek |
+
+Yeni günler yolda; plan için [yol haritasına](ROADMAP.md), karakterler için [kadroya](CAST.md) bak (İngilizce).
+
+**Ek:** [A — Kendi bilgisayarında PostgreSQL (Docker)](appendix/a-docker/README.tr.md)
+
+Her gün [`days/`](days/) altında kendi klasöründe durur:
+
+```
+days/day01-your-first-table/
+├── README.md        ders (İngilizce)
+├── README.tr.md     ders (Türkçe)
+├── day.json         başlık, özet, kavramlar ve SQL adımlarının listesi; web sitesi kullanır
+├── 01_*.sql …       SQL adımları, sırayla
+└── *.svg            görseller (web/scripts/make-diagrams.mjs üretir)
+```
+
+## 💻 Kendi bilgisayarında çalıştır
+
+Kursu takip etmek için web sitesi yeterli. Kendi PostgreSQL sunucunu istersen (Docker'a yeni misin? önce [Ek A](appendix/a-docker/README.tr.md)'yı oku):
+
+1. [Docker Desktop](https://www.docker.com/products/docker-desktop/) kur.
+2. `.env.example` dosyasını `.env` olarak kopyala ve kendi parolanı yaz.
+3. Sunucuyu başlat (PostgreSQL 5433 portunda, pgAdmin http://localhost:5051 adresinde):
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Bir günün SQL dosyalarını sırayla çalıştır. Bash / Git Bash:
+
+   ```bash
+   docker exec -i company-postgres psql -U company_user -d company_db < days/day01-your-first-table/01_create_departments.sql
+   ```
+
+   PowerShell (`<` yönlendirmesi yoktur):
+
+   ```powershell
+   Get-Content days/day01-your-first-table/01_create_departments.sql | docker exec -i company-postgres psql -U company_user -d company_db
+   ```
+
+5. Keşfetmek için etkileşimli bir SQL ekranı aç:
+
+   ```bash
+   docker exec -it company-postgres psql -U company_user -d company_db
+   ```
+
+## 🌐 Web sitesi
+
+Site [`web/`](web/) klasöründe (Vite + React + TypeScript + Tailwind; tarayıcıda PostgreSQL için [PGlite](https://pglite.dev)).
+Dersleri doğrudan `days/` ve `appendix/` klasörlerinden okur; metin tek bir yerde yazılır. Bir dersteki kod bloğu dosyasıyla artık eşleşmezse derleme durur.
+
+```bash
+cd web
+npm install
+npm run dev
+```

@@ -1,31 +1,73 @@
-# Paper Lantern Studio - Database Journey
+# Paper Lantern Studio — Learn Databases in 30 Days
 
-A small game-studio simulation used to learn PostgreSQL step by step.
-The studio starts with three founders and grows phase by phase.
-Each phase adds or reshapes tables.
+> 🇹🇷 [Türkçe](README.tr.md)
 
-## Run it
+Learn PostgreSQL and, more importantly, **why databases are designed the way they are** — by growing the database of a small game studio, one day at a time.
 
-1. Copy `.env.example` to `.env` and set your own password.
-2. Start the server: `docker compose up -d`
-3. Apply a phase: `docker exec -i company-postgres psql -U company_user -d company_db < phase1/01_create_employees.sql`
+- **Theory and reasoning first.** Every day tells part of the studio's story, explains the idea behind it, and only then shows the SQL that is needed.
+- **From zero.** No prior database knowledge is assumed.
+- **Optional challenges.** Each day ends with a *Challenge* section for anyone who wants hands-on coding practice.
+- **Run real SQL in your browser.** The companion website runs PostgreSQL inside the page, so you need nothing installed: **[database.suleymankilinc.com](https://database.suleymankilinc.com)** *(coming soon)*.
 
-## Phases
+## 📅 Days
 
-- **Phase 1 - Founding:** a single `employees` table with three founders.
-- **Phase 2 - Jobs:** job titles move out of `employees` into a `jobs` table, linked by a foreign key.
+| Day | Topic | What you learn |
+|----:|-------|----------------|
+| 0 | [What is a database?](days/day00-what-is-a-database/README.md) | The big picture: what this course is, where you will be after 30 days, data vs information, why databases exist |
+| 1 | [Your first table](days/day01-your-first-table/README.md) | Rows, columns and values; schema vs data; growing a table column by column; choosing columns and rows |
 
-```mermaid
-erDiagram
-    JOBS ||--o{ EMPLOYEES : "assigned to"
-    JOBS {
-        int job_id PK
-        string job_title UK
-    }
-    EMPLOYEES {
-        int employee_id PK
-        string full_name
-        date hire_date
-        int job_id FK
-    }
+More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
+
+**Appendix:** [A — PostgreSQL on your computer (Docker)](appendix/a-docker/README.md)
+
+Each day lives in its own folder under [`days/`](days/):
+
+```
+days/day01-your-first-table/
+├── README.md        the lesson (English)
+├── README.tr.md     the lesson (Turkish)
+├── day.json         title, summary, concepts and the list of SQL steps, used by the website
+├── 01_*.sql …       the SQL steps, in order
+└── *.svg            diagrams (made by web/scripts/make-diagrams.mjs)
+```
+
+## 💻 Run it on your computer
+
+The website is enough to follow the course. If you prefer your own PostgreSQL server (new to Docker? read [Appendix A](appendix/a-docker/README.md) first):
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+2. Copy `.env.example` to `.env` and choose your own password.
+3. Start the server (PostgreSQL on port 5433, pgAdmin on http://localhost:5051):
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Run a day's SQL files in order. Bash / Git Bash:
+
+   ```bash
+   docker exec -i company-postgres psql -U company_user -d company_db < days/day01-your-first-table/01_create_departments.sql
+   ```
+
+   PowerShell (it has no `<` redirection):
+
+   ```powershell
+   Get-Content days/day01-your-first-table/01_create_departments.sql | docker exec -i company-postgres psql -U company_user -d company_db
+   ```
+
+5. Open an interactive SQL prompt to explore:
+
+   ```bash
+   docker exec -it company-postgres psql -U company_user -d company_db
+   ```
+
+## 🌐 The website
+
+The site lives in [`web/`](web/) (Vite + React + TypeScript + Tailwind, PostgreSQL in the browser via [PGlite](https://pglite.dev)).
+It reads the lessons straight from `days/` and `appendix/`, so the text is written only once; the build fails if a code block in a lesson no longer matches its file.
+
+```bash
+cd web
+npm install
+npm run dev
 ```

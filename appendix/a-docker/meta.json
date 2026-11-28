@@ -1,0 +1,11 @@
+{
+  "id": "a",
+  "title": {
+    "en": "Appendix A — PostgreSQL on your computer (Docker)",
+    "tr": "Ek A — Kendi bilgisayarında PostgreSQL (Docker)"
+  },
+  "summary": {
+    "en": "Optional. What Docker is, the four words you need (image, container, volume, port), and every command this course uses.",
+    "tr": "İsteğe bağlı. Docker nedir, gereken dört kelime (imaj, konteyner, volume, port) ve bu kursun kullandığı her komut."
+  }
+}

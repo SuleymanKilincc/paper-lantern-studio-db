@@ -1,0 +1,17 @@
+{
+  "day": 0,
+  "week": 0,
+  "title": {
+    "en": "What is a database?",
+    "tr": "Veritabanı nedir?"
+  },
+  "summary": {
+    "en": "The big picture before any code: what this course is, where you will be after 30 days, data vs information, and why the world runs on databases.",
+    "tr": "Koddan önce büyük resim: bu kurs nedir, 30 gün sonra nerede olacaksın, veri ile enformasyon farkı ve dünya neden veritabanlarıyla dönüyor."
+  },
+  "concepts": {
+    "en": ["data", "information", "database", "DBMS", "SQL", "relational model"],
+    "tr": ["veri", "enformasyon", "veritabanı", "VTYS", "SQL", "ilişkisel model"]
+  },
+  "sql": []
+}

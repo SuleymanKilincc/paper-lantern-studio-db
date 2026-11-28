@@ -1,0 +1,26 @@
+{
+  "day": 1,
+  "week": 1,
+  "title": {
+    "en": "Your first table",
+    "tr": "İlk tablon"
+  },
+  "summary": {
+    "en": "Turn a whiteboard into a table, one column at a time: rows, columns and values, schema vs data, and asking for only the columns or rows you need.",
+    "tr": "Bir beyaz tahtayı sütun sütun tabloya çevir: satırlar, sütunlar ve değerler, şema ile veri farkı ve yalnızca istediğin sütunları ya da satırları sormak."
+  },
+  "concepts": {
+    "en": ["table / relation", "row / record", "column / attribute", "value / cell", "schema vs data", "CREATE TABLE", "INSERT", "ALTER TABLE", "SELECT", "WHERE"],
+    "tr": ["tablo / ilişki", "satır / kayıt", "sütun / nitelik", "değer / hücre", "şema ve veri", "CREATE TABLE", "INSERT", "ALTER TABLE", "SELECT", "WHERE"]
+  },
+  "sql": [
+    "01_create_departments.sql",
+    "02_add_departments.sql",
+    "03_look_at_departments.sql",
+    "04_add_floor_column.sql",
+    "05_fill_floors.sql",
+    "06_one_column.sql",
+    "07_choose_columns.sql",
+    "08_choose_rows.sql"
+  ]
+}
