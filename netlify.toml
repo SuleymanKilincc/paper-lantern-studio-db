@@ -1,0 +1,14 @@
+# Netlify builds the site from web/. It reads the lessons from ../days during the build.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Every path (e.g. /day/1) is served by the single-page app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
