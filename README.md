@@ -7,7 +7,7 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 - **Theory and reasoning first.** Every day tells part of the studio's story, explains the idea behind it, and only then shows the SQL that is needed.
 - **From zero.** No prior database knowledge is assumed.
 - **Optional challenges.** Each day ends with a *Challenge* section for anyone who wants hands-on coding practice.
-- **Run real SQL in your browser.** The companion website runs PostgreSQL inside the page, so you need nothing installed: **[database.suleymankilinc.com](https://database.suleymankilinc.com)** *(coming soon)*.
+- **Run real SQL in your browser.** The companion website runs PostgreSQL inside the page, so you need nothing installed: **[database.suleymankilinc.com](https://database.suleymankilinc.com)**.
 
 ## 📅 Days
 

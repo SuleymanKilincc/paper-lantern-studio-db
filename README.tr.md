@@ -7,7 +7,7 @@ PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığı
 - **Önce teori ve mantık.** Her gün stüdyonun hikâyesinden bir parça anlatır, arkasındaki fikri açıklar ve ancak ondan sonra gereken kadar SQL gösterir.
 - **Sıfırdan.** Önceden veritabanı bilgisi gerekmez.
 - **İsteğe bağlı meydan okumalar.** Her gün, kod pratiği yapmak isteyenler için bir *Meydan okuma* bölümüyle biter.
-- **Tarayıcında gerçek SQL çalıştır.** Eşlik eden web sitesi PostgreSQL'i sayfanın içinde çalıştırır, hiçbir şey kurmana gerek yok: **[database.suleymankilinc.com](https://database.suleymankilinc.com)** *(yakında)*.
+- **Tarayıcında gerçek SQL çalıştır.** Eşlik eden web sitesi PostgreSQL'i sayfanın içinde çalıştırır, hiçbir şey kurmana gerek yok: **[database.suleymankilinc.com](https://database.suleymankilinc.com)**.
 
 ## 📅 Günler
 
