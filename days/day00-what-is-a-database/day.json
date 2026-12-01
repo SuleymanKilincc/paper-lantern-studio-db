@@ -10,8 +10,111 @@
     "tr": "Koddan önce büyük resim: bu kurs nedir, 30 gün sonra nerede olacaksın, veri ile enformasyon farkı ve dünya neden veritabanlarıyla dönüyor."
   },
   "concepts": {
-    "en": ["data", "information", "database", "DBMS", "SQL", "relational model"],
-    "tr": ["veri", "enformasyon", "veritabanı", "VTYS", "SQL", "ilişkisel model"]
+    "en": [
+      "data",
+      "information",
+      "database",
+      "DBMS",
+      "SQL",
+      "relational model"
+    ],
+    "tr": [
+      "veri",
+      "enformasyon",
+      "veritabanı",
+      "VTYS",
+      "SQL",
+      "ilişkisel model"
+    ]
   },
-  "sql": []
+  "sql": [],
+  "quiz": [
+    {
+      "question": {
+        "en": "A cell in a spreadsheet says 2026-11-02. What turns this data into information?",
+        "tr": "Excel'deki bir hücrede 2026-11-02 yazıyor. Bu veriyi enformasyona ne çevirir?"
+      },
+      "options": [
+        {
+          "en": "A bigger font",
+          "tr": "Daha büyük bir yazı tipi"
+        },
+        {
+          "en": "Knowing whose date it is and what happened on it",
+          "tr": "Tarihin kime ait olduğunu ve o gün ne olduğunu bilmek"
+        },
+        {
+          "en": "Saving it in a database",
+          "tr": "Onu bir veritabanına kaydetmek"
+        },
+        {
+          "en": "Nothing: a date is already information",
+          "tr": "Hiçbir şey: tarih zaten enformasyondur"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "On its own it is data. It becomes information with context: whose date it is and what happened on it — “Ayşe reached level 42 on 2026-11-02”.",
+        "tr": "Tek başına veridir. Bağlamla enformasyona dönüşür: tarihin kime ait olduğu ve o gün ne olduğu — “Ayşe 2026-11-02'de 42. seviyeye ulaştı”."
+      }
+    },
+    {
+      "question": {
+        "en": "In the library analogy, what is the DBMS (PostgreSQL)?",
+        "tr": "Kütüphane benzetmesinde VTYS (PostgreSQL) nedir?"
+      },
+      "options": [
+        {
+          "en": "The books",
+          "tr": "Kitaplar"
+        },
+        {
+          "en": "The shelves",
+          "tr": "Raflar"
+        },
+        {
+          "en": "The librarian",
+          "tr": "Kütüphaneci"
+        },
+        {
+          "en": "The library building",
+          "tr": "Kütüphane binası"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The librarian: you never walk into the storage room yourself. You ask, and the librarian keeps the shelves in order and stops two people from taking the same book.",
+        "tr": "Kütüphaneci: depoya kendin girmezsin. Sorarsın; o rafları düzenli tutar ve iki kişinin aynı kitabı almasını engeller."
+      }
+    },
+    {
+      "question": {
+        "en": "A server crashes in the middle of a payment. Which problem from the table is that?",
+        "tr": "Bir sunucu, bir ödemenin ortasında çöküyor. Tablodaki hangi sorun bu?"
+      },
+      "options": [
+        {
+          "en": "Bad data",
+          "tr": "Hatalı veri"
+        },
+        {
+          "en": "The computer dies mid-save",
+          "tr": "Kaydederken bilgisayar kapanır"
+        },
+        {
+          "en": "Millions of rows",
+          "tr": "Milyonlarca satır"
+        },
+        {
+          "en": "Who may see salaries?",
+          "tr": "Maaşları kim görebilir?"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "A crash in the middle of a payment can leave a half-finished change. A database makes changes all-or-nothing and recoverable — which is why Week 4 is about transactions.",
+        "tr": "Ödemenin ortasındaki bir çökme yarım kalmış bir değişiklik bırakabilir. Veritabanı değişiklikleri ya tamamen olur ya hiç olmaz ve kurtarılabilir yapar; 4. haftanın transaction'larla ilgili olmasının sebebi bu."
+      }
+    }
+  ]
 }

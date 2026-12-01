@@ -5,6 +5,7 @@ import rehypeRaw from 'rehype-raw'
 import { resolveLink, type Page } from '../content'
 import { Link } from '../router'
 import { characters } from '../characters'
+import { widgets } from '../widgets'
 import { Dialogue, type Line } from './Dialogue'
 import { SqlBlock } from './SqlBlock'
 
@@ -85,6 +86,13 @@ export function Lesson({ markdown, page }: { markdown: string; page: Page }) {
           img({ src = '', alt = '' }) {
             const url = page.images[src] ?? src
             return <img src={url} alt={alt} loading="lazy" className="lesson-figure" />
+          },
+          div({ children, ...props }) {
+            // <div data-widget="name"> wraps plain Markdown for GitHub; here it becomes the widget.
+            const name = (props as Record<string, unknown>)['data-widget']
+            const Widget = typeof name === 'string' ? widgets[name] : undefined
+            if (Widget) return <Widget page={page} />
+            return <div>{children}</div>
           },
           blockquote({ children }) {
             // A quote made only of "**Name:** text" lines is a conversation between studio people.

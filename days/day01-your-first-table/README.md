@@ -191,6 +191,8 @@ A whiteboard has the same weakness. We will fix it on Day 4 — try the challeng
 
 Answer each in one sentence before opening the answer.
 
+<div data-widget="quiz">
+
 <details>
 <summary>1. Is <code>floor</code> a row or a column? What about <code>Game Design, 1</code>?</summary>
 
@@ -208,6 +210,8 @@ The column was added after the rows existed, and nobody had told the database an
 
 The first chooses **columns** (all rows, one column). The second chooses **rows** (all columns, only the rows on floor 2).
 </details>
+
+</div>
 
 ---
 

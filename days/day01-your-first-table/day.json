@@ -10,8 +10,30 @@
     "tr": "Bir beyaz tahtayı sütun sütun tabloya çevir: satırlar, sütunlar ve değerler, şema ile veri farkı ve yalnızca istediğin sütunları ya da satırları sormak."
   },
   "concepts": {
-    "en": ["table / relation", "row / record", "column / attribute", "value / cell", "schema vs data", "CREATE TABLE", "INSERT", "ALTER TABLE", "SELECT", "WHERE"],
-    "tr": ["tablo / ilişki", "satır / kayıt", "sütun / nitelik", "değer / hücre", "şema ve veri", "CREATE TABLE", "INSERT", "ALTER TABLE", "SELECT", "WHERE"]
+    "en": [
+      "table / relation",
+      "row / record",
+      "column / attribute",
+      "value / cell",
+      "schema vs data",
+      "CREATE TABLE",
+      "INSERT",
+      "ALTER TABLE",
+      "SELECT",
+      "WHERE"
+    ],
+    "tr": [
+      "tablo / ilişki",
+      "satır / kayıt",
+      "sütun / nitelik",
+      "değer / hücre",
+      "şema ve veri",
+      "CREATE TABLE",
+      "INSERT",
+      "ALTER TABLE",
+      "SELECT",
+      "WHERE"
+    ]
   },
   "sql": [
     "01_create_departments.sql",
@@ -22,5 +44,94 @@
     "06_one_column.sql",
     "07_choose_columns.sql",
     "08_choose_rows.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "floor is a … and Game Design, 1 is a …",
+        "tr": "floor bir … ve Game Design, 1 bir …"
+      },
+      "options": [
+        {
+          "en": "row, column",
+          "tr": "satır, sütun"
+        },
+        {
+          "en": "column, row",
+          "tr": "sütun, satır"
+        },
+        {
+          "en": "column, value",
+          "tr": "sütun, değer"
+        },
+        {
+          "en": "value, row",
+          "tr": "değer, satır"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "floor is a column: an attribute every department has. Game Design, 1 is a row: one record, everything about a single department.",
+        "tr": "floor bir sütundur: her departmanın sahip olduğu bir nitelik. Game Design, 1 bir satırdır: tek bir departman hakkındaki her şey, bir kayıt."
+      }
+    },
+    {
+      "question": {
+        "en": "After Step 4, why was floor NULL for every department?",
+        "tr": "4. Adımdan sonra neden her departmanın floor değeri NULL'dı?"
+      },
+      "options": [
+        {
+          "en": "ALTER TABLE has a bug",
+          "tr": "ALTER TABLE'da bir hata var"
+        },
+        {
+          "en": "The column was added after the rows existed, and nobody had told the database any floors yet",
+          "tr": "Sütun satırlardan sonra eklendi ve veritabanına henüz kimse katları söylememişti"
+        },
+        {
+          "en": "NULL means zero",
+          "tr": "NULL sıfır demektir"
+        },
+        {
+          "en": "PostgreSQL forgot the rows",
+          "tr": "PostgreSQL satırları unuttu"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "NULL is how a database says “no value here — unknown”. It is not zero and not an empty text.",
+        "tr": "NULL, veritabanının “burada değer yok, bilinmiyor” deme biçimidir. Sıfır da değildir, boş metin de."
+      }
+    },
+    {
+      "question": {
+        "en": "Which statement chooses columns, and which chooses rows?",
+        "tr": "Hangi komut sütun, hangisi satır seçer?"
+      },
+      "options": [
+        {
+          "en": "SELECT department_name FROM departments chooses columns; SELECT * FROM departments WHERE floor = 2 chooses rows",
+          "tr": "SELECT department_name FROM departments sütun seçer; SELECT * FROM departments WHERE floor = 2 satır seçer"
+        },
+        {
+          "en": "The other way around",
+          "tr": "Tam tersi"
+        },
+        {
+          "en": "Both choose columns",
+          "tr": "İkisi de sütun seçer"
+        },
+        {
+          "en": "Both choose rows",
+          "tr": "İkisi de satır seçer"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The first chooses columns (all rows, one column). The second chooses rows (all columns, only the rows on floor 2).",
+        "tr": "İlki sütun seçer (bütün satırlar, tek sütun). İkincisi satır seçer (bütün sütunlar, yalnızca 2. kattaki satırlar)."
+      }
+    }
   ]
 }

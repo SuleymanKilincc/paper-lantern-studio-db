@@ -78,8 +78,11 @@ Status: ✅ written · ⏳ planned.
 - Days 25–26 need large data. Generate it with `generate_series` and a fixed seed so every visitor sees the same numbers; keep the browser version smaller than the local one.
 
 - Each lesson page keeps its in-browser database in IndexedDB, so a reload does not lose progress; *Run all steps* rebuilds the day from scratch; *Reset* deletes it.
-- A **database panel** shows the tables, columns, types, keys and row counts after every run, with new or changed parts glowing green and removed ones in red. Later it can grow into a small live ER diagram (FK arrows).
-- **Next for the site** (from the Day 1 review): interactive "why?" questions (answer first, then reveal), a "day completed" mark, and a *Check* button for challenges that runs a verification query.
+- A **database panel** shows the tables, columns, types, rows and keys after every run, with new parts glowing green, changed cells yellow and removed ones red. When the first foreign keys exist (Day 5) it grows a small live ER diagram.
+- **Interactive pieces ("widgets").** In a README, a block wrapped in `<div data-widget="name">` (with blank lines inside) is shown as an interactive widget on the website, while GitHub shows the plain Markdown inside. Names: `dikw`, `excel-vs-db`, `sectors`, `timeline`, `course-map`, `quiz` (`web/src/widgets/`). The build checks that every block is well-formed and the name exists.
+- **Multiple-choice "why?" questions** live in the day's `day.json` (`quiz`); the README keeps the same questions as `<details>` for GitHub readers.
+- **The course map** reads `days/roadmap.json` (all 31 days, titles and studio events in EN and TR); the build checks that written days agree with it. Keep it in sync with the tables above.
+- **Still to do for the site:** a *Check* button for challenges that runs a verification query; an optional taster query at the end of Day 0; a studio status card (employees, departments, tables — read from the live database); a progress bar of 30 lanterns; badges.
 
 ## The cast
 

@@ -1,8 +1,18 @@
 // Loads every lesson (../days) and appendix (../appendix) at build time. They are the single
 // source of truth: this file only reads them, it never holds lesson text of its own.
 
+import roadmapData from '../../days/roadmap.json'
+
 export type Lang = 'en' | 'tr'
 type Text = Record<Lang, string>
+
+/** A multiple-choice "why?" question; `answer` is the index of the right option. */
+export interface QuizItem {
+  question: Text
+  options: Text[]
+  answer: number
+  explanation: Text
+}
 
 export interface DayMeta {
   day: number
@@ -11,6 +21,7 @@ export interface DayMeta {
   summary: Text
   concepts: Record<Lang, string[]>
   sql: string[]
+  quiz?: QuizItem[]
 }
 
 export interface Page {
@@ -23,6 +34,7 @@ export interface Page {
   readme: Text
   /** file name -> URL of an image next to the README */
   images: Record<string, string>
+  quiz?: QuizItem[]
 }
 
 export interface Day extends DayMeta, Page {
@@ -36,6 +48,16 @@ export interface Appendix extends Page {
 }
 
 export const REPO_URL = 'https://github.com/SuleymanKilincc/paper-lantern-studio-db'
+
+/** The 31 planned days (0–30), written or not yet: the course map reads this. */
+export interface RoadmapEntry {
+  day: number
+  week: number
+  crisis?: boolean
+  title: Text
+  event: Text
+}
+export const roadmap = roadmapData as RoadmapEntry[]
 
 const dayMetas = import.meta.glob('../../days/*/day.json', { eager: true, import: 'default' }) as Record<string, DayMeta>
 const appendixMetas = import.meta.glob('../../appendix/*/meta.json', { eager: true, import: 'default' }) as Record<

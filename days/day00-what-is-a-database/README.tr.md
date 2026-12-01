@@ -57,12 +57,16 @@ Bu kabaca bir üniversite veritabanı dersi artı junior backend mülakatında b
 
 `42` sayısı tek başına hiçbir şey ifade etmez. Bir yaş mı? Bir fiyat mı? Bir seviye mi?
 
+<div data-widget="dikw">
+
 | Basamak | Stüdyodan örnek | Ne eklendi |
 |---------|-----------------|------------|
 | **Veri** (data) | `42` · `Ayşe` · `2026-11-02` | ham gerçekler |
 | **Enformasyon** (information) | *Ayşe 2 Kasım'da 42. seviyeye ulaştı.* | bağlam: her değerin ne anlama geldiği |
 | **Bilgi** (knowledge) | *Oyuncuların çoğu 40. seviye civarında oyunu bırakıyor.* | birçok enformasyondan çıkan örüntü |
 | **Bilgelik** (wisdom) | *40. seviyeyi biraz kolaylaştıralım.* | bilgiye dayanan bir karar |
+
+</div>
 
 Veritabanının işi ilk basamağı iyi yapmaktır: her veriyi **anlamıyla birlikte** (hangi oyuncu, hangi seviye, hangi tarih) saklamak ki her zaman enformasyona dönüşebilsin.
 Üst basamaklar (raporlar, istatistikler, kararlar) bunun üzerine kurulur ve ancak altlarındaki veri kadar iyi olabilirler.
@@ -84,6 +88,12 @@ Defter ya da Excel tek kişi ve kısa bir liste için yeterlidir. Sorunlar, veri
 
 Bu tablonun her satırı kursun ilerleyen bir dersi.
 
+<div data-widget="excel-vs-db">
+
+**Web sitesinde dene:** Emre ve Marek aynı Excel hücresine birer programcı ekliyor. Excel'de son kaydeden diğerinin üstüne yazar, yani bir işe alım kaybolur. Veritabanında iki işe alım da korunur.
+
+</div>
+
 **Sürekli kullanacağımız üç kelime:**
 
 - **Veritabanı** (database): birbiriyle ilişkili verilerin bulunabilecek, değiştirilebilecek ve güvenle paylaşılabilecek şekilde düzenli saklandığı topluluk.
@@ -96,10 +106,14 @@ Bu tablonun her satırı kursun ilerleyen bir dersi.
 
 Bir şeyin **doğru hatırlanması** gereken hemen her yerde:
 
+<div data-widget="sectors">
+
 - **Bankalar:** her hesap ve her para transferi. Tek bir satırın kaybolması bile kabul edilemez.
 - **Hastaneler:** hastalar, randevular, reçeteler.
 - **Online mağazalar:** ürünler, stok, siparişler, ödemeler.
 - **Telefonun:** rehberin ve mesajların telefonun içindeki küçük bir veritabanında durur.
+
+</div>
 
 **Bir oyun şirketinde** genelde tek bir veritabanı değil, her biri kendi işine göre seçilmiş birkaç sistem olur (genel sektör pratiği):
 
@@ -117,14 +131,20 @@ Bir şeyin **doğru hatırlanması** gereken hemen her yerde:
 
 Her veritabanı türü, bir öncekinin sorunlarını çözmek için icat edildi:
 
+<div data-widget="timeline">
+
 1. **Dosyalar (1950'ler–60'lar).** Her program kendi dosyalarını kendi biçiminde tutuyordu. Veri paylaşmak kopyalamak demekti ve kopyalar birbirinden ayrışıyordu.
 2. **Hiyerarşik ve ağ veritabanları (1960'lar–70'ler).** Veri paylaşılıyordu ama sabit ağaçlar ya da işaretçi ağları olarak saklanıyordu. Yeni bir soru sormak için verinin içindeki yolu tam olarak bilmen ve programlaman gerekiyordu.
 3. **İlişkisel veritabanları (1970 →).** IBM'den Edgar F. Codd, her şeyi basit **tablolarda** saklamayı ve soruları *nasıl* bulunacağını değil *ne* istediğini söyleyerek sormayı önerdi. SQL bu fikirden doğdu; 1986'da bir üniversite araştırma projesi olarak başlayan PostgreSQL de öyle. Bugün iş dünyasındaki verinin çoğu hâlâ ilişkisel veritabanlarında duruyor.
 4. **NoSQL (2000'ler →).** Çok büyük trafiği olan web şirketleri, ölçek ve esneklik için ilişkisel garantilerin bir kısmından vazgeçti: doküman depoları, anahtar-değer depoları ve daha fazlası. Bugün çoğu şirket ikisini de, her birini uygun olduğu yerde kullanıyor.
 
+</div>
+
 ---
 
 ## 🗺️ Harita
+
+<div data-widget="course-map">
 
 | Hafta | Tema | Stüdyoda |
 |------:|------|----------|
@@ -133,6 +153,8 @@ Her veritabanı türü, bir öncekinin sorunlarını çözmek için icat edildi:
 | 2 | Tasarım | İlk oyunlar; temizlenmesi gereken dağınık bir Excel dosyası |
 | 3 | Soru sormak | Yöneticiler, raporlar, CEO'dan stajyerlere bir hiyerarşi |
 | 4 | Gerçek dünya | Bütçeler ve para, oyunun çıkışı, milyonlarca oyuncu, veritabanının yeni sunucuya taşınması |
+
+</div>
 
 Her hafta bir 🔥 **stüdyo kriziyle** biter: o haftanın her şeyini kullanan daha büyük bir meydan okuma.
 Planın tamamı [yol haritasında](../../ROADMAP.md) (İngilizce).
@@ -143,13 +165,15 @@ Planın tamamı [yol haritasında](../../ROADMAP.md) (İngilizce).
 
 - **Her şey tarayıcında çalışır.** Web sitesinde her SQL bloğunun bir **Çalıştır** düğmesi vardır ve sayfanın içindeki gerçek bir PostgreSQL ile konuşur. Hiçbir şey kurmana gerek yok.
 - **Adımları sırayla çalıştır.** Her adım bir öncekinin üzerine kurulur. Kaybolursan **Sıfırla** veritabanını günün başına döndürür.
-- **"Neden?" sorularını açmadan önce cevapla.** Bir cümle yeter. Öğrenme tam burada olur.
+- **"Neden?" sorularını cevabına bakmadan önce cevapla.** Bir cümle yeter. Öğrenme tam burada olur.
 - **Hatalar hoş karşılanır.** Bir şeyleri bilerek boz ve mesajı oku; PostgreSQL genelde neyin yanlış gittiğini tam olarak söyler.
 - **Kendi sunucun isteğe bağlı.** PostgreSQL'i kendi bilgisayarında çalıştırmak istersen [Ek A](../../appendix/a-docker/README.tr.md) Docker'ı adım adım anlatır.
 
 ---
 
 ## 💭 Düşün
+
+<div data-widget="quiz">
 
 <details>
 <summary>1. Excel'deki bir hücrede <code>2026-11-02</code> yazıyor. Bu veri mi, enformasyon mu? Onu enformasyona ne çevirir?</summary>
@@ -162,6 +186,8 @@ Tek başına veridir. Bağlamla enformasyona dönüşür: tarihin *kime* ait old
 
 Tek bir doğru cevap yok. İyi adaylar: aynı satın almayı aynı anda değiştiren iki kişi (ya da iki sunucu) veya bir ödemenin ortasında çökme. İkisi de gerçek para kaybettirir; 4. haftanın transaction'larla ilgili olmasının sebebi de bu.
 </details>
+
+</div>
 
 ---
 

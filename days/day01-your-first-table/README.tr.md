@@ -193,6 +193,8 @@ Beyaz tahtanın da aynı zayıflığı vardı. Bunu 4. Günde düzelteceğiz; ö
 
 Cevabı açmadan önce her birine bir cümleyle cevap ver.
 
+<div data-widget="quiz">
+
 <details>
 <summary>1. <code>floor</code> bir satır mı, sütun mu? Peki <code>Game Design, 1</code>?</summary>
 
@@ -210,6 +212,8 @@ Sütun satırlardan sonra eklendi ve veritabanına henüz kimse katları söylem
 
 İlki **sütun** seçer (bütün satırlar, tek sütun). İkincisi **satır** seçer (bütün sütunlar, yalnızca 2. kattaki satırlar).
 </details>
+
+</div>
 
 ---
 

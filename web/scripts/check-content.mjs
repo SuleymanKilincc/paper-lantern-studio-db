@@ -15,6 +15,13 @@ const daysDir = join(root, 'days')
 const appendixDir = join(root, 'appendix')
 const errors = []
 const norm = s => s.replace(/\r\n/g, '\n').trim()
+
+// The widget names the website knows (the keys of the map in web/src/widgets/index.tsx).
+const widgetsFile = fileURLToPath(new URL('../src/widgets/index.tsx', import.meta.url))
+const knownWidgets = new Set(
+  existsSync(widgetsFile) ? [...readFileSync(widgetsFile, 'utf8').matchAll(/^\s*'?([a-z][a-z-]*)'?:\s*[A-Z]\w+,?\s*$/gm)].map(m => m[1]) : [],
+)
+const isText = v => v && typeof v.en === 'string' && v.en && typeof v.tr === 'string' && v.tr
 const rel = p => p.slice(root.length).replace(/\\/g, '/').replace(/^\//, '')
 let blocksChecked = 0
 
@@ -45,6 +52,16 @@ function checkReadmes(dir) {
       continue
     }
     const text = norm(readFileSync(path, 'utf8'))
+
+    // <div data-widget="name"> needs a blank line after it and before </div>, or GitHub would not
+    // render the Markdown inside; and the name must be one the website knows.
+    const opened = (text.match(/<div data-widget=/g) ?? []).length
+    const wellFormed = [...text.matchAll(/<div data-widget="([^"]+)">\n\n[\s\S]*?\n\n<\/div>/g)]
+    if (opened !== wellFormed.length)
+      errors.push(`${rel(path)}: a <div data-widget="…"> block is malformed (needs a blank line after the opening tag and before </div>)`)
+    for (const [, name] of wellFormed)
+      if (!knownWidgets.has(name)) errors.push(`${rel(path)}: unknown widget "${name}" (known: ${[...knownWidgets].join(', ')})`)
+
     for (const [, marker, body] of text.matchAll(/```[a-z]*\n((?:--|#) file: \S+)\n([\s\S]*?)```/g)) {
       blocksChecked++
       const name = marker.replace(/^(--|#) file: /, '')
@@ -60,6 +77,20 @@ function checkReadmes(dir) {
   }
   return used
 }
+
+// ---- the plan for all 31 days ----
+let roadmap = []
+try {
+  roadmap = JSON.parse(readFileSync(join(daysDir, 'roadmap.json'), 'utf8'))
+} catch (e) {
+  errors.push(`days/roadmap.json: ${e.message}`)
+}
+roadmap.forEach((r, i) => {
+  if (r.day !== i) errors.push(`days/roadmap.json: entry ${i} has day ${r.day}; days must be 0, 1, 2… in order`)
+  if (!Number.isInteger(r.week)) errors.push(`days/roadmap.json: day ${r.day} has no week`)
+  if (!isText(r.title) || !isText(r.event)) errors.push(`days/roadmap.json: day ${r.day} needs title and event in en and tr`)
+})
+if (roadmap.length && roadmap.length !== 31) errors.push(`days/roadmap.json: expected 31 days (0–30), found ${roadmap.length}`)
 
 // ---- days ----
 const dayFolders = subfolders(daysDir, /^day\d{2}-/)
@@ -78,6 +109,25 @@ dayFolders.forEach((folder, i) => {
   for (const key of ['title', 'summary', 'concepts'])
     for (const lang of ['en', 'tr']) if (!meta[key]?.[lang]) errors.push(`${where}/day.json: missing ${key}.${lang}`)
   if (!Array.isArray(meta.sql)) errors.push(`${where}/day.json: "sql" must be a list of files (it may be empty)`)
+
+  // Multiple-choice questions (shown by the quiz widget; the README keeps the same questions as <details>).
+  const quizWidget = ['README.md', 'README.tr.md'].map(r => existsSync(join(dir, r)) && readFileSync(join(dir, r), 'utf8').includes('data-widget="quiz"'))
+  if (quizWidget[0] !== quizWidget[1]) errors.push(`${where}: only one of the two READMEs has the quiz widget`)
+  if (quizWidget[0] && !meta.quiz?.length) errors.push(`${where}: the README has a quiz widget but day.json has no "quiz"`)
+  if (!quizWidget[0] && meta.quiz) errors.push(`${where}: day.json has a "quiz" but the README has no quiz widget`)
+  ;(meta.quiz ?? []).forEach((q, n) => {
+    const at = `${where}/day.json quiz[${n}]`
+    if (!isText(q.question)) errors.push(`${at}: needs question.en and question.tr`)
+    if (!Array.isArray(q.options) || q.options.length < 2 || !q.options.every(isText)) errors.push(`${at}: needs at least 2 options, each with en and tr`)
+    else if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) errors.push(`${at}: "answer" must be the index of an option`)
+    if (!isText(q.explanation)) errors.push(`${at}: needs explanation.en and explanation.tr`)
+  })
+
+  // The course map (days/roadmap.json) must agree with the days that are written.
+  const planned = roadmap.find(r => r.day === meta.day)
+  if (!planned) errors.push(`${where}: day ${meta.day} is missing from days/roadmap.json`)
+  else if (planned.title?.en !== meta.title?.en || planned.title?.tr !== meta.title?.tr || planned.week !== meta.week)
+    errors.push(`${where}: title or week differs from days/roadmap.json (roadmap says "${planned.title?.en}", week ${planned.week})`)
 
   const sqlFiles = meta.sql ?? []
   for (const f of sqlFiles) if (!existsSync(join(dir, f))) errors.push(`${where}: day.json lists ${f}, but the file does not exist`)
