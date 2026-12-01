@@ -7,6 +7,13 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Built files have content-hashed names, so browsers may keep them for a year.
+# This matters: PGlite's WebAssembly and data files are several megabytes.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Every path (e.g. /day/1) is served by the single-page app.
 [[redirects]]
   from = "/*"
