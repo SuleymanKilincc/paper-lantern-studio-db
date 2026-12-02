@@ -29,5 +29,5 @@
   { "day": 27, "week": 4, "title": { "en": "Views, roles and GRANT", "tr": "View, roller ve GRANT" }, "event": { "en": "A staff list without salaries", "tr": "Maaşsız bir personel listesi" } },
   { "day": 28, "week": 4, "title": { "en": "Functions and triggers", "tr": "Fonksiyonlar ve trigger'lar" }, "event": { "en": "Who changed this salary?", "tr": "Bu maaşı kim değiştirdi?" } },
   { "day": 29, "week": 4, "title": { "en": "JSONB, NoSQL, CAP", "tr": "JSONB, NoSQL, CAP" }, "event": { "en": "Save files and the leaderboard", "tr": "Kayıt dosyaları ve skor tablosu" } },
-  { "day": 30, "week": 4, "crisis": true, "title": { "en": "Backup and migrations", "tr": "Yedekleme ve migration" }, "event": { "en": "The database moves to a new server", "tr": "Veritabanı yeni sunucuya taşınıyor" } }
+  { "day": 30, "week": 4, "crisis": true, "title": { "en": "Backup, migrations and the cloud", "tr": "Yedekleme, migration ve bulut" }, "event": { "en": "The database moves to a new server in the cloud", "tr": "Veritabanı buluttaki yeni bir sunucuya taşınıyor" } }
 ]

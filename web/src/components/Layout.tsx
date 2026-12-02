@@ -51,14 +51,14 @@ function MenuButton() {
       <button
         onClick={() => setOpen(true)}
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-xs font-medium text-stone-200 hover:border-white/25 lg:hidden"
+        className={`inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-xs font-medium text-stone-200 hover:border-white/25 ${path === '/' ? '' : 'lg:hidden'}`}
       >
         <span aria-hidden>☰</span> {t.menu}
       </button>
       {open &&
         // A portal: the blurred header would otherwise trap this fixed overlay inside itself.
         createPortal(
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t.allDays}>
+        <div className={`fixed inset-0 z-50 ${path === '/' ? '' : 'lg:hidden'}`} role="dialog" aria-modal="true" aria-label={t.allDays}>
           <button className="absolute inset-0 bg-black/60" aria-label={t.close} onClick={() => setOpen(false)} />
           <div className="absolute inset-y-0 left-0 w-[min(20rem,85vw)] overflow-y-auto border-r border-white/10 bg-[#14110e] p-4">
             <div className="mb-4 flex items-center justify-between">

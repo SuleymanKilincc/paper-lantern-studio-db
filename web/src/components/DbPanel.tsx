@@ -204,7 +204,7 @@ export function DbPanelSheet() {
     <div className="xl:hidden">
       <button
         onClick={() => setOpen(true)}
-        className={`fixed right-4 bottom-4 z-30 inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium shadow-lg shadow-black/40 backdrop-blur transition-colors ${
+        className={`fixed right-4 bottom-20 z-30 inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium shadow-lg shadow-black/40 backdrop-blur transition-colors ${
           pulse ? 'border-emerald-400/60 bg-emerald-950/90 text-emerald-100' : 'border-lantern-300/25 bg-[#1a1511]/95 text-stone-100'
         }`}
       >
@@ -215,7 +215,7 @@ export function DbPanelSheet() {
         createPortal(
           <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={t.panelTitle}>
             <button className="absolute inset-0 bg-black/60" aria-label={t.close} onClick={() => setOpen(false)} />
-            <div className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-2xl border-t border-lantern-300/20 bg-[#14110e] p-5">
+            <div className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-2xl border-t border-lantern-300/20 bg-[#14110e] p-5 pb-20">
               <div className="mb-3 flex items-center justify-between">
                 <p className="font-mono text-xs tracking-[0.2em] text-stone-500 uppercase">🗄️ {t.panelTitle}</p>
                 <button onClick={() => setOpen(false)} className="rounded-lg px-2 py-1 text-sm text-stone-400 hover:text-stone-100">

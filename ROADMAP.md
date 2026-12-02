@@ -62,11 +62,12 @@ Status: ✅ written · ⏳ planned.
 | 23 | Isolation and MVCC (two users): why dirty reads cannot happen, non-repeatable and phantom reads, READ COMMITTED vs REPEATABLE READ vs SERIALIZABLE, retrying on "could not serialize" | Two accountants look at the same budget | ⏳ |
 | 24 | Lost updates, locks and deadlock: read → compute → write, atomic UPDATE, SELECT … FOR UPDATE, "deadlock detected", always lock in the same order | Hiring wave 4 — 200 hires before launch while Ingrid and Omar change the salary budget at the same moment | ⏳ |
 | 25 | Indexes: B-tree, composite, covering, partial; the cost of an index | The game launches: millions of play sessions | ⏳ |
-| 26 | EXPLAIN ANALYZE, large generated data (generate_series + setseed), denormalisation trade-offs | "Why is the dashboard so slow?" | ⏳ |
-| 27 | Views, roles and GRANT; SQL injection and parameterised queries | A staff list without salaries for everyone else | ⏳ |
+| 26 | EXPLAIN ANALYZE, large generated data (generate_series + setseed), denormalisation trade-offs · ☁️ scaling: bigger server (vertical) vs more servers (horizontal), read replicas | "Why is the dashboard so slow?" | ⏳ |
+| 27 | Views, roles and GRANT; SQL injection and parameterised queries · ☁️ who can reach the server: network rules, SSL, secrets | A staff list without salaries for everyone else | ⏳ |
 | 28 | Functions, procedures (PL/pgSQL), triggers, audit table | "Who changed this salary?" | ⏳ |
-| 29 | JSONB and GIN indexes · document and key-value stores, CAP / BASE, polyglot persistence | Player save files and the leaderboard | ⏳ |
-| 30 | Backup, restore and migrations (pg_dump / pg_restore) · 🔥 final crisis | The database moves to a new server — and the old one dies halfway through | ⏳ |
+| 29 | JSONB and GIN indexes · document and key-value stores, CAP / BASE, polyglot persistence · ☁️ the same stores as managed cloud services | Player save files and the leaderboard | ⏳ |
+| 30 | Backup, restore and migrations (pg_dump / pg_restore) · ☁️ moving to a managed cloud PostgreSQL, point-in-time recovery · 🔥 final crisis | The database moves to a new server in the cloud — and the old one dies halfway through | ⏳ |
+| 🎓 | **Databases in the cloud** *(bonus)*: managed vs self-hosted, connection strings and pooling, regions and latency, replicas and failover, serverless databases, cost, vendor lock-in. Optional hands-on: connect `psql` to a free-tier managed PostgreSQL. | The studio chooses a cloud provider | ⏳ |
 | 🎓 | **Final project** *(bonus)* | Design a new studio system from scratch | ⏳ |
 
 ## Website notes
@@ -83,6 +84,12 @@ Status: ✅ written · ⏳ planned.
 - **Multiple-choice "why?" questions** live in the day's `day.json` (`quiz`); the README keeps the same questions as `<details>` for GitHub readers.
 - **The course map** reads `days/roadmap.json` (all 31 days, titles and studio events in EN and TR); the build checks that written days agree with it. Keep it in sync with the tables above.
 - **Still to do for the site:** a *Check* button for challenges that runs a verification query; an optional taster query at the end of Day 0; a studio status card (employees, departments, tables — read from the live database); a progress bar of 30 lanterns; badges.
+
+## The cloud thread
+
+Databases in real companies mostly run in the cloud, so the course explains it — always **in relation to databases**, never as a general cloud tutorial. It is woven into Week 4 as short ☁️ "cloud boxes" in the days where the problem appears (scaling on Days 26, access and secrets on 27, managed stores on 29, the move on 30), and gets one bonus day of its own (🎓 above). Keep vendor names to short "for example" lists; the ideas matter, not the products.
+
+Docker (Appendix A) is the bridge: a container is a small, portable computer, and a managed cloud database is somebody else running that box for you.
 
 ## The cast
 
