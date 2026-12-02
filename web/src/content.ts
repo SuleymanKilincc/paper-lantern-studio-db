@@ -48,6 +48,8 @@ export interface Appendix extends Page {
 }
 
 export const REPO_URL = 'https://github.com/SuleymanKilincc/paper-lantern-studio-db'
+/** The author's portfolio: where the course links back to. */
+export const MAIN_SITE_URL = 'https://suleymankilinc.com'
 
 /** The 31 planned days (0–30), written or not yet: the course map reads this. */
 export interface RoadmapEntry {

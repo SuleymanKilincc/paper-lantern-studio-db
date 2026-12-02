@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { REPO_URL, type Lang } from '../content'
+import { MAIN_SITE_URL, REPO_URL, type Lang } from '../content'
 import { useLang } from '../i18n'
 import { Link, usePath } from '../router'
 import { Lantern } from './Lantern'
@@ -64,13 +64,24 @@ function MenuButton() {
             <div className="mb-4 flex items-center justify-between">
               <Link href="/" className="inline-flex items-center gap-2 font-mono text-sm font-medium text-stone-100">
                 <Lantern size={20} />
-                paper-lantern<span className="text-lantern-400">.</span>db
+                <span>
+                  paper-lantern<span className="text-lantern-400">.</span>db
+                </span>
               </Link>
               <button onClick={() => setOpen(false)} className="rounded-lg px-2 py-1 text-sm text-stone-400 hover:text-stone-100">
                 ✕
               </button>
             </div>
             <NavList onNavigate={() => setOpen(false)} />
+            <a
+              href={MAIN_SITE_URL}
+              className="mt-6 flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-stone-200 hover:border-lantern-400/40 hover:text-lantern-200"
+            >
+              <span aria-hidden>←</span>
+              <span>
+                {t.backToSite} <span className="font-mono text-xs text-stone-500">suleymankilinc.com</span>
+              </span>
+            </a>
           </div>
         </div>,
           document.body,
@@ -96,6 +107,13 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <a
+              href={MAIN_SITE_URL}
+              title={t.backToSite}
+              className="hidden items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-xs font-medium text-stone-200 transition-colors hover:border-lantern-400/40 hover:text-lantern-200 md:inline-flex"
+            >
+              <span aria-hidden>←</span> suleymankilinc.com
+            </a>
+            <a
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -113,11 +131,16 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <footer className="border-t border-white/[0.06]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-stone-500 sm:px-6">
-          <p>
-            {t.builtBy}{' '}
-            <a href="https://suleymankilinc.com" className="text-stone-300 hover:text-lantern-200">
-              Süleyman Kılınç
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a href={MAIN_SITE_URL} className="text-stone-300 hover:text-lantern-200">
+              ← {t.backToSite}
             </a>
+            <span>
+              {t.builtBy}{' '}
+              <a href={MAIN_SITE_URL} className="text-stone-300 hover:text-lantern-200">
+                Süleyman Kılınç
+              </a>
+            </span>
           </p>
           <p className="font-mono">PostgreSQL · PGlite</p>
         </div>
