@@ -1,0 +1,156 @@
+{
+  "day": 3,
+  "week": 1,
+  "title": {
+    "en": "Changing data: INSERT, UPDATE, DELETE",
+    "tr": "Veriyi değiştirmek: INSERT, UPDATE, DELETE"
+  },
+  "summary": {
+    "en": "Add, change and remove rows, and learn the one habit that matters most: what happens when you forget the WHERE.",
+    "tr": "Satır eklemek, değiştirmek ve silmek; en önemli alışkanlık: WHERE'i unutursan ne olur."
+  },
+  "concepts": {
+    "en": [
+      "INSERT",
+      "UPDATE",
+      "DELETE",
+      "WHERE",
+      "row count",
+      "RETURNING",
+      "BEGIN / ROLLBACK",
+      "CREATE TABLE AS"
+    ],
+    "tr": [
+      "INSERT",
+      "UPDATE",
+      "DELETE",
+      "WHERE",
+      "satır sayısı",
+      "RETURNING",
+      "BEGIN / ROLLBACK",
+      "CREATE TABLE AS"
+    ]
+  },
+  "sql": [
+    "01_insert_one.sql",
+    "02_insert_several.sql",
+    "03_update_with_where.sql",
+    "04_practice_copy.sql",
+    "05_update_without_where.sql",
+    "06_delete.sql",
+    "07_safety_net.sql",
+    "08_cleanup.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "What does UPDATE departments SET budget = 0; do?",
+        "tr": "UPDATE departments SET budget = 0; ne yapar?"
+      },
+      "options": [
+        {
+          "en": "Sets the budget of one department to 0",
+          "tr": "Bir departmanın bütçesini 0 yapar"
+        },
+        {
+          "en": "Sets the budget of every department to 0",
+          "tr": "Her departmanın bütçesini 0 yapar"
+        },
+        {
+          "en": "Deletes the budget column",
+          "tr": "budget sütununu siler"
+        },
+        {
+          "en": "Nothing: it is missing a WHERE, so it is refused",
+          "tr": "Hiçbir şey: WHERE eksik olduğu için reddedilir"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Without a WHERE, UPDATE acts on every row of the table. PostgreSQL does not refuse it: it prints UPDATE 7 and trusts you.",
+        "tr": "WHERE yoksa UPDATE tablonun her satırına işler. PostgreSQL reddetmez: UPDATE 7 yazdırır ve sana güvenir."
+      }
+    },
+    {
+      "question": {
+        "en": "You meant to change one row, but the database prints UPDATE 7. What now?",
+        "tr": "Bir satırı değiştirmek istedin ama veritabanı UPDATE 7 yazdırıyor. Şimdi ne yapmalı?"
+      },
+      "options": [
+        {
+          "en": "Carry on: 7 is a lucky number",
+          "tr": "Devam et: 7 şanslı bir sayı"
+        },
+        {
+          "en": "Stop and check the WHERE; inside BEGIN, ROLLBACK undoes it",
+          "tr": "Dur ve WHERE'i kontrol et; BEGIN içindeysen ROLLBACK geri alır"
+        },
+        {
+          "en": "Run it again to be sure",
+          "tr": "Emin olmak için tekrar çalıştır"
+        },
+        {
+          "en": "Restart the computer",
+          "tr": "Bilgisayarı yeniden başlat"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The row count is the first warning you get. Read it every time.",
+        "tr": "Satır sayısı aldığın ilk uyarıdır. Her seferinde oku."
+      }
+    },
+    {
+      "question": {
+        "en": "Which statement adds a new row?",
+        "tr": "Hangi komut yeni bir satır ekler?"
+      },
+      "options": [
+        {
+          "en": "SELECT",
+          "tr": "SELECT"
+        },
+        {
+          "en": "INSERT",
+          "tr": "INSERT"
+        },
+        {
+          "en": "UPDATE",
+          "tr": "UPDATE"
+        },
+        {
+          "en": "DELETE",
+          "tr": "DELETE"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "INSERT adds rows. UPDATE changes existing rows, DELETE removes them, SELECT only reads.",
+        "tr": "INSERT satır ekler. UPDATE var olanları değiştirir, DELETE siler, SELECT yalnızca okur."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: a Support department exists on floor 1 with a budget of 40000.00",
+        "tr": "1. görev: 1. katta, 40000.00 bütçeli bir Support departmanı var"
+      },
+      "sql": "SELECT count(*) = 1 FROM departments WHERE department_name = 'Support' AND floor = 1 AND budget = 40000.00"
+    },
+    {
+      "label": {
+        "en": "Task 2: Marketing is on floor 2",
+        "tr": "2. görev: Marketing 2. katta"
+      },
+      "sql": "SELECT floor = 2 FROM departments WHERE department_name = 'Marketing'"
+    },
+    {
+      "label": {
+        "en": "Task 3: Finance has been deleted (it was added in Step 2)",
+        "tr": "3. görev: Finance silindi (2. Adımda eklenmişti)"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM departments WHERE department_name = 'Marketing') AND NOT EXISTS (SELECT 1 FROM departments WHERE department_name = 'Finance')"
+    }
+  ]
+}

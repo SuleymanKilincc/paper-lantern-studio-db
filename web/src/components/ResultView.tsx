@@ -67,7 +67,8 @@ function Grid({ result }: { result: StatementResult }) {
   )
 }
 
-const COUNTED = new Set(['INSERT', 'UPDATE', 'DELETE', 'MERGE', 'COPY'])
+// "SELECT" counts too here: this branch only shows commands that return no columns, e.g. CREATE TABLE … AS.
+const COUNTED = new Set(['INSERT', 'UPDATE', 'DELETE', 'MERGE', 'COPY', 'SELECT'])
 
 export function ResultView({ outcome }: { outcome: RunOutcome }) {
   const { t } = useLang()
