@@ -15,6 +15,9 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 |----:|-------|----------------|
 | 0 | [What is a database?](days/day00-what-is-a-database/README.md) | The big picture: what this course is, where you will be after 30 days, data vs information, why databases exist |
 | 1 | [Your first table](days/day01-your-first-table/README.md) | Rows, columns and values; schema vs data; growing a table column by column; choosing columns and rows |
+| 2 | [Data types and NULL](days/day02-types-and-null/README.md) | The everyday types, why money is never a float, what NULL really means |
+| 3 | [Changing data: INSERT, UPDATE, DELETE](days/day03-changing-data/README.md) | Adding, changing and removing rows; what happens when you forget the WHERE |
+| 4 | [Primary key and IDENTITY](days/day04-primary-key/README.md) | Why every row needs an identity, and how IDENTITY hands out the numbers |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 

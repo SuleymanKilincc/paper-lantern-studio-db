@@ -23,9 +23,9 @@ Status: ✅ written · ⏳ planned.
 | Day | Topic | Studio event | Status |
 |----:|-------|--------------|:------:|
 | 1 | Your first table: table, row, column, value; schema vs data; CREATE, INSERT, ALTER TABLE ADD COLUMN (NULL appears), UPDATE … WHERE; choosing columns (vertical cut) and rows (horizontal cut) | The founders plan the departments; the whiteboard is wiped | ✅ |
-| 2 | Data types and NULL (INTEGER, NUMERIC vs REAL for money, TEXT, DATE, BOOLEAN; "unknown" vs empty) | Budgets get numbers, some facts are not known yet | ⏳ |
-| 3 | Changing data: INSERT, UPDATE, DELETE, WHERE — and the UPDATE without WHERE disaster | A department moves floors; someone forgets the WHERE | ⏳ |
-| 4 | Primary key and IDENTITY: telling rows apart. `ADD COLUMN department_id … GENERATED ALWAYS AS IDENTITY PRIMARY KEY` numbers the existing rows by itself | The duplicate rows from Day 1's challenge | ⏳ |
+| 2 | Data types and NULL (INTEGER, NUMERIC vs REAL for money, TEXT, DATE, BOOLEAN; "unknown" vs empty) | Budgets get numbers, some facts are not known yet | ✅ |
+| 3 | Changing data: INSERT, UPDATE, DELETE, WHERE — and the UPDATE without WHERE disaster | A department moves floors; someone forgets the WHERE | ✅ |
+| 4 | Primary key and IDENTITY: telling rows apart. `ADD COLUMN department_id … GENERATED ALWAYS AS IDENTITY PRIMARY KEY` numbers the existing rows by itself | The duplicate rows from Day 1's challenge | ✅ |
 | 5 | Relationships: foreign key, 1:N | The first employees join departments | ⏳ |
 | 6 | Repeated data and anomalies (update, insert, delete) | The "Programer" typo; job titles move to their own table | ⏳ |
 | 7 | Constraints: NOT NULL, UNIQUE, CHECK, DEFAULT · 🔥 crisis | Hiring wave 1 — a wrong department number, caught by the foreign key; Priya breaks constraints on purpose | ⏳ |
@@ -84,7 +84,9 @@ Status: ✅ written · ⏳ planned.
 - **Multiple-choice "why?" questions** live in the day's `day.json` (`quiz`); the README keeps the same questions as `<details>` for GitHub readers.
 - **The course map** reads `days/roadmap.json` (all 31 days, titles and studio events in EN and TR); the build checks that written days agree with it. Keep it in sync with the tables above.
 - **Findable by search engines and AI.** The site draws itself with JavaScript, so a crawler's first download used to be an empty page. After the build, `web/scripts/prerender.ts` writes each page with its lesson text already in the HTML (the app replaces it when it starts), plus canonical links, Open Graph / Twitter tags, schema.org data, `sitemap.xml`, `robots.txt` and a real `404.html`. The build stops if a lesson page ends up with almost no text. English only (the language switch lives in the browser). After each deploy that adds a day, `sitemap.xml` lists it automatically. **Manual, once:** add the site to Google Search Console, submit the sitemap and request indexing.
-- **Still to do for the site:** a *Check* button for challenges that runs a verification query; an optional taster query at the end of Day 0; a studio status card (employees, departments, tables — read from the live database); a progress bar of 30 lanterns; badges.
+- **"Check my work".** Challenge tasks that change data are verified by read-only SELECTs listed in the day's `day.json` (`checks`), asked of the learner's own in-browser database; the README marks the spot with `<div data-widget="checks">`. Tasks that only read data are checked by the learner. The content check allows SELECT only.
+- **Errors on purpose** are shown as plain ```sql blocks *without* a `-- file:` line: they are runnable on the site, but not part of any day's SQL steps, because every earlier step is replayed to prepare a later day, and a failing step would break it.
+- **Still to do for the site:** an optional taster query at the end of Day 0; a studio status card (employees, departments, tables — read from the live database); a progress bar of 30 lanterns; badges.
 
 ## The cloud thread
 

@@ -15,6 +15,9 @@ PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığı
 |----:|------|-----------------|
 | 0 | [Veritabanı nedir?](days/day00-what-is-a-database/README.tr.md) | Büyük resim: bu kurs nedir, 30 gün sonra nerede olacaksın, veri ile enformasyon farkı, veritabanları neden var |
 | 1 | [İlk tablon](days/day01-your-first-table/README.tr.md) | Satırlar, sütunlar ve değerler; şema ile veri; tabloyu sütun sütun büyütmek; sütun ve satır seçmek |
+| 2 | [Veri tipleri ve NULL](days/day02-types-and-null/README.tr.md) | Gündelik tipler, para neden asla float olmaz, NULL gerçekte ne demek |
+| 3 | [Veriyi değiştirmek: INSERT, UPDATE, DELETE](days/day03-changing-data/README.tr.md) | Satır eklemek, değiştirmek, silmek; WHERE'i unutursan ne olur |
+| 4 | [Birincil anahtar ve IDENTITY](days/day04-primary-key/README.tr.md) | Her satırın neden kimliğe ihtiyacı var, IDENTITY numaraları nasıl dağıtır |
 
 Yeni günler yolda; plan için [yol haritasına](ROADMAP.md), karakterler için [kadroya](CAST.md) bak (İngilizce).
 

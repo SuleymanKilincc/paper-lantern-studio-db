@@ -1,0 +1,142 @@
+{
+  "day": 4,
+  "week": 1,
+  "title": {
+    "en": "Primary key and IDENTITY",
+    "tr": "Birincil anahtar ve IDENTITY"
+  },
+  "summary": {
+    "en": "Why every row needs an identity of its own: the primary key, and how IDENTITY hands out numbers so nobody has to.",
+    "tr": "Her satırın neden kendine ait bir kimliğe ihtiyacı var: birincil anahtar ve kimsenin elle numara vermesine gerek bırakmayan IDENTITY."
+  },
+  "concepts": {
+    "en": [
+      "primary key",
+      "unique",
+      "NOT NULL",
+      "IDENTITY",
+      "surrogate key",
+      "duplicate key error"
+    ],
+    "tr": [
+      "birincil anahtar",
+      "benzersiz",
+      "NOT NULL",
+      "IDENTITY",
+      "vekil anahtar",
+      "yinelenen anahtar hatası"
+    ]
+  },
+  "sql": [
+    "01_duplicate_trouble.sql",
+    "02_which_one.sql",
+    "03_add_identity_pk.sql",
+    "04_delete_one_art.sql",
+    "05_identity_in_action.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "What two things does a primary key guarantee for every row?",
+        "tr": "Birincil anahtar her satır için hangi iki şeyi garanti eder?"
+      },
+      "options": [
+        {
+          "en": "It is short and it is a number",
+          "tr": "Kısadır ve bir sayıdır"
+        },
+        {
+          "en": "It is unique and it is not NULL",
+          "tr": "Benzersizdir ve NULL değildir"
+        },
+        {
+          "en": "It is sorted and it never changes",
+          "tr": "Sıralıdır ve hiç değişmez"
+        },
+        {
+          "en": "It is text and it is capitalised",
+          "tr": "Metindir ve büyük harfle yazılır"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "A primary key is unique (no two rows share it) and not NULL (every row has one). Being short and stable makes a key good, but PostgreSQL guarantees the first two.",
+        "tr": "Birincil anahtar benzersizdir (iki satır paylaşmaz) ve NULL değildir (her satırın vardır). Kısa ve sabit olması iyi bir anahtar yapar ama PostgreSQL ilk ikisini garanti eder."
+      }
+    },
+    {
+      "question": {
+        "en": "After deleting the duplicate Art row, the next new department got id 9, not 8. Is that a problem?",
+        "tr": "Kopya Art satırını silince yeni departman 8 değil 9 numarayı aldı. Bu bir sorun mu?"
+      },
+      "options": [
+        {
+          "en": "Yes: the database lost a row",
+          "tr": "Evet: veritabanı bir satırı kaybetti"
+        },
+        {
+          "en": "Yes: ids must always count 1, 2, 3 without gaps",
+          "tr": "Evet: id'ler boşluksuz 1, 2, 3 diye saymalı"
+        },
+        {
+          "en": "No: an id is a label, not a counter, so gaps are normal",
+          "tr": "Hayır: id bir etikettir, sayaç değil; boşluklar normaldir"
+        },
+        {
+          "en": "No: but only if you restart the server",
+          "tr": "Hayır: ama yalnızca sunucuyu yeniden başlatırsan"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "An id only has to identify a row. The numbering never goes back to reuse a number, so deleting rows leaves gaps.",
+        "tr": "Id'nin yalnızca satırı belirlemesi gerekir. Numaralama bir numarayı yeniden kullanmak için geri dönmez; bu yüzden satır silmek boşluk bırakır."
+      }
+    },
+    {
+      "question": {
+        "en": "What happens if you insert a row whose primary key already exists?",
+        "tr": "Birincil anahtarı zaten var olan bir satır eklersen ne olur?"
+      },
+      "options": [
+        {
+          "en": "The old row is overwritten",
+          "tr": "Eski satırın üstüne yazılır"
+        },
+        {
+          "en": "Both rows are kept",
+          "tr": "İki satır da tutulur"
+        },
+        {
+          "en": "PostgreSQL refuses with a duplicate key error",
+          "tr": "PostgreSQL yinelenen anahtar hatasıyla reddeder"
+        },
+        {
+          "en": "The new row gets a new id automatically",
+          "tr": "Yeni satıra kendiliğinden yeni bir id verilir"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The primary key turns the mistake into an error — duplicate key value violates unique constraint — and the table stays unchanged.",
+        "tr": "Birincil anahtar hatayı bir hataya çevirir (duplicate key value violates unique constraint) ve tablo değişmeden kalır."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: a Management department exists on floor 1 with a budget of 150000.00",
+        "tr": "1. görev: 1. katta, 150000.00 bütçeli bir Management departmanı var"
+      },
+      "sql": "SELECT count(*) = 1 FROM departments WHERE department_name = 'Management' AND floor = 1 AND budget = 150000.00"
+    },
+    {
+      "label": {
+        "en": "Task 2: Art's budget is 190000.00 (and there is only one Art row)",
+        "tr": "2. görev: Art'ın bütçesi 190000.00 (ve tek bir Art satırı var)"
+      },
+      "sql": "SELECT count(*) = 1 FROM departments WHERE department_name = 'Art' AND budget = 190000.00 AND (SELECT count(*) FROM departments WHERE department_name = 'Art') = 1"
+    }
+  ]
+}
