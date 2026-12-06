@@ -231,6 +231,12 @@ The first chooses **columns** (all rows, one column). The second chooses **rows*
 4. Combine both cuts: name the column after `SELECT`, put the condition after `WHERE`.
 </details>
 
+
+<div data-widget="checks">
+
+*On the website, **Check my work** shows which of these tasks are done.*
+
+</div>
 ---
 
 <details>

@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import type { Page } from '../content'
+import { Checks } from './Checks'
 import { CourseMap } from './CourseMap'
 import { Dikw } from './Dikw'
 import { ExcelVsDb } from './ExcelVsDb'
@@ -25,4 +26,5 @@ export const widgets: Record<string, ComponentType<{ page: Page }>> = {
   timeline: Timeline,
   'course-map': CourseMap,
   quiz: Quiz,
+  checks: Checks,
 }

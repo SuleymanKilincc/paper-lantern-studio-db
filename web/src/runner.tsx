@@ -25,6 +25,8 @@ interface Runner {
   run: (key: string, sql: string) => Promise<void>
   runAll: () => Promise<void>
   reset: () => Promise<void>
+  /** Runs a read-only SELECT and says whether its first value is true (null: it failed). */
+  check: (sql: string) => Promise<boolean | null>
 }
 
 const RunnerContext = createContext<Runner | null>(null)
@@ -149,6 +151,16 @@ export function RunnerProvider({ day, children }: { day: Day; children: ReactNod
     await refresh(true)
   }, [day, exec, refresh, reset])
 
-  const value = { outcomes, running, starting, started, tables, flash, run, runAll, reset }
+  // For "Check my work": asks the database a yes/no question without touching the results or the panel.
+  const check = useCallback(
+    async (sql: string) => {
+      const outcome = await exec(sql)
+      if (!outcome.ok) return null
+      return outcome.results[outcome.results.length - 1]?.rows[0]?.[0] === true
+    },
+    [exec],
+  )
+
+  const value = { outcomes, running, starting, started, tables, flash, run, runAll, reset, check }
   return <RunnerContext.Provider value={value}>{children}</RunnerContext.Provider>
 }

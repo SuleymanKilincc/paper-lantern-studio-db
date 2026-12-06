@@ -224,7 +224,13 @@ export function formatValue(value: unknown, type: number): string {
   if (value === null || value === undefined) return 'NULL'
   if (value instanceof Date) {
     if (type === DATE) return value.toISOString().slice(0, 10)
-    if (type === TIMESTAMP || type === TIMESTAMPTZ) return value.toISOString().replace('T', ' ').replace('.000Z', '')
+    // A timestamp WITHOUT time zone has no zone of its own: PGlite builds the Date from its text in the
+    // browser's local zone, so read it back with the local getters (toISOString would shift it by the offset).
+    if (type === TIMESTAMP) {
+      const p = (n: number) => String(n).padStart(2, '0')
+      return `${value.getFullYear()}-${p(value.getMonth() + 1)}-${p(value.getDate())} ${p(value.getHours())}:${p(value.getMinutes())}:${p(value.getSeconds())}`
+    }
+    if (type === TIMESTAMPTZ) return value.toISOString().replace('T', ' ').replace('.000Z', '+00')
     return value.toISOString()
   }
   if (typeof value === 'object') return JSON.stringify(value)

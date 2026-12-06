@@ -133,5 +133,21 @@
         "tr": "İlki sütun seçer (bütün satırlar, tek sütun). İkincisi satır seçer (bütün sütunlar, yalnızca 2. kattaki satırlar)."
       }
     }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: the QA department exists, on floor 2",
+        "tr": "1. görev: QA departmanı var ve 2. katta"
+      },
+      "sql": "SELECT count(*) = 1 FROM departments WHERE department_name = 'QA' AND floor = 2"
+    },
+    {
+      "label": {
+        "en": "Task 2: a department now appears twice (the problem Day 4 solves)",
+        "tr": "2. görev: bir departman artık iki kez görünüyor (4. Günün çözeceği sorun)"
+      },
+      "sql": "SELECT count(*) > 0 FROM (SELECT department_name FROM departments GROUP BY department_name HAVING count(*) > 1) AS d"
+    }
   ]
 }

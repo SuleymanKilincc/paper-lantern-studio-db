@@ -233,6 +233,12 @@ Sütun satırlardan sonra eklendi ve veritabanına henüz kimse katları söylem
 4. İki kesimi birleştir: sütunun adını `SELECT`'ten sonra, koşulu `WHERE`'den sonra yaz.
 </details>
 
+
+<div data-widget="checks">
+
+*Web sitesinde **Çalışmamı kontrol et** bu görevlerden hangilerinin tamam olduğunu gösterir.*
+
+</div>
 ---
 
 <details>

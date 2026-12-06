@@ -1,0 +1,152 @@
+{
+  "day": 2,
+  "week": 1,
+  "title": {
+    "en": "Data types and NULL",
+    "tr": "Veri tipleri ve NULL"
+  },
+  "summary": {
+    "en": "The everyday data types, why money is never a float, and what NULL really means: unknown is not zero and not empty.",
+    "tr": "Gündelik veri tipleri, para neden asla float olmaz ve NULL gerçekte ne demek: bilinmeyen, sıfır ya da boş değildir."
+  },
+  "concepts": {
+    "en": [
+      "data type",
+      "INTEGER",
+      "NUMERIC",
+      "float",
+      "VARCHAR / TEXT",
+      "DATE / TIMESTAMP",
+      "BOOLEAN",
+      "NULL",
+      "IS NULL",
+      "DROP TABLE"
+    ],
+    "tr": [
+      "veri tipi",
+      "INTEGER",
+      "NUMERIC",
+      "float",
+      "VARCHAR / TEXT",
+      "DATE / TIMESTAMP",
+      "BOOLEAN",
+      "NULL",
+      "IS NULL",
+      "DROP TABLE"
+    ]
+  },
+  "sql": [
+    "01_float_trap.sql",
+    "02_type_tour.sql",
+    "03_drop_type_tour.sql",
+    "04_add_budget.sql",
+    "05_null_is_not_zero.sql",
+    "06_asking_about_null.sql",
+    "07_precision_and_scale.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "Which type is right for a department's budget?",
+        "tr": "Bir departmanın bütçesi için hangi tip doğru?"
+      },
+      "options": [
+        {
+          "en": "DOUBLE PRECISION",
+          "tr": "DOUBLE PRECISION"
+        },
+        {
+          "en": "NUMERIC(12,2)",
+          "tr": "NUMERIC(12,2)"
+        },
+        {
+          "en": "VARCHAR(50)",
+          "tr": "VARCHAR(50)"
+        },
+        {
+          "en": "INTEGER",
+          "tr": "INTEGER"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "NUMERIC(12,2) is exact, so the cents always add up. DOUBLE PRECISION is approximate, VARCHAR cannot be added up, and INTEGER would lose the cents.",
+        "tr": "NUMERIC(12,2) tam olduğu için kuruşlar hep tutar. DOUBLE PRECISION yaklaşıktır, VARCHAR toplanamaz, INTEGER ise kuruşları kaybeder."
+      }
+    },
+    {
+      "question": {
+        "en": "What does SELECT department_name FROM departments WHERE budget = NULL return?",
+        "tr": "SELECT department_name FROM departments WHERE budget = NULL ne döndürür?"
+      },
+      "options": [
+        {
+          "en": "Audio, the department whose budget is NULL",
+          "tr": "Audio, bütçesi NULL olan departman"
+        },
+        {
+          "en": "Every department",
+          "tr": "Bütün departmanlar"
+        },
+        {
+          "en": "No rows",
+          "tr": "Hiç satır"
+        },
+        {
+          "en": "An error",
+          "tr": "Bir hata"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Comparing with NULL gives “unknown”, and WHERE keeps only the rows where the condition is true. Use IS NULL.",
+        "tr": "NULL ile karşılaştırma “bilinmiyor” verir ve WHERE yalnızca koşulun doğru olduğu satırları tutar. IS NULL kullan."
+      }
+    },
+    {
+      "question": {
+        "en": "What is 100000 + NULL?",
+        "tr": "100000 + NULL kaç eder?"
+      },
+      "options": [
+        {
+          "en": "100000",
+          "tr": "100000"
+        },
+        {
+          "en": "0",
+          "tr": "0"
+        },
+        {
+          "en": "NULL",
+          "tr": "NULL"
+        },
+        {
+          "en": "An error",
+          "tr": "Bir hata"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "An unknown amount plus anything is still unknown, so the result is NULL.",
+        "tr": "Bilinmeyen bir miktar artı herhangi bir şey hâlâ bilinmez; sonuç NULL."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: Audio has a budget of 95000.75",
+        "tr": "1. görev: Audio'nun bütçesi 95000.75"
+      },
+      "sql": "SELECT budget = 95000.75 FROM departments WHERE department_name = 'Audio'"
+    },
+    {
+      "label": {
+        "en": "Task 2: the departments table has a head_name column",
+        "tr": "2. görev: departments tablosunda head_name sütunu var"
+      },
+      "sql": "SELECT count(*) = 1 FROM information_schema.columns WHERE table_name = 'departments' AND column_name = 'head_name'"
+    }
+  ]
+}

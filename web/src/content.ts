@@ -14,6 +14,12 @@ export interface QuizItem {
   explanation: Text
 }
 
+/** A challenge task the site can verify: `sql` is a SELECT whose first value is true when the task is done. */
+export interface CheckItem {
+  label: Text
+  sql: string
+}
+
 export interface DayMeta {
   day: number
   week: number
@@ -22,6 +28,7 @@ export interface DayMeta {
   concepts: Record<Lang, string[]>
   sql: string[]
   quiz?: QuizItem[]
+  checks?: CheckItem[]
 }
 
 export interface Page {
@@ -35,6 +42,7 @@ export interface Page {
   /** file name -> URL of an image next to the README */
   images: Record<string, string>
   quiz?: QuizItem[]
+  checks?: CheckItem[]
 }
 
 export interface Day extends DayMeta, Page {

@@ -123,6 +123,17 @@ dayFolders.forEach((folder, i) => {
     if (!isText(q.explanation)) errors.push(`${at}: needs explanation.en and explanation.tr`)
   })
 
+  // "Check my work": read-only yes/no questions about the learner's database (the checks widget runs them).
+  const checksWidget = ['README.md', 'README.tr.md'].map(r => existsSync(join(dir, r)) && readFileSync(join(dir, r), 'utf8').includes('data-widget="checks"'))
+  if (checksWidget[0] !== checksWidget[1]) errors.push(`${where}: only one of the two READMEs has the checks widget`)
+  if (checksWidget[0] && !meta.checks?.length) errors.push(`${where}: the README has a checks widget but day.json has no "checks"`)
+  if (!checksWidget[0] && meta.checks) errors.push(`${where}: day.json has "checks" but the README has no checks widget`)
+  ;(meta.checks ?? []).forEach((c, n) => {
+    const at = `${where}/day.json checks[${n}]`
+    if (!isText(c.label)) errors.push(`${at}: needs label.en and label.tr`)
+    if (typeof c.sql !== 'string' || !/^\s*select\b/i.test(c.sql)) errors.push(`${at}: "sql" must be a SELECT (checks never change data)`)
+  })
+
   // The course map (days/roadmap.json) must agree with the days that are written.
   const planned = roadmap.find(r => r.day === meta.day)
   if (!planned) errors.push(`${where}: day ${meta.day} is missing from days/roadmap.json`)
