@@ -1,0 +1,145 @@
+{
+  "day": 6,
+  "week": 1,
+  "title": {
+    "en": "Repeated data and anomalies",
+    "tr": "Tekrar eden veri ve anomaliler"
+  },
+  "summary": {
+    "en": "One typo makes the studio miscount its programmers. Why copied data goes wrong, and how a table of jobs fixes it.",
+    "tr": "Tek bir yazım hatası yüzünden stüdyo programcılarını yanlış sayıyor. Kopyalanan veri neden bozulur ve bir unvan tablosu bunu nasıl çözer."
+  },
+  "concepts": {
+    "en": [
+      "redundancy",
+      "update anomaly",
+      "insertion anomaly",
+      "deletion anomaly",
+      "lookup table",
+      "ALTER TABLE … DROP COLUMN"
+    ],
+    "tr": [
+      "veri tekrarı",
+      "güncelleme anomalisi",
+      "ekleme anomalisi",
+      "silme anomalisi",
+      "başvuru tablosu",
+      "ALTER TABLE … DROP COLUMN"
+    ]
+  },
+  "sql": [
+    "01_count_titles.sql",
+    "02_update_anomaly.sql",
+    "03_delete_anomaly.sql",
+    "04_create_jobs.sql",
+    "05_link_employees.sql",
+    "06_fix_the_typo.sql",
+    "07_drop_old_column.sql",
+    "08_count_again.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "A job is renamed, but one of the rows holding the old title is missed. What is this?",
+        "tr": "Bir unvanın adı değiştiriliyor ama eski unvanı taşıyan satırlardan biri atlanıyor. Bunun adı ne?"
+      },
+      "options": [
+        {
+          "en": "Deletion anomaly",
+          "tr": "Silme anomalisi"
+        },
+        {
+          "en": "Update anomaly",
+          "tr": "Güncelleme anomalisi"
+        },
+        {
+          "en": "Insertion anomaly",
+          "tr": "Ekleme anomalisi"
+        },
+        {
+          "en": "A syntax error",
+          "tr": "Sözdizimi hatası"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The same fact lives in many rows, so changing it can leave the copies disagreeing.",
+        "tr": "Aynı bilgi birçok satırda durduğu için, değiştirirken kopyalar birbirini tutmaz hâle gelebilir."
+      }
+    },
+    {
+      "question": {
+        "en": "Job titles exist only inside employees. How do you record a new job nobody holds yet?",
+        "tr": "Unvanlar yalnızca employees içinde duruyor. Henüz kimsenin yapmadığı yeni bir işi nasıl kaydedersin?"
+      },
+      "options": [
+        {
+          "en": "You cannot, without inventing a fake employee",
+          "tr": "Sahte bir çalışan uydurmadan kaydedemezsin"
+        },
+        {
+          "en": "With UPDATE",
+          "tr": "UPDATE ile"
+        },
+        {
+          "en": "PostgreSQL adds it automatically",
+          "tr": "PostgreSQL kendiliğinden ekler"
+        },
+        {
+          "en": "With SELECT DISTINCT",
+          "tr": "SELECT DISTINCT ile"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "That is the insertion anomaly: one fact cannot be stored without another one.",
+        "tr": "Bu ekleme anomalisidir: bir bilgi, başka bir bilgi olmadan saklanamıyor."
+      }
+    },
+    {
+      "question": {
+        "en": "Why can the “Programer” typo no longer happen to an employee?",
+        "tr": "“Programer” yazım hatası artık bir çalışanın başına neden gelemez?"
+      },
+      "options": [
+        {
+          "en": "PostgreSQL checks spelling",
+          "tr": "PostgreSQL yazım denetimi yapar"
+        },
+        {
+          "en": "Employees store a number that must exist in jobs; the title is written only once",
+          "tr": "Çalışanlar jobs içinde var olması gereken bir sayı tutar; unvan yalnızca bir kez yazılır"
+        },
+        {
+          "en": "The column is now shorter",
+          "tr": "Sütun artık daha kısa"
+        },
+        {
+          "en": "It still can, exactly as before",
+          "tr": "Aynen eskisi gibi yine olabilir"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "A typo in jobs is still possible, but it would be one row, visible to everyone and fixed with one UPDATE.",
+        "tr": "jobs içinde yazım hatası yine mümkün, ama tek satır olur, herkes görür ve tek UPDATE ile düzelir."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: Artist is now called 2D Artist",
+        "tr": "1. görev: Artist'in adı artık 2D Artist"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM jobs WHERE job_title = '2D Artist') AND NOT EXISTS (SELECT 1 FROM jobs WHERE job_title = 'Artist')"
+    },
+    {
+      "label": {
+        "en": "Task 2: Composer exists and nobody holds it",
+        "tr": "2. görev: Composer var ve kimse yapmıyor"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM jobs AS j WHERE j.job_title = 'Composer' AND NOT EXISTS (SELECT 1 FROM employees AS e WHERE e.job_id = j.job_id))"
+    }
+  ]
+}
