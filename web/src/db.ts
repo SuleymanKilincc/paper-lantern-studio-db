@@ -18,7 +18,7 @@ export type RunOutcome =
 export interface TableInfo {
   name: string
   rows: number
-  columns: { name: string; type: string; pk: boolean; notNull: boolean; fk?: string }[]
+  columns: { name: string; type: string; pk: boolean; unique: boolean; notNull: boolean; fk?: string }[]
   /** The first rows, as text (null = NULL), in the order SELECT * returns them. */
   sample: (string | null)[][]
   /** More rows exist than the sample holds. */
@@ -151,11 +151,13 @@ export class DayDatabase {
       type: string
       notnull: boolean
       pk: boolean
+      uniq: boolean
       fk: string | null
     }>(`
       SELECT c.relname AS tbl, a.attname AS col, format_type(a.atttypid, a.atttypmod) AS type,
              a.attnotnull AS notnull,
              EXISTS (SELECT 1 FROM pg_constraint k WHERE k.conrelid = c.oid AND k.contype = 'p' AND a.attnum = ANY (k.conkey)) AS pk,
+             EXISTS (SELECT 1 FROM pg_constraint k WHERE k.conrelid = c.oid AND k.contype IN ('p', 'u') AND k.conkey = ARRAY[a.attnum]) AS uniq,
              (SELECT f.relname FROM pg_constraint k JOIN pg_class f ON f.oid = k.confrelid
                WHERE k.conrelid = c.oid AND k.contype = 'f' AND a.attnum = ANY (k.conkey) LIMIT 1) AS fk
         FROM pg_class c
@@ -166,7 +168,7 @@ export class DayDatabase {
     const tables = new Map<string, TableInfo>()
     for (const r of cols.rows) {
       if (!tables.has(r.tbl)) tables.set(r.tbl, { name: r.tbl, rows: 0, columns: [], sample: [], truncated: false })
-      tables.get(r.tbl)!.columns.push({ name: r.col, type: shortType(r.type), pk: r.pk, notNull: r.notnull, fk: r.fk ?? undefined })
+      tables.get(r.tbl)!.columns.push({ name: r.col, type: shortType(r.type), pk: r.pk, unique: r.uniq, notNull: r.notnull, fk: r.fk ?? undefined })
     }
     if (tables.size) {
       const q = [...tables.keys()].map(t => `SELECT '${t.replace(/'/g, "''")}' AS t, count(*)::int AS n FROM public."${t.replace(/"/g, '""')}"`).join(' UNION ALL ')

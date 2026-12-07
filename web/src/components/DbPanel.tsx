@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import type { TableInfo } from '../db'
 import { useLang } from '../i18n'
 import { useRunner, type Flash } from '../runner'
+import ErDiagram from './ErDiagram'
 
 // "What is in the database right now?" Every table with its columns, types and keys, and its
 // first rows — refreshed after every run. What just changed lights up for a moment:
@@ -165,6 +166,7 @@ function PanelBody() {
       <Legend />
       <div className="space-y-3">
         {tables.length === 0 && flash.removed.length === 0 && <p className="text-sm text-stone-500">{t.panelEmpty}</p>}
+        <ErDiagram tables={tables} flash={flash} />
         {tables.map(table => (
           <TableCard key={table.name} table={table} flash={flash} />
         ))}
