@@ -18,6 +18,9 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 | 2 | [Data types and NULL](days/day02-types-and-null/README.md) | The everyday types, why money is never a float, what NULL really means |
 | 3 | [Changing data: INSERT, UPDATE, DELETE](days/day03-changing-data/README.md) | Adding, changing and removing rows; what happens when you forget the WHERE |
 | 4 | [Primary key and IDENTITY](days/day04-primary-key/README.md) | Why every row needs an identity, and how IDENTITY hands out the numbers |
+| 5 | [Relationships: foreign key, 1:N](days/day05-relationships/README.md) | How rows point at each other, one-to-many, and how the database keeps the pointers honest |
+| 6 | [Repeated data and anomalies](days/day06-anomalies/README.md) | Why copied facts go wrong (update, insert, delete anomalies) and the table that fixes it |
+| 7 | [Constraints](days/day07-constraints/README.md) 🔥 | NOT NULL, UNIQUE, CHECK, DEFAULT, and the first hiring-wave crisis |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 

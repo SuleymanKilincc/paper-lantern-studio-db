@@ -18,6 +18,9 @@ PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığı
 | 2 | [Veri tipleri ve NULL](days/day02-types-and-null/README.tr.md) | Gündelik tipler, para neden asla float olmaz, NULL gerçekte ne demek |
 | 3 | [Veriyi değiştirmek: INSERT, UPDATE, DELETE](days/day03-changing-data/README.tr.md) | Satır eklemek, değiştirmek, silmek; WHERE'i unutursan ne olur |
 | 4 | [Birincil anahtar ve IDENTITY](days/day04-primary-key/README.tr.md) | Her satırın neden kimliğe ihtiyacı var, IDENTITY numaraları nasıl dağıtır |
+| 5 | [İlişkiler: yabancı anahtar, 1:N](days/day05-relationships/README.tr.md) | Satırlar birbirini nasıl gösterir, bire-çok ve veritabanı bu okları nasıl dürüst tutar |
+| 6 | [Tekrar eden veri ve anomaliler](days/day06-anomalies/README.tr.md) | Kopyalanan bilgi neden bozulur (güncelleme, ekleme, silme anomalisi) ve bunu çözen tablo |
+| 7 | [Kısıtlar](days/day07-constraints/README.tr.md) 🔥 | NOT NULL, UNIQUE, CHECK, DEFAULT ve ilk işe alım krizi |
 
 Yeni günler yolda; plan için [yol haritasına](ROADMAP.md), karakterler için [kadroya](CAST.md) bak (İngilizce).
 

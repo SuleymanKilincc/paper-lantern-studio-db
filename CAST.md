@@ -37,7 +37,7 @@ In a README a line of dialogue is written as `> **Name:** text`; the website tur
 
 ## Only in the data (never speak)
 
-Amara Okafor (producer, Nigeria), Lucas Moreau (sound designer, France), Sofia Herrera (artist, Mexico), Mateus Silva (programmer, Brazil), and every generated employee from the hiring waves.
+Amara Okafor (producer, Nigeria), Lucas Moreau (sound designer, France), Sofia Herrera (artist, Mexico), Mateus Silva (programmer, Brazil), Deniz Yilmaz (artist, Türkiye), Yuki Tanaka (QA tester, Japan), and every generated employee from the hiring waves.
 
 ## Hiring waves
 

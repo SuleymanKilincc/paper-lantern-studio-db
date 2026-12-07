@@ -26,9 +26,9 @@ Status: ✅ written · ⏳ planned.
 | 2 | Data types and NULL (INTEGER, NUMERIC vs REAL for money, TEXT, DATE, BOOLEAN; "unknown" vs empty) | Budgets get numbers, some facts are not known yet | ✅ |
 | 3 | Changing data: INSERT, UPDATE, DELETE, WHERE — and the UPDATE without WHERE disaster | A department moves floors; someone forgets the WHERE | ✅ |
 | 4 | Primary key and IDENTITY: telling rows apart. `ADD COLUMN department_id … GENERATED ALWAYS AS IDENTITY PRIMARY KEY` numbers the existing rows by itself | The duplicate rows from Day 1's challenge | ✅ |
-| 5 | Relationships: foreign key, 1:N | The first employees join departments | ⏳ |
-| 6 | Repeated data and anomalies (update, insert, delete) | The "Programer" typo; job titles move to their own table | ⏳ |
-| 7 | Constraints: NOT NULL, UNIQUE, CHECK, DEFAULT · 🔥 crisis | Hiring wave 1 — a wrong department number, caught by the foreign key; Priya breaks constraints on purpose | ⏳ |
+| 5 | Relationships: foreign key, 1:N | The first employees join departments | ✅ |
+| 6 | Repeated data and anomalies (update, insert, delete) | The "Programer" typo; job titles move to their own table | ✅ |
+| 7 | Constraints: NOT NULL, UNIQUE, CHECK, DEFAULT · 🔥 crisis | Hiring wave 1 — a wrong department number, caught by the foreign key; Priya breaks constraints on purpose | ✅ |
 
 ## Week 2 — Design
 
