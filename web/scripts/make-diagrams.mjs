@@ -6,6 +6,7 @@ import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const day01 = fileURLToPath(new URL('../../days/day01-your-first-table/', import.meta.url))
+const day05 = fileURLToPath(new URL('../../days/day05-relationships/', import.meta.url))
 
 const C = {
   bg: '#0f0f17',
@@ -118,6 +119,54 @@ ${table(R, 'rows')}<text x="360" y="272" ${SANS} font-size="12" fill="${C.muted}
 `
 }
 
+
+// Day 5: each employee row points, by number, at one department row (one-to-many).
+function relationship(t) {
+  const h = 34, top = 70
+  const box = (x, w1, w2, head, rows, pkCol) => {
+    const bottom = top + h * (rows.length + 1)
+    let s = `<rect x="${x}" y="${top}" width="${w1 + w2}" height="${bottom - top}" rx="6" fill="none" stroke="${C.line}"/>
+<rect x="${pkCol === 0 ? x : x + w1}" y="${top}" width="${pkCol === 0 ? w1 : w2}" height="${bottom - top}" fill="${C.col}" fill-opacity="0.12"/>
+<line x1="${x}" y1="${top + h}" x2="${x + w1 + w2}" y2="${top + h}" stroke="${C.line}"/>
+<line x1="${x + w1}" y1="${top}" x2="${x + w1}" y2="${bottom}" stroke="${C.line}"/>
+<text x="${x + 10}" y="${top + 22}" ${MONO} font-size="12" fill="${pkCol === 0 ? C.col : C.muted}">${head[0]}</text>
+<text x="${x + w1 + 10}" y="${top + 22}" ${MONO} font-size="12" fill="${pkCol === 1 ? C.col : C.muted}">${head[1]}</text>
+`
+    rows.forEach((r, i) => {
+      const y = top + h * (i + 1)
+      s += `<text x="${x + 10}" y="${y + 22}" ${MONO} font-size="13" fill="${C.text}">${r[0]}</text>
+<text x="${x + w1 + 10}" y="${y + 22}" ${MONO} font-size="13" fill="${C.text}">${r[1]}</text>
+`
+    })
+    return s
+  }
+  const departments = [['Programming', '2'], ['Art', '7']]
+  const employees = [['2', 'Emre Aksoy'], ['2', 'Kenji Watanabe'], ['7', 'Hana Kim']]
+  const mid = i => top + h * (i + 1) + h / 2
+  const L = 30, R = 420
+  const leftEdge = L + 280
+  const arrows = employees
+    .map(([dep], i) => {
+      const target = departments.findIndex(d => d[1] === dep)
+      const color = dep === '2' ? C.row : C.cell
+      return `<path d="M${R} ${mid(i)} C ${R - 50} ${mid(i)}, ${leftEdge + 50} ${mid(target)}, ${leftEdge + 6} ${mid(target)}" fill="none" stroke="${color}" stroke-width="1.8"/>
+<path d="M${leftEdge + 14} ${mid(target) - 5} L${leftEdge + 4} ${mid(target)} L${leftEdge + 14} ${mid(target) + 5}" fill="none" stroke="${color}" stroke-width="1.8"/>`
+    })
+    .join('\n')
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="${esc(t.aria)}">
+<rect width="720" height="280" rx="14" fill="${C.bg}"/>
+<text x="${L}" y="34" ${MONO} font-size="15" font-weight="600" fill="${C.text}">departments</text>
+<text x="${L}" y="54" ${SANS} font-size="12" fill="${C.muted}">${esc(t.one)}</text>
+<text x="${R}" y="34" ${MONO} font-size="15" font-weight="600" fill="${C.text}">employees</text>
+<text x="${R}" y="54" ${SANS} font-size="12" fill="${C.muted}">${esc(t.many)}</text>
+${box(L, 170, 110, ['department_name', 'department_id'], departments, 1)}
+${box(R, 120, 150, ['department_id', 'full_name'], employees, 0)}
+${arrows}
+<text x="360" y="252" ${SANS} font-size="12" fill="${C.muted}" text-anchor="middle">${esc(t.caption)}</text>
+</svg>
+`
+}
+
 const text = {
   en: {
     anatomy: {
@@ -138,6 +187,12 @@ const text = {
       rowsTitle: 'Choosing rows',
       rowsNote: 'a horizontal cut: every column, fewer rows',
       caption: 'Both answers are tables again — so they can be cut further.',
+    },
+    relationship: {
+      aria: 'Three employee rows each point by number at one department row',
+      one: '1 department …',
+      many: '… many employees (N)',
+      caption: 'The arrow is just a number: employees.department_id must exist in departments.department_id.',
     },
   },
   tr: {
@@ -160,6 +215,12 @@ const text = {
       rowsNote: 'yatay kesim: bütün sütunlar, daha az satır',
       caption: 'İki cevap da yine bir tablodur; bu yüzden daha da kesilebilir.',
     },
+    relationship: {
+      aria: 'Üç çalışan satırı, numarayla birer departman satırını gösteriyor',
+      one: '1 departman …',
+      many: '… çok sayıda çalışan (N)',
+      caption: 'Ok yalnızca bir sayıdır: employees.department_id, departments.department_id içinde olmak zorunda.',
+    },
   },
 }
 
@@ -167,5 +228,6 @@ for (const [lang, t] of Object.entries(text)) {
   const suffix = lang === 'en' ? '' : `.${lang}`
   writeFileSync(`${day01}anatomy${suffix}.svg`, anatomy(t.anatomy))
   writeFileSync(`${day01}slicing${suffix}.svg`, slicing(t.slicing))
+  writeFileSync(`${day05}relationship${suffix}.svg`, relationship(t.relationship))
 }
 console.log('✓ diagrams written to', day01)

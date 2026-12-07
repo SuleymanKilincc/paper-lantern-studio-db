@@ -1,0 +1,143 @@
+{
+  "day": 5,
+  "week": 1,
+  "title": {
+    "en": "Relationships: foreign key, 1:N",
+    "tr": "İlişkiler: yabancı anahtar, 1:N"
+  },
+  "summary": {
+    "en": "The studio gets its first employees. How a row points at a row in another table, and how the database keeps those arrows honest.",
+    "tr": "Stüdyo ilk çalışanlarına kavuşuyor. Bir satır başka tablodaki bir satırı nasıl gösterir ve veritabanı bu okları nasıl dürüst tutar."
+  },
+  "concepts": {
+    "en": [
+      "relationship",
+      "foreign key",
+      "REFERENCES",
+      "one-to-many (1:N)",
+      "referential integrity",
+      "JOIN (first look)"
+    ],
+    "tr": [
+      "ilişki",
+      "yabancı anahtar",
+      "REFERENCES",
+      "bire-çok (1:N)",
+      "referans bütünlüğü",
+      "JOIN (ilk bakış)"
+    ]
+  },
+  "sql": [
+    "01_department_ids.sql",
+    "02_create_employees.sql",
+    "03_first_employees.sql",
+    "04_who_works_where.sql",
+    "05_one_to_many.sql",
+    "06_rename_once.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "What does REFERENCES departments (department_id) guarantee?",
+        "tr": "REFERENCES departments (department_id) neyi garanti eder?"
+      },
+      "options": [
+        {
+          "en": "Every employee gets a department of their own",
+          "tr": "Her çalışan kendine ait bir departman alır"
+        },
+        {
+          "en": "Every department_id in employees (that is not NULL) exists in departments",
+          "tr": "employees içindeki (NULL olmayan) her department_id, departments içinde vardır"
+        },
+        {
+          "en": "Departments can never be renamed",
+          "tr": "Departmanların adı asla değiştirilemez"
+        },
+        {
+          "en": "Employees are stored sorted by department",
+          "tr": "Çalışanlar departmana göre sıralı saklanır"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "That is referential integrity: no employee can point at a department that is not there.",
+        "tr": "Bu referans bütünlüğüdür: hiçbir çalışan var olmayan bir departmanı gösteremez."
+      }
+    },
+    {
+      "question": {
+        "en": "One department has many employees. In which table does the foreign key go?",
+        "tr": "Bir departmanın çok çalışanı var. Yabancı anahtar hangi tabloya konur?"
+      },
+      "options": [
+        {
+          "en": "departments",
+          "tr": "departments"
+        },
+        {
+          "en": "employees",
+          "tr": "employees"
+        },
+        {
+          "en": "Both of them",
+          "tr": "İkisine de"
+        },
+        {
+          "en": "Neither: the database remembers by itself",
+          "tr": "Hiçbirine: veritabanı kendisi hatırlar"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The foreign key goes on the “many” side: each person records one department.",
+        "tr": "Yabancı anahtar “çok” tarafına konur: her kişi bir departman kaydeder."
+      }
+    },
+    {
+      "question": {
+        "en": "What happens if you delete a department that still has employees?",
+        "tr": "Hâlâ çalışanı olan bir departmanı silersen ne olur?"
+      },
+      "options": [
+        {
+          "en": "The employees are deleted too",
+          "tr": "Çalışanlar da silinir"
+        },
+        {
+          "en": "Their department_id becomes NULL",
+          "tr": "department_id değerleri NULL olur"
+        },
+        {
+          "en": "PostgreSQL refuses with a foreign key error",
+          "tr": "PostgreSQL yabancı anahtar hatasıyla reddeder"
+        },
+        {
+          "en": "Nothing happens, silently",
+          "tr": "Sessizce hiçbir şey olmaz"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Refusing is the default. Other behaviours (ON DELETE CASCADE, SET NULL) must be chosen on purpose.",
+        "tr": "Reddetmek varsayılandır. Başka davranışlar (ON DELETE CASCADE, SET NULL) bilerek seçilmelidir."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: Amara Okafor works in Production",
+        "tr": "1. görev: Amara Okafor Production'da çalışıyor"
+      },
+      "sql": "SELECT count(*) = 1 FROM employees AS e JOIN departments AS d ON d.department_id = e.department_id WHERE e.full_name = 'Amara Okafor' AND d.department_name = 'Production'"
+    },
+    {
+      "label": {
+        "en": "Task 2: Sofia Herrera is in Game Design",
+        "tr": "2. görev: Sofia Herrera Game Design'da"
+      },
+      "sql": "SELECT count(*) = 1 FROM employees AS e JOIN departments AS d ON d.department_id = e.department_id WHERE e.full_name = 'Sofia Herrera' AND d.department_name = 'Game Design'"
+    }
+  ]
+}
