@@ -21,6 +21,7 @@ PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığı
 | 5 | [İlişkiler: yabancı anahtar, 1:N](days/day05-relationships/README.tr.md) | Satırlar birbirini nasıl gösterir, bire-çok ve veritabanı bu okları nasıl dürüst tutar |
 | 6 | [Tekrar eden veri ve anomaliler](days/day06-anomalies/README.tr.md) | Kopyalanan bilgi neden bozulur (güncelleme, ekleme, silme anomalisi) ve bunu çözen tablo |
 | 7 | [Kısıtlar](days/day07-constraints/README.tr.md) 🔥 | NOT NULL, UNIQUE, CHECK, DEFAULT ve ilk işe alım krizi |
+| 8 | [ER modeli](days/day08-er-model/README.tr.md) | Varlık, nitelik, ilişki ve kardinalite: kurmadan önce stüdyoyu çizmek |
 
 Yeni günler yolda; plan için [yol haritasına](ROADMAP.md), karakterler için [kadroya](CAST.md) bak (İngilizce).
 

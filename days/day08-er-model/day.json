@@ -1,0 +1,148 @@
+{
+  "day": 8,
+  "week": 2,
+  "title": {
+    "en": "The ER model",
+    "tr": "ER modeli"
+  },
+  "summary": {
+    "en": "Before building more, Hana draws the studio: entities, attributes, relationships and how many go with how many.",
+    "tr": "Daha fazlasını kurmadan önce Hana stüdyoyu çiziyor: varlıklar, nitelikler, ilişkiler ve kaçın kaçla eşleştiği."
+  },
+  "concepts": {
+    "en": [
+      "entity",
+      "attribute",
+      "relationship",
+      "cardinality",
+      "participation",
+      "crow's foot"
+    ],
+    "tr": [
+      "varlık",
+      "nitelik",
+      "ilişki",
+      "kardinalite",
+      "katılım",
+      "karga ayağı"
+    ]
+  },
+  "sql": [
+    "01_find_entities.sql",
+    "02_find_attributes.sql",
+    "03_find_relationships.sql",
+    "04_count_per_department.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "“Players write reviews about games.” Which word is a relationship?",
+        "tr": "“Oyuncular oyunlar hakkında yorum yazar.” Hangi sözcük bir ilişkidir?"
+      },
+      "options": [
+        {
+          "en": "Players",
+          "tr": "Oyuncular"
+        },
+        {
+          "en": "write",
+          "tr": "yazar"
+        },
+        {
+          "en": "games",
+          "tr": "oyunlar"
+        },
+        {
+          "en": "None of them",
+          "tr": "Hiçbiri"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Nouns are candidate entities; the verb that connects them is the relationship. (A review itself has text and a date, so it will likely become an entity too.)",
+        "tr": "İsimler varlık adayıdır; onları bağlayan fiil ilişkidir. (Yorumun kendi metni ve tarihi olduğu için o da büyük olasılıkla bir varlık olur.)"
+      }
+    },
+    {
+      "question": {
+        "en": "Game Design has exactly one employee today. Is Department–Employee therefore 1:1 for Game Design?",
+        "tr": "Game Design'da bugün tam bir çalışan var. Öyleyse Game Design için Departman–Çalışan 1:1 midir?"
+      },
+      "options": [
+        {
+          "en": "Yes, the data shows it",
+          "tr": "Evet, veri bunu gösteriyor"
+        },
+        {
+          "en": "No, cardinality is what the rules allow, not what the table happens to hold",
+          "tr": "Hayır, kardinalite tabloda şu an ne olduğu değil, kuralların neye izin verdiğidir"
+        },
+        {
+          "en": "Only until the next INSERT, then the model changes",
+          "tr": "Bir sonraki INSERT'e kadar evet, sonra model değişir"
+        },
+        {
+          "en": "It depends on the floor",
+          "tr": "Kata bağlı"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "A second designer may be hired tomorrow without breaking anything. Data can disprove a rule but never prove it.",
+        "tr": "Yarın ikinci bir tasarımcı işe alınabilir ve hiçbir şey bozulmaz. Veri bir kuralı çürütebilir ama asla kanıtlayamaz."
+      }
+    },
+    {
+      "question": {
+        "en": "Why is there no department_id oval on Employee in the ER drawing?",
+        "tr": "ER çiziminde Çalışan üzerinde neden department_id ovali yok?"
+      },
+      "options": [
+        {
+          "en": "The relationship line already says it; the column appears when we build tables",
+          "tr": "İlişki çizgisi bunu zaten söylüyor; sütun tabloları kurarken ortaya çıkar"
+        },
+        {
+          "en": "Foreign keys are secret",
+          "tr": "Yabancı anahtarlar gizlidir"
+        },
+        {
+          "en": "Employees do not need a department",
+          "tr": "Çalışanların departmana ihtiyacı yok"
+        },
+        {
+          "en": "Hana forgot it",
+          "tr": "Hana unuttu"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "An ER drawing describes the business. The foreign key is one way of storing a relationship, decided one step later (Day 10).",
+        "tr": "ER çizimi işi anlatır. Yabancı anahtar, ilişkiyi saklamanın bir yoludur ve bir adım sonra kararlaştırılır (10. Gün)."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 2: a laptops table with laptop_id, serial_number (required, unique), model and employee_id",
+        "tr": "2. görev: laptop_id, serial_number (zorunlu, tekil), model ve employee_id sütunlu bir laptops tablosu"
+      },
+      "sql": "SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid = to_regclass('public.laptops') AND attname IN ('laptop_id', 'serial_number', 'model', 'employee_id') AND NOT attisdropped) = 4 AND EXISTS (SELECT 1 FROM pg_constraint AS c JOIN pg_attribute AS a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1] WHERE c.contype = 'u' AND c.conrelid = to_regclass('public.laptops') AND a.attname = 'serial_number' AND a.attnotnull)"
+    },
+    {
+      "label": {
+        "en": "Task 2: employee_id points at employees and may be empty",
+        "tr": "2. görev: employee_id, employees tablosunu gösteriyor ve boş kalabiliyor"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_constraint AS c JOIN pg_attribute AS a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1] WHERE c.contype = 'f' AND c.conrelid = to_regclass('public.laptops') AND c.confrelid = to_regclass('public.employees') AND a.attname = 'employee_id' AND NOT a.attnotnull)"
+    },
+    {
+      "label": {
+        "en": "Task 3: one laptop is with Hana Kim and one is in the cupboard",
+        "tr": "3. görev: bir dizüstü Hana Kim'de, bir tanesi dolapta"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM laptops AS l JOIN employees AS e ON e.employee_id = l.employee_id WHERE e.full_name = 'Hana Kim') AND EXISTS (SELECT 1 FROM laptops WHERE employee_id IS NULL)"
+    }
+  ]
+}

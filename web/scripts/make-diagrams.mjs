@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 const day01 = fileURLToPath(new URL('../../days/day01-your-first-table/', import.meta.url))
 const day05 = fileURLToPath(new URL('../../days/day05-relationships/', import.meta.url))
+const day08 = fileURLToPath(new URL('../../days/day08-er-model/', import.meta.url))
 
 const C = {
   bg: '#0f0f17',
@@ -167,6 +168,84 @@ ${arrows}
 `
 }
 
+// Day 8: the studio as an ER drawing in Chen notation (rectangle, oval, diamond).
+function chen(t) {
+  const Y = 175
+  const entity = (x, name) => `<rect x="${x - 60}" y="${Y - 21}" width="120" height="42" rx="4" fill="${C.col}" fill-opacity="0.12" stroke="${C.col}"/>
+<text x="${x}" y="${Y + 5}" ${SANS} font-size="15" font-weight="600" fill="${C.text}" text-anchor="middle">${esc(name)}</text>
+`
+  const attribute = (ex, x, y, name, key) => `<line x1="${x}" y1="${y < Y ? y + 17 : y - 17}" x2="${ex}" y2="${y < Y ? Y - 21 : Y + 21}" stroke="${C.line}"/>
+<ellipse cx="${x}" cy="${y}" rx="60" ry="17" fill="${C.bg}" stroke="${key ? C.row : C.dim}"/>
+<text x="${x}" y="${y + 4}" ${MONO} font-size="11.5" fill="${key ? C.row : C.text}" text-anchor="middle"${key ? ' text-decoration="underline"' : ''}>${name}</text>
+`
+  const diamond = (x, name) => `<path d="M${x - 44} ${Y} L${x} ${Y - 28} L${x + 44} ${Y} L${x} ${Y + 28} Z" fill="${C.cell}" fill-opacity="0.12" stroke="${C.cell}"/>
+<text x="${x}" y="${Y + 4}" ${SANS} font-size="12" fill="${C.text}" text-anchor="middle">${esc(name)}</text>
+`
+  const line = (x1, x2) => `<line x1="${x1}" y1="${Y}" x2="${x2}" y2="${Y}" stroke="${C.muted}" stroke-width="1.5"/>
+`
+  const mark = (x, v) => `<text x="${x}" y="${Y - 8}" ${MONO} font-size="14" font-weight="600" fill="${C.cell}" text-anchor="middle">${v}</text>
+`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-label="${esc(t.aria)}">
+<rect width="840" height="340" rx="14" fill="${C.bg}"/>
+<text x="420" y="34" ${SANS} font-size="13" fill="${C.muted}" text-anchor="middle">${esc(t.legend)}</text>
+`
+  s += attribute(130, 66, 94, 'department_id', true) + attribute(130, 194, 94, 'department_name')
+  s += attribute(130, 66, 256, 'floor') + attribute(130, 194, 256, 'budget')
+  s += attribute(420, 356, 94, 'employee_id', true) + attribute(420, 484, 94, 'full_name')
+  s += attribute(420, 356, 256, 'hired_on') + attribute(420, 484, 256, 'work_email')
+  s += attribute(710, 710, 94, 'job_id', true) + attribute(710, 710, 256, 'job_title')
+  s += line(190, 231) + line(319, 360) + line(480, 521) + line(609, 650)
+  s += entity(130, t.department) + entity(420, t.employee) + entity(710, t.job)
+  s += diamond(275, t.worksIn) + diamond(565, t.has)
+  s += mark(208, '1') + mark(342, 'N') + mark(498, 'N') + mark(632, '1')
+  s += `<text x="420" y="314" ${SANS} font-size="13" fill="${C.muted}" text-anchor="middle">${esc(t.caption)}</text>
+</svg>
+`
+  return s
+}
+
+// The ends of a crow's foot line. x is the box edge, dir points away from the box.
+function crowEnd(x, y, dir, min, max) {
+  const line = d => `<path d="${d}" fill="none" stroke="${C.cell}" stroke-width="1.8"/>`
+  let s = max === 'many' ? line(`M${x + dir * 16} ${y} L${x} ${y - 9} M${x + dir * 16} ${y} L${x} ${y + 9}`) : line(`M${x + dir * 10} ${y - 9} L${x + dir * 10} ${y + 9}`)
+  s += min === 'one' ? line(`M${x + dir * 22} ${y - 9} L${x + dir * 22} ${y + 9}`) : `<circle cx="${x + dir * 23}" cy="${y}" r="5.5" fill="${C.bg}" stroke="${C.cell}" stroke-width="1.8"/>`
+  return s + '\n'
+}
+
+// Day 8: the same model in crow's foot notation.
+function crowsfoot(t) {
+  const top = 40, Y = 133
+  const box = (x, name, attrs) => {
+    let s = `<rect x="${x}" y="${top}" width="190" height="${44 + attrs.length * 26}" rx="6" fill="none" stroke="${C.col}"/>
+<rect x="${x}" y="${top}" width="190" height="34" rx="6" fill="${C.col}" fill-opacity="0.14"/>
+<text x="${x + 95}" y="${top + 22}" ${SANS} font-size="14" font-weight="600" fill="${C.text}" text-anchor="middle">${esc(name)}</text>
+`
+    attrs.forEach((a, i) => {
+      s += `<text x="${x + 38}" y="${top + 57 + i * 26}" ${MONO} font-size="12" fill="${i === 0 ? C.row : C.text}"${i === 0 ? ' text-decoration="underline"' : ''}>${a}</text>
+`
+    })
+    return s
+  }
+  const link = (x1, x2, name) => `<line x1="${x1}" y1="${Y}" x2="${x2}" y2="${Y}" stroke="${C.muted}" stroke-width="1.5"/>
+<text x="${(x1 + x2) / 2}" y="${Y - 16}" ${SANS} font-size="12" fill="${C.muted}" text-anchor="middle">${esc(name)}</text>
+`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" width="840" height="290" role="img" aria-label="${esc(t.aria)}">
+<rect width="840" height="290" rx="14" fill="${C.bg}"/>
+${box(20, t.department, ['department_id', 'department_name', 'floor', 'budget'])}${box(325, t.employee, ['employee_id', 'full_name', 'hired_on', 'work_email'])}${box(630, t.job, ['job_id', 'job_title'])}`
+  s += link(210, 325, t.worksIn) + link(515, 630, t.has)
+  s += crowEnd(210, Y, 1, 'one', 'one') + crowEnd(325, Y, -1, 'zero', 'many')
+  s += crowEnd(515, Y, 1, 'zero', 'many') + crowEnd(630, Y, -1, 'one', 'one')
+  const legend = [['one', 'one'], ['zero', 'one'], ['one', 'many'], ['zero', 'many']]
+  legend.forEach(([min, max], i) => {
+    const x = 40 + i * 205
+    s += `<line x1="${x}" y1="246" x2="${x + 44}" y2="246" stroke="${C.muted}" stroke-width="1.5"/>
+<line x1="${x}" y1="232" x2="${x}" y2="260" stroke="${C.col}" stroke-width="1.5"/>
+${crowEnd(x, 246, 1, min, max)}<text x="${x + 54}" y="251" ${SANS} font-size="13" fill="${C.text}">${esc(t.ends[i])}</text>
+`
+  })
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
     anatomy: {
@@ -193,6 +272,25 @@ const text = {
       one: '1 department …',
       many: '… many employees (N)',
       caption: 'The arrow is just a number: employees.department_id must exist in departments.department_id.',
+    },
+    chen: {
+      aria: 'ER drawing: Employee works in Department (N to 1) and has a Job (N to 1)',
+      legend: 'rectangle = entity · oval = attribute (underlined = key) · diamond = relationship',
+      department: 'Department',
+      employee: 'Employee',
+      job: 'Job',
+      worksIn: 'works in',
+      has: 'has',
+      caption: 'Read it aloud: many employees work in one department; many employees have one job.',
+    },
+    crowsfoot: {
+      aria: 'The same model in crow’s foot notation',
+      department: 'Department',
+      employee: 'Employee',
+      job: 'Job',
+      worksIn: 'works in',
+      has: 'has',
+      ends: ['exactly one', 'zero or one', 'one or many', 'zero or many'],
     },
   },
   tr: {
@@ -221,6 +319,25 @@ const text = {
       many: '… çok sayıda çalışan (N)',
       caption: 'Ok yalnızca bir sayıdır: employees.department_id, departments.department_id içinde olmak zorunda.',
     },
+    chen: {
+      aria: 'ER çizimi: Çalışan bir Departmanda çalışır (N’e 1) ve bir Unvanı vardır (N’e 1)',
+      legend: 'dikdörtgen = varlık · oval = nitelik (altı çizili = anahtar) · eşkenar dörtgen = ilişki',
+      department: 'Departman',
+      employee: 'Çalışan',
+      job: 'Unvan',
+      worksIn: 'çalışır',
+      has: 'sahiptir',
+      caption: 'Sesli oku: birçok çalışan bir departmanda çalışır; birçok çalışan bir unvana sahiptir.',
+    },
+    crowsfoot: {
+      aria: 'Aynı modelin karga ayağı gösterimi',
+      department: 'Departman',
+      employee: 'Çalışan',
+      job: 'Unvan',
+      worksIn: 'çalışır',
+      has: 'sahiptir',
+      ends: ['tam olarak bir', 'sıfır ya da bir', 'bir ya da çok', 'sıfır ya da çok'],
+    },
   },
 }
 
@@ -229,5 +346,7 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day01}anatomy${suffix}.svg`, anatomy(t.anatomy))
   writeFileSync(`${day01}slicing${suffix}.svg`, slicing(t.slicing))
   writeFileSync(`${day05}relationship${suffix}.svg`, relationship(t.relationship))
+  writeFileSync(`${day08}er-chen${suffix}.svg`, chen(t.chen))
+  writeFileSync(`${day08}er-crowsfoot${suffix}.svg`, crowsfoot(t.crowsfoot))
 }
 console.log('✓ diagrams written to', day01)
