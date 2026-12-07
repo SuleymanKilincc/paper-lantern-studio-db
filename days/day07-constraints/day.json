@@ -1,0 +1,157 @@
+{
+  "day": 7,
+  "week": 1,
+  "title": {
+    "en": "Constraints",
+    "tr": "Kısıtlar"
+  },
+  "summary": {
+    "en": "Priya tries to break the database and succeeds. Rules the database enforces itself, and the first hiring wave.",
+    "tr": "Priya veritabanını bozmayı deniyor ve başarıyor. Veritabanının kendi uyguladığı kurallar ve ilk işe alım dalgası."
+  },
+  "concepts": {
+    "en": [
+      "constraint",
+      "NOT NULL",
+      "UNIQUE",
+      "CHECK",
+      "DEFAULT",
+      "all or nothing"
+    ],
+    "tr": [
+      "kısıt",
+      "NOT NULL",
+      "UNIQUE",
+      "CHECK",
+      "DEFAULT",
+      "ya hep ya hiç"
+    ]
+  },
+  "sql": [
+    "01_anything_goes.sql",
+    "02_not_null.sql",
+    "03_unique.sql",
+    "04_check.sql",
+    "05_default.sql",
+    "06_hiring_wave.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "budget has CHECK (budget >= 0). What happens when you store a NULL budget?",
+        "tr": "budget sütununda CHECK (budget >= 0) var. NULL bütçe kaydedersen ne olur?"
+      },
+      "options": [
+        {
+          "en": "It is rejected, NULL is not >= 0",
+          "tr": "Reddedilir, NULL >= 0 değildir"
+        },
+        {
+          "en": "It is accepted: CHECK rejects only a clear “false”",
+          "tr": "Kabul edilir: CHECK yalnızca kesin “yanlış”ı reddeder"
+        },
+        {
+          "en": "It is turned into 0",
+          "tr": "0'a çevrilir"
+        },
+        {
+          "en": "The table is locked",
+          "tr": "Tablo kilitlenir"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "NULL >= 0 is “unknown”, not “false”. If a value is required, add NOT NULL too.",
+        "tr": "NULL >= 0 “yanlış” değil “bilinmiyor”dur. Değer zorunluysa NOT NULL da ekle."
+      }
+    },
+    {
+      "question": {
+        "en": "One INSERT adds three employees. The second names a department that does not exist. How many are added?",
+        "tr": "Tek bir INSERT üç çalışan ekliyor. İkincisi var olmayan bir departman söylüyor. Kaç kişi eklenir?"
+      },
+      "options": [
+        {
+          "en": "Three",
+          "tr": "Üç"
+        },
+        {
+          "en": "Two",
+          "tr": "İki"
+        },
+        {
+          "en": "One",
+          "tr": "Bir"
+        },
+        {
+          "en": "None",
+          "tr": "Hiçbiri"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "A statement succeeds completely or not at all. Day 22 stretches this idea over many statements.",
+        "tr": "Bir komut ya tamamen başarılı olur ya da hiç. 22. Gün bu fikri birden çok komuta genişletiyor."
+      }
+    },
+    {
+      "question": {
+        "en": "When is a column's DEFAULT used?",
+        "tr": "Bir sütunun DEFAULT değeri ne zaman kullanılır?"
+      },
+      "options": [
+        {
+          "en": "Whenever the value is NULL, even if you wrote NULL",
+          "tr": "Değer NULL olan her durumda, NULL'u sen yazsan bile"
+        },
+        {
+          "en": "When the INSERT leaves the column out",
+          "tr": "INSERT sütunu hiç belirtmediğinde"
+        },
+        {
+          "en": "On every UPDATE",
+          "tr": "Her UPDATE'te"
+        },
+        {
+          "en": "Only for the first row",
+          "tr": "Yalnızca ilk satırda"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Writing NULL means “store NULL”. Leaving the column out means “you choose”.",
+        "tr": "NULL yazmak “NULL sakla” demektir. Sütunu hiç yazmamak “sen seç” demektir."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: a Support department on floor 2 with a budget of 40000",
+        "tr": "1. görev: 2. katta, bütçesi 40000 olan Support departmanı"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM departments WHERE department_name = 'Support' AND floor = 2 AND budget = 40000)"
+    },
+    {
+      "label": {
+        "en": "Task 2: the job QA Tester exists",
+        "tr": "2. görev: QA Tester unvanı var"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM jobs WHERE job_title = 'QA Tester')"
+    },
+    {
+      "label": {
+        "en": "Task 3: Yuki Tanaka is a QA Tester in Support, with a work email",
+        "tr": "3. görev: Yuki Tanaka, iş e-postasıyla Support'ta QA Tester"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM employees AS e JOIN departments AS d ON d.department_id = e.department_id JOIN jobs AS j ON j.job_id = e.job_id WHERE e.full_name = 'Yuki Tanaka' AND d.department_name = 'Support' AND j.job_title = 'QA Tester' AND e.work_email IS NOT NULL)"
+    },
+    {
+      "label": {
+        "en": "Task 4: all three founders have a work email",
+        "tr": "4. görev: üç kurucunun da iş e-postası var"
+      },
+      "sql": "SELECT count(work_email) = 3 FROM employees WHERE full_name IN ('Emre Aksoy', 'Marek Nowak', 'Hana Kim')"
+    }
+  ]
+}

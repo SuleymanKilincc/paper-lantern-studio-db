@@ -143,6 +143,13 @@ dayFolders.forEach((folder, i) => {
   const sqlFiles = meta.sql ?? []
   for (const f of sqlFiles) if (!existsSync(join(dir, f))) errors.push(`${where}: day.json lists ${f}, but the file does not exist`)
 
+  // The browser sends a whole file as one query, so statements written before BEGIN join that
+  // transaction and a later ROLLBACK undoes them too. psql runs them one by one and hides this.
+  for (const f of sqlFiles.filter(f => existsSync(join(dir, f)))) {
+    const code = readFileSync(join(dir, f), 'utf8').replace(/--[^\n]*/g, '').trim()
+    if (/\bBEGIN\b/i.test(code) && !/^BEGIN\b/i.test(code)) errors.push(`${where}/${f}: BEGIN must be the first statement of the file`)
+  }
+
   const used = checkReadmes(dir)
   for (const [readme, names] of Object.entries(used)) {
     for (const f of sqlFiles) if (!names.has(f)) errors.push(`${where}/${readme}: no "-- file: ${f}" block for a step listed in day.json`)
