@@ -24,6 +24,11 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* Native scrollbars and form controls follow the dark theme. */
+:root {
+  color-scheme: dark;
+}
+
 body {
   background:
     radial-gradient(900px 520px at 12% -8%, rgb(245 166 35 / 0.11), transparent 65%),

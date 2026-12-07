@@ -51,6 +51,7 @@ function diff(before: TableInfo[], after: TableInfo[]): Flash {
       const oc = oldCols.get(c.name)
       if (!oc || oc.type !== c.type || oc.pk !== c.pk || oc.notNull !== c.notNull || oc.fk !== c.fk) changed.add(`c:${t.name}.${c.name}`)
     }
+    for (const rule of t.rules) if (!o.rules.includes(rule)) changed.add(`k:${t.name}:${rule}`)
     for (const oc of o.columns) if (!t.columns.some(c => c.name === oc.name)) removed.push({ table: t.name, column: oc.name })
     if (!o.truncated && !t.truncated) {
       const side = (x: TableInfo) => ({ columns: x.columns.map(c => c.name), rows: x.sample, pk: x.columns.filter(c => c.pk).map(c => c.name) })

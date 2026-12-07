@@ -15,10 +15,17 @@ export type RunOutcome =
   | { ok: true; results: StatementResult[]; ms: number }
   | { ok: false; error: string; detail?: string; hint?: string }
 
+/** PostgreSQL writes rules back with extra brackets and casts: CHECK ((budget >= (0)::numeric)). */
+function plainRule(rule: string) {
+  return rule.replace(/\((-?[\d.]+)\)::numeric/g, '$1').replace(/^CHECK \(\((.*)\)\)$/, 'CHECK ($1)')
+}
+
 export interface TableInfo {
   name: string
   rows: number
   columns: { name: string; type: string; pk: boolean; unique: boolean; notNull: boolean; fk?: string }[]
+  /** UNIQUE, CHECK and DEFAULT rules, written the way SQL writes them. */
+  rules: string[]
   /** The first rows, as text (null = NULL), in the order SELECT * returns them. */
   sample: (string | null)[][]
   /** More rows exist than the sample holds. */
@@ -167,9 +174,24 @@ export class DayDatabase {
        ORDER BY c.relname, a.attnum`)
     const tables = new Map<string, TableInfo>()
     for (const r of cols.rows) {
-      if (!tables.has(r.tbl)) tables.set(r.tbl, { name: r.tbl, rows: 0, columns: [], sample: [], truncated: false })
+      if (!tables.has(r.tbl)) tables.set(r.tbl, { name: r.tbl, rows: 0, columns: [], rules: [], sample: [], truncated: false })
       tables.get(r.tbl)!.columns.push({ name: r.col, type: shortType(r.type), pk: r.pk, unique: r.uniq, notNull: r.notnull, fk: r.fk ?? undefined })
     }
+    const rules = await db.query<{ tbl: string; rule: string }>(`
+      SELECT c.relname AS tbl, pg_get_constraintdef(k.oid) AS rule, 0 AS ord
+        FROM pg_constraint k
+        JOIN pg_class c ON c.oid = k.conrelid
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+       WHERE n.nspname = 'public' AND k.contype IN ('u', 'c')
+      UNION ALL
+      SELECT c.relname, a.attname || ' DEFAULT ' || pg_get_expr(d.adbin, d.adrelid), 1
+        FROM pg_attrdef d
+        JOIN pg_class c ON c.oid = d.adrelid
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        JOIN pg_attribute a ON a.attrelid = d.adrelid AND a.attnum = d.adnum
+       WHERE n.nspname = 'public'
+       ORDER BY 1, 3, 2`)
+    for (const r of rules.rows) tables.get(r.tbl)?.rules.push(plainRule(r.rule))
     if (tables.size) {
       const q = [...tables.keys()].map(t => `SELECT '${t.replace(/'/g, "''")}' AS t, count(*)::int AS n FROM public."${t.replace(/"/g, '""')}"`).join(' UNION ALL ')
       const counts = await db.query<{ t: string; n: number }>(q)

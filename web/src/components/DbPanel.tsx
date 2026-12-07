@@ -131,7 +131,7 @@ function TableCard({ table, flash }: { table: TableInfo; flash: Flash }) {
             </span>
             <span className="shrink-0 text-stone-500">
               {c.type}
-              {c.notNull && !c.pk ? ' !' : ''}
+              {c.notNull && !c.pk && <span title="NOT NULL"> !</span>}
             </span>
           </li>
         ))}
@@ -143,6 +143,15 @@ function TableCard({ table, flash }: { table: TableInfo; flash: Flash }) {
             </li>
           ))}
       </ul>
+      {table.rules.length > 0 && (
+        <ul className="border-t border-white/[0.06] px-1.5 py-1.5" aria-label={t.rules}>
+          {table.rules.map(rule => (
+            <li key={rule} className={`rounded px-1.5 py-0.5 font-mono text-[11px] break-words text-stone-400 transition-colors duration-700 ${glow(`k:${table.name}:${rule}`)}`}>
+              {rule}
+            </li>
+          ))}
+        </ul>
+      )}
       {!hasPk && <p className="px-3 pb-2 text-[11px] text-lantern-200/70">{t.noPrimaryKey}</p>}
 
       {open && (
