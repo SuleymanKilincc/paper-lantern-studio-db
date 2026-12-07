@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import type { Page } from '../content'
+import { Cardinality } from './Cardinality'
 import { Checks } from './Checks'
 import { CourseMap } from './CourseMap'
 import { Dikw } from './Dikw'
@@ -27,4 +28,5 @@ export const widgets: Record<string, ComponentType<{ page: Page }>> = {
   'course-map': CourseMap,
   quiz: Quiz,
   checks: Checks,
+  cardinality: Cardinality,
 }

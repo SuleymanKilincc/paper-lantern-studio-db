@@ -156,7 +156,8 @@ export function RunnerProvider({ day, children }: { day: Day; children: ReactNod
   const check = useCallback(
     async (sql: string) => {
       const outcome = await exec(sql)
-      if (!outcome.ok) return null
+      // 42P01 / 42703: the table or column does not exist yet, so the task is simply not done.
+      if (!outcome.ok) return outcome.code === '42P01' || outcome.code === '42703' ? false : null
       return outcome.results[outcome.results.length - 1]?.rows[0]?.[0] === true
     },
     [exec],

@@ -13,7 +13,7 @@ export interface StatementResult {
 
 export type RunOutcome =
   | { ok: true; results: StatementResult[]; ms: number }
-  | { ok: false; error: string; detail?: string; hint?: string }
+  | { ok: false; error: string; detail?: string; hint?: string; code?: string }
 
 /** PostgreSQL writes rules back with extra brackets and casts: CHECK ((budget >= (0)::numeric)). */
 function plainRule(rule: string) {
@@ -143,8 +143,8 @@ export class DayDatabase {
         })),
       }
     } catch (e) {
-      const err = e as { message?: string; detail?: string; hint?: string }
-      return { ok: false, error: err.message ?? String(e), detail: err.detail, hint: err.hint }
+      const err = e as { message?: string; detail?: string; hint?: string; code?: string }
+      return { ok: false, error: err.message ?? String(e), detail: err.detail, hint: err.hint, code: err.code }
     }
   }
 

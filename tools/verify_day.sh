@@ -15,7 +15,7 @@ echo "PostgreSQL: $(psql_in -t -A -c 'SHOW server_version;')"
 psql_in -q -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;" >/dev/null
 
 for d in $(seq 1 "$N"); do
-  dir=$(ls -d "$ROOT"/day0"$d"-* 2>/dev/null | head -1)
+  dir=$(ls -d "$ROOT"/day"$(printf '%02d' "$d")"-* 2>/dev/null | head -1)
   [ -z "$dir" ] && { echo "no folder for day $d"; exit 1; }
   # steps in the order listed in day.json
   wdir=$(cygpath -m "$dir")

@@ -247,6 +247,18 @@ body::before {
   border-radius: 0.85rem;
 }
 
+/* On a phone a wide drawing would shrink until its labels are unreadable: keep it legible and let
+   it scroll sideways instead. */
+@media (max-width: 640px) {
+  .lesson p:has(> .lesson-figure) {
+    overflow-x: auto;
+  }
+  .lesson .lesson-figure {
+    width: 40rem;
+    max-width: none;
+  }
+}
+
 /* The prerendered page crawlers read; the app replaces it as soon as it starts. */
 .static-page {
   max-width: 46rem;
