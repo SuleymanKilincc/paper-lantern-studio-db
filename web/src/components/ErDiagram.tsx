@@ -32,8 +32,15 @@ function layout(tables: TableInfo[]) {
     const parents = links.filter(e => e.from === name && !seen.has(e.to))
     return parents.length ? 1 + Math.max(...parents.map(e => level(e.to, new Set([...seen, name])))) : 0
   }
+  const depth = new Map(names.map(n => [n, level(n, new Set())]))
+  // Then move a referenced table down until it sits right above the tables that point at it, so a
+  // line never has to pass behind an unrelated box (which would look like a link to that box).
+  for (const n of [...names].sort((a, b) => depth.get(b)! - depth.get(a)!)) {
+    const below = links.filter(e => e.to === n).map(e => depth.get(e.from)!)
+    if (below.length) depth.set(n, Math.max(depth.get(n)!, Math.min(...below) - 1))
+  }
   const levels: string[][] = []
-  for (const n of names) (levels[level(n, new Set())] ??= []).push(n)
+  for (const n of names) (levels[depth.get(n)!] ??= []).push(n)
 
   const boxes = new Map<string, { x: number; y: number; w: number; h: number; self: string[] }>()
   let y = 1
@@ -72,10 +79,11 @@ export default function ErDiagram({ tables, flash }: { tables: TableInfo[]; flas
         {links.map(e => {
           const child = boxes.get(e.from)!
           const parent = boxes.get(e.to)!
-          // Several foreign keys in one table leave from different points of its top edge.
-          const mine = links.filter(l => l.from === e.from)
+          // Several foreign keys in one table leave from different points of its top edge, ordered
+          // left to right like the tables at the other end, so a table's own lines do not cross.
+          const mine = links.filter(l => l.from === e.from).sort((a, b) => boxes.get(a.to)!.x - boxes.get(b.to)!.x)
           const x1 = child.x + (child.w * (mine.indexOf(e) + 1)) / (mine.length + 1)
-          const theirs = links.filter(l => l.to === e.to)
+          const theirs = links.filter(l => l.to === e.to).sort((a, b) => boxes.get(a.from)!.x - boxes.get(b.from)!.x)
           const x2 = parent.x + (parent.w * (theirs.indexOf(e) + 1)) / (theirs.length + 1)
           const y1 = child.y
           const y2 = parent.y + parent.h

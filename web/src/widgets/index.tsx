@@ -5,6 +5,7 @@ import { Checks } from './Checks'
 import { CourseMap } from './CourseMap'
 import { Dikw } from './Dikw'
 import { ExcelVsDb } from './ExcelVsDb'
+import { Junction } from './Junction'
 import { Quiz } from './Quiz'
 import { SectorCards } from './SectorCards'
 import { Timeline } from './Timeline'
@@ -29,4 +30,5 @@ export const widgets: Record<string, ComponentType<{ page: Page }>> = {
   quiz: Quiz,
   checks: Checks,
   cardinality: Cardinality,
+  junction: Junction,
 }
