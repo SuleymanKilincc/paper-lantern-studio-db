@@ -1,0 +1,150 @@
+{
+  "day": 9,
+  "week": 2,
+  "title": {
+    "en": "1:1 and M:N relationships",
+    "tr": "1:1 ve M:N ilişkiler"
+  },
+  "summary": {
+    "en": "The studio starts two games. One column cannot hold “many”, so a table moves into the middle. Plus three parking spaces and the one-to-one rule.",
+    "tr": "Stüdyo iki oyuna başlıyor. Tek bir sütun “çok”u tutamadığı için araya bir tablo giriyor. Bir de üç park yeri ve bire bir kuralı."
+  },
+  "concepts": {
+    "en": [
+      "many-to-many",
+      "junction table",
+      "composite primary key",
+      "relationship attribute",
+      "one-to-one",
+      "UNIQUE foreign key"
+    ],
+    "tr": [
+      "çoka çok",
+      "ara tablo",
+      "bileşik birincil anahtar",
+      "ilişki niteliği",
+      "bire bir",
+      "UNIQUE yabancı anahtar"
+    ]
+  },
+  "sql": [
+    "01_one_column_per_game.sql",
+    "02_create_games.sql",
+    "03_create_assignments.sql",
+    "04_fill_assignments.sql",
+    "05_read_both_ways.sql",
+    "06_parking_spaces.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "“Hana spends 20 hours a week on Paper Kites.” Where does the 20 belong?",
+        "tr": "“Hana haftada 20 saatini Paper Kites'a ayırıyor.” 20 nereye ait?"
+      },
+      "options": [
+        {
+          "en": "A column in employees",
+          "tr": "employees içinde bir sütun"
+        },
+        {
+          "en": "A column in games",
+          "tr": "games içinde bir sütun"
+        },
+        {
+          "en": "A column in assignments",
+          "tr": "assignments içinde bir sütun"
+        },
+        {
+          "en": "Nowhere, it is calculated",
+          "tr": "Hiçbir yere, hesaplanır"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "It is not a fact about Hana (she has other hours on the other game) nor about the game. It is a fact about the pair, so it lives on the relationship.",
+        "tr": "Bu ne Hana hakkında bir bilgi (öteki oyunda başka saati var) ne de oyun hakkında. İkilinin bilgisi, bu yüzden ilişkinin üzerinde durur."
+      }
+    },
+    {
+      "question": {
+        "en": "What turns parking_spaces.employee_id into a one-to-one relationship instead of one-to-many?",
+        "tr": "parking_spaces.employee_id'yi bire çok yerine bire bir yapan şey nedir?"
+      },
+      "options": [
+        {
+          "en": "The word REFERENCES",
+          "tr": "REFERENCES sözcüğü"
+        },
+        {
+          "en": "UNIQUE",
+          "tr": "UNIQUE"
+        },
+        {
+          "en": "Allowing NULL",
+          "tr": "NULL'a izin verilmesi"
+        },
+        {
+          "en": "The table having few rows",
+          "tr": "Tabloda az satır olması"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "REFERENCES alone lets many rows point at the same employee. UNIQUE allows each employee to appear at most once.",
+        "tr": "REFERENCES tek başına birçok satırın aynı çalışanı göstermesine izin verir. UNIQUE her çalışanın en fazla bir kez geçmesine izin verir."
+      }
+    },
+    {
+      "question": {
+        "en": "Why is the primary key of assignments (game_id, employee_id), not employee_id alone?",
+        "tr": "assignments'ın birincil anahtarı neden tek başına employee_id değil de (game_id, employee_id)?"
+      },
+      "options": [
+        {
+          "en": "With employee_id alone, each person could be on only one game",
+          "tr": "Yalnız employee_id olsaydı herkes tek bir oyunda olabilirdi"
+        },
+        {
+          "en": "Two columns are always faster",
+          "tr": "İki sütun her zaman daha hızlıdır"
+        },
+        {
+          "en": "A primary key must have two columns",
+          "tr": "Birincil anahtar iki sütunlu olmak zorundadır"
+        },
+        {
+          "en": "So that hours can be NULL",
+          "tr": "Saat NULL olabilsin diye"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The key says what may not repeat: the same person on the same game. The person may repeat, and so may the game.",
+        "tr": "Anahtar neyin tekrar edemeyeceğini söyler: aynı kişi aynı oyunda. Kişi tekrar edebilir, oyun da."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: platforms and game_platforms, with a two-column primary key and two foreign keys",
+        "tr": "1. görev: iki sütunlu birincil anahtarı ve iki yabancı anahtarıyla platforms ve game_platforms"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE contype = 'p' AND conrelid = to_regclass('public.game_platforms') AND array_length(conkey, 1) = 2) AND (SELECT count(*) FROM pg_constraint WHERE contype = 'f' AND conrelid = to_regclass('public.game_platforms') AND confrelid IN (to_regclass('public.games'), to_regclass('public.platforms'))) = 2"
+    },
+    {
+      "label": {
+        "en": "Task 2: Moonlit Harbor is on two platforms and Paper Kites on at least one",
+        "tr": "2. görev: Moonlit Harbor iki platformda, Paper Kites en az birinde"
+      },
+      "sql": "SELECT (SELECT count(*) FROM game_platforms AS gp JOIN games AS g ON g.game_id = gp.game_id WHERE g.title = 'Moonlit Harbor') = 2 AND (SELECT count(*) FROM game_platforms AS gp JOIN games AS g ON g.game_id = gp.game_id WHERE g.title = 'Paper Kites') >= 1"
+    },
+    {
+      "label": {
+        "en": "Task 3: Marek Nowak has parking space P3",
+        "tr": "3. görev: P3 park yeri Marek Nowak'ta"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM parking_spaces AS p JOIN employees AS e ON e.employee_id = p.employee_id WHERE p.space_code = 'P3' AND e.full_name = 'Marek Nowak')"
+    }
+  ]
+}

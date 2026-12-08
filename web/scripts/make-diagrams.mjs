@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 const day01 = fileURLToPath(new URL('../../days/day01-your-first-table/', import.meta.url))
 const day05 = fileURLToPath(new URL('../../days/day05-relationships/', import.meta.url))
 const day08 = fileURLToPath(new URL('../../days/day08-er-model/', import.meta.url))
+const day09 = fileURLToPath(new URL('../../days/day09-one-to-one-many-to-many/', import.meta.url))
 
 const C = {
   bg: '#0f0f17',
@@ -246,6 +247,66 @@ ${crowEnd(x, 246, 1, min, max)}<text x="${x + 54}" y="251" ${SANS} font-size="13
   return s + '</svg>\n'
 }
 
+// Day 9: a many-to-many relationship on paper, and the same thing as three tables.
+function junction(t) {
+  const h = 32, top = 232
+  const colors = [C.row, C.cell, C.col]
+  const table = (x, name, cols, rows) => {
+    const width = cols.reduce((a, c) => a + c.w, 0)
+    const bottom = top + h * (rows.length + 1)
+    let s = `<text x="${x}" y="${top - 10}" ${MONO} font-size="13" font-weight="600" fill="${C.text}">${name}</text>
+<rect x="${x}" y="${top}" width="${width}" height="${bottom - top}" rx="6" fill="none" stroke="${C.line}"/>
+<line x1="${x}" y1="${top + h}" x2="${x + width}" y2="${top + h}" stroke="${C.line}"/>
+`
+    let cx = x
+    cols.forEach((c, i) => {
+      if (i) s += `<line x1="${cx}" y1="${top}" x2="${cx}" y2="${bottom}" stroke="${C.line}"/>\n`
+      s += `<text x="${cx + 9}" y="${top + 21}" ${MONO} font-size="12" fill="${c.id ? C.col : C.muted}">${c.head}</text>\n`
+      rows.forEach((r, j) => {
+        s += `<text x="${cx + 9}" y="${top + h * (j + 1) + 21}" ${MONO} font-size="12" fill="${C.text}">${r[i]}</text>\n`
+      })
+      cx += c.w
+    })
+    return s
+  }
+  const mid = i => top + h * (i + 1) + h / 2
+  // from a row of the middle table (x1) to a row of an outer table (x2)
+  const arrow = (x1, i, x2, j, color) => {
+    const dir = x2 < x1 ? -1 : 1
+    return `<path d="M${x1} ${mid(i)} C ${x1 + dir * 28} ${mid(i)}, ${x2 - dir * 28} ${mid(j)}, ${x2 - dir * 6} ${mid(j)}" fill="none" stroke="${color}" stroke-width="1.8"/>
+<path d="M${x2 - dir * 12} ${mid(j) - 5} L${x2 - dir * 2} ${mid(j)} L${x2 - dir * 12} ${mid(j) + 5}" fill="none" stroke="${color}" stroke-width="1.8"/>
+`
+  }
+  const Y = 78
+  const entity = (x, name) => `<rect x="${x - 65}" y="${Y - 21}" width="130" height="42" rx="4" fill="${C.col}" fill-opacity="0.12" stroke="${C.col}"/>
+<text x="${x}" y="${Y + 5}" ${SANS} font-size="15" font-weight="600" fill="${C.text}" text-anchor="middle">${esc(name)}</text>
+`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="${esc(t.aria)}">
+<rect width="720" height="420" rx="14" fill="${C.bg}"/>
+<text x="20" y="30" ${SANS} font-size="13" fill="${C.muted}">${esc(t.paper)}</text>
+<line x1="185" y1="${Y}" x2="535" y2="${Y}" stroke="${C.muted}" stroke-width="1.5"/>
+<line x1="360" y1="${Y + 28}" x2="360" y2="${Y + 51}" stroke="${C.line}"/>
+${entity(120, t.employee)}${entity(600, t.game)}<path d="M${360 - 56} ${Y} L360 ${Y - 28} L${360 + 56} ${Y} L360 ${Y + 28} Z" fill="${C.bg}" stroke="${C.cell}"/>
+<text x="360" y="${Y + 4}" ${SANS} font-size="12" fill="${C.text}" text-anchor="middle">${esc(t.worksOn)}</text>
+<ellipse cx="360" cy="${Y + 68}" rx="68" ry="17" fill="${C.bg}" stroke="${C.dim}"/>
+<text x="360" y="${Y + 72}" ${MONO} font-size="11.5" fill="${C.text}" text-anchor="middle">hours_per_week</text>
+<text x="212" y="${Y - 8}" ${MONO} font-size="14" font-weight="600" fill="${C.cell}" text-anchor="middle">M</text>
+<text x="508" y="${Y - 8}" ${MONO} font-size="14" font-weight="600" fill="${C.cell}" text-anchor="middle">N</text>
+<line x1="20" y1="180" x2="700" y2="180" stroke="${C.line}" stroke-dasharray="4 4"/>
+<text x="20" y="202" ${SANS} font-size="13" fill="${C.muted}">${esc(t.tables)}</text>
+`
+  s += table(20, 'employees', [{ head: 'employee_id', w: 95, id: true }, { head: 'full_name', w: 95 }], [['3', 'Hana'], ['4', 'Kenji']])
+  s += table(260, 'assignments', [{ head: 'employee_id', w: 95, id: true }, { head: 'hours', w: 50 }, { head: 'game_id', w: 65, id: true }], [['3', '10', '1'], ['3', '20', '2'], ['4', '35', '2']])
+  s += table(515, 'games', [{ head: 'game_id', w: 65, id: true }, { head: 'title', w: 125 }], [['1', 'Moonlit Harbor'], ['2', 'Paper Kites']])
+  const links = [[0, 0], [0, 1], [1, 1]] // [employee row, game row] of each assignment row
+  links.forEach(([e, g], i) => {
+    s += arrow(260, i, 210, e, colors[i]) + arrow(470, i, 515, g, colors[i])
+  })
+  return s + `<text x="360" y="396" ${SANS} font-size="12.5" fill="${C.muted}" text-anchor="middle">${esc(t.caption)}</text>
+</svg>
+`
+}
+
 const text = {
   en: {
     anatomy: {
@@ -291,6 +352,15 @@ const text = {
       worksIn: 'works in',
       has: 'has',
       ends: ['exactly one', 'zero or one', 'one or many', 'zero or many'],
+    },
+    junction: {
+      aria: 'Employee works on Game, many to many, stored as the assignments table between employees and games',
+      paper: 'On paper',
+      tables: 'As tables',
+      employee: 'Employee',
+      game: 'Game',
+      worksOn: 'works on',
+      caption: 'Every arrow is a foreign key. One many-to-many is two one-to-many relationships meeting in the middle.',
     },
   },
   tr: {
@@ -338,6 +408,15 @@ const text = {
       has: 'sahiptir',
       ends: ['tam olarak bir', 'sıfır ya da bir', 'bir ya da çok', 'sıfır ya da çok'],
     },
+    junction: {
+      aria: 'Çalışan Oyunda çalışır, çoka çok; employees ile games arasındaki assignments tablosu olarak saklanır',
+      paper: 'Kâğıtta',
+      tables: 'Tablolarda',
+      employee: 'Çalışan',
+      game: 'Oyun',
+      worksOn: 'çalışır',
+      caption: 'Her ok bir yabancı anahtar. Bir çoka çok ilişki, ortada buluşan iki bire çok ilişkidir.',
+    },
   },
 }
 
@@ -348,5 +427,6 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day05}relationship${suffix}.svg`, relationship(t.relationship))
   writeFileSync(`${day08}er-chen${suffix}.svg`, chen(t.chen))
   writeFileSync(`${day08}er-crowsfoot${suffix}.svg`, crowsfoot(t.crowsfoot))
+  writeFileSync(`${day09}junction${suffix}.svg`, junction(t.junction))
 }
 console.log('✓ diagrams written to', day01)

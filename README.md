@@ -22,6 +22,7 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 | 6 | [Repeated data and anomalies](days/day06-anomalies/README.md) | Why copied facts go wrong (update, insert, delete anomalies) and the table that fixes it |
 | 7 | [Constraints](days/day07-constraints/README.md) 🔥 | NOT NULL, UNIQUE, CHECK, DEFAULT, and the first hiring-wave crisis |
 | 8 | [The ER model](days/day08-er-model/README.md) | Entities, attributes, relationships and cardinality: drawing the studio before building more |
+| 9 | [1:1 and M:N relationships](days/day09-one-to-one-many-to-many/README.md) | The junction table, composite keys and the UNIQUE foreign key: the studio's first two games |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 
