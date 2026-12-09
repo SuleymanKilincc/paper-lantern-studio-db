@@ -6,6 +6,7 @@ import { CourseMap } from './CourseMap'
 import { Dikw } from './Dikw'
 import { ExcelVsDb } from './ExcelVsDb'
 import { Junction } from './Junction'
+import { OnDelete } from './OnDelete'
 import { Quiz } from './Quiz'
 import { SectorCards } from './SectorCards'
 import { Timeline } from './Timeline'
@@ -31,4 +32,5 @@ export const widgets: Record<string, ComponentType<{ page: Page }>> = {
   checks: Checks,
   cardinality: Cardinality,
   junction: Junction,
+  'on-delete': OnDelete,
 }
