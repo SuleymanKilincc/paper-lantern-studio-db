@@ -23,6 +23,7 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 | 7 | [Constraints](days/day07-constraints/README.md) 🔥 | NOT NULL, UNIQUE, CHECK, DEFAULT, and the first hiring-wave crisis |
 | 8 | [The ER model](days/day08-er-model/README.md) | Entities, attributes, relationships and cardinality: drawing the studio before building more |
 | 9 | [1:1 and M:N relationships](days/day09-one-to-one-many-to-many/README.md) | The junction table, composite keys and the UNIQUE foreign key: the studio's first two games |
+| 10 | [From ER diagram to tables](days/day10-er-to-tables/README.md) | The recipe, two keys to one table, and what happens on delete (CASCADE, SET NULL): Priya's bug tracker |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 

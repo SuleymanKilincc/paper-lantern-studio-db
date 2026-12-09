@@ -9,6 +9,7 @@ const day01 = fileURLToPath(new URL('../../days/day01-your-first-table/', import
 const day05 = fileURLToPath(new URL('../../days/day05-relationships/', import.meta.url))
 const day08 = fileURLToPath(new URL('../../days/day08-er-model/', import.meta.url))
 const day09 = fileURLToPath(new URL('../../days/day09-one-to-one-many-to-many/', import.meta.url))
+const day10 = fileURLToPath(new URL('../../days/day10-er-to-tables/', import.meta.url))
 
 const C = {
   bg: '#0f0f17',
@@ -307,6 +308,74 @@ ${entity(120, t.employee)}${entity(600, t.game)}<path d="M${360 - 56} ${Y} L360 
 `
 }
 
+// Day 10: Priya's bug tracker in crow's foot notation (two lines between the same two boxes).
+function bugsEr(t) {
+  const top = 40
+  const box = (x, name, attrs) => {
+    let s = `<rect x="${x}" y="${top}" width="190" height="${44 + attrs.length * 26}" rx="6" fill="none" stroke="${C.col}"/>
+<rect x="${x}" y="${top}" width="190" height="34" rx="6" fill="${C.col}" fill-opacity="0.14"/>
+<text x="${x + 95}" y="${top + 22}" ${SANS} font-size="14" font-weight="600" fill="${C.text}" text-anchor="middle">${esc(name)}</text>
+`
+    attrs.forEach((a, i) => {
+      s += `<text x="${x + 22}" y="${top + 57 + i * 26}" ${MONO} font-size="12" fill="${i === 0 ? C.row : C.text}"${i === 0 ? ' text-decoration="underline"' : ''}>${a}</text>
+`
+    })
+    return s
+  }
+  const link = (x1, x2, y, name) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.muted}" stroke-width="1.5"/>
+<text x="${(x1 + x2) / 2}" y="${y - 12}" ${SANS} font-size="12" fill="${C.muted}" text-anchor="middle">${esc(name)}</text>
+`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" width="840" height="320" role="img" aria-label="${esc(t.aria)}">
+<rect width="840" height="320" rx="14" fill="${C.bg}"/>
+${box(20, t.employee, ['employee_id', 'full_name', '…'])}${box(325, t.bug, ['bug_id', 'title', 'severity', 'status', 'reported_on'])}${box(630, t.game, ['game_id', 'title', 'planned_release'])}`
+  s += link(210, 325, 100, t.reportedBy) + link(210, 325, 152, t.assignedTo) + link(515, 630, 100, t.foundIn)
+  s += crowEnd(210, 100, 1, 'zero', 'many') + crowEnd(325, 100, -1, 'one', 'one')
+  s += crowEnd(210, 152, 1, 'zero', 'many') + crowEnd(325, 152, -1, 'zero', 'one')
+  s += crowEnd(515, 100, 1, 'zero', 'many') + crowEnd(630, 100, -1, 'one', 'one')
+  s += `<text x="20" y="262" ${SANS} font-size="13" fill="${C.text}">${esc(t.note1)}</text>
+<text x="20" y="286" ${SANS} font-size="13" fill="${C.text}">${esc(t.note2)}</text>
+</svg>
+`
+  return s
+}
+
+// Day 10: the recipe, one picture: each drawing pattern next to the table shape it becomes.
+function recipe(t) {
+  const rows = [
+    { a: t.department, b: t.employee, ends: [['one', 'one'], ['zero', 'many']], kind: '1:N', name: 'employees', cols: ['…', 'department_id'], fk: 1, text: t.r1 },
+    { a: t.employee, b: t.space, ends: [['zero', 'one'], ['zero', 'one']], kind: '1:1', name: 'parking_spaces', cols: ['space_code', 'employee_id'], fk: 1, text: t.r2 },
+    { a: t.employee, b: t.game, ends: [['zero', 'many'], ['zero', 'many']], kind: 'M:N', name: 'assignments', cols: ['game_id', 'employee_id'], fk: 2, text: t.r3 },
+  ]
+  const small = (x, y, name) => `<rect x="${x}" y="${y}" width="120" height="44" rx="4" fill="${C.col}" fill-opacity="0.12" stroke="${C.col}"/>
+<text x="${x + 60}" y="${y + 27}" ${SANS} font-size="14" font-weight="600" fill="${C.text}" text-anchor="middle">${esc(name)}</text>
+`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 350" width="840" height="350" role="img" aria-label="${esc(t.aria)}">
+<rect width="840" height="350" rx="14" fill="${C.bg}"/>
+`
+  rows.forEach((r, i) => {
+    const y = 22 + i * 108
+    const my = y + 22
+    s += small(20, y, r.a) + small(250, y, r.b)
+    s += `<line x1="140" y1="${my}" x2="250" y2="${my}" stroke="${C.muted}" stroke-width="1.5"/>
+<text x="195" y="${my - 12}" ${MONO} font-size="13" font-weight="600" fill="${C.cell}" text-anchor="middle">${r.kind}</text>
+`
+    s += crowEnd(140, my, 1, r.ends[0][0], r.ends[0][1]) + crowEnd(250, my, -1, r.ends[1][0], r.ends[1][1])
+    s += `<path d="M395 ${my} L428 ${my} M420 ${my - 6} L428 ${my} L420 ${my + 6}" fill="none" stroke="${C.muted}" stroke-width="1.6"/>
+<text x="450" y="${y + 4}" ${MONO} font-size="12" font-weight="600" fill="${C.text}">${r.name}</text>
+<rect x="450" y="${y + 10}" width="240" height="30" rx="4" fill="none" stroke="${C.line}"/>
+<line x1="570" y1="${y + 10}" x2="570" y2="${y + 40}" stroke="${C.line}"/>
+`
+    r.cols.forEach((c, j) => {
+      const hot = j >= r.cols.length - r.fk
+      s += `<text x="${460 + j * 120}" y="${y + 30}" ${MONO} font-size="12" fill="${hot ? C.col : C.muted}">${c}</text>
+`
+    })
+    s += `<text x="450" y="${y + 62}" ${SANS} font-size="12.5" fill="${C.muted}">${esc(r.text)}</text>
+`
+  })
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
     anatomy: {
@@ -361,6 +430,27 @@ const text = {
       game: 'Game',
       worksOn: 'works on',
       caption: 'Every arrow is a foreign key. One many-to-many is two one-to-many relationships meeting in the middle.',
+    },
+    bugsEr: {
+      aria: 'Bug tracker: a bug is reported by one employee, assigned to at most one employee and found in one game',
+      employee: 'Employee',
+      bug: 'Bug',
+      game: 'Game',
+      reportedBy: 'reported by',
+      assignedTo: 'assigned to',
+      foundIn: 'found in',
+      note1: 'reported by: exactly one employee, so reported_by is NOT NULL.',
+      note2: 'assigned to: zero or one employee, so assigned_to may be empty.',
+    },
+    recipe: {
+      aria: 'Three drawing patterns and the table shape each becomes',
+      department: 'Department',
+      employee: 'Employee',
+      space: 'Parking space',
+      game: 'Game',
+      r1: 'a foreign key on the “many” side',
+      r2: 'a foreign key that is also UNIQUE',
+      r3: 'a table in the middle; both keys together are its primary key',
     },
   },
   tr: {
@@ -417,6 +507,27 @@ const text = {
       worksOn: 'çalışır',
       caption: 'Her ok bir yabancı anahtar. Bir çoka çok ilişki, ortada buluşan iki bire çok ilişkidir.',
     },
+    bugsEr: {
+      aria: 'Hata takibi: bir hatayı bir çalışan bildirir, en fazla bir çalışana atanır ve bir oyunda bulunur',
+      employee: 'Çalışan',
+      bug: 'Hata',
+      game: 'Oyun',
+      reportedBy: 'bildiren',
+      assignedTo: 'atanan',
+      foundIn: 'bulunduğu',
+      note1: 'bildiren: tam olarak bir çalışan, bu yüzden reported_by NOT NULL.',
+      note2: 'atanan: sıfır ya da bir çalışan, bu yüzden assigned_to boş kalabilir.',
+    },
+    recipe: {
+      aria: 'Üç çizim kalıbı ve her birinin dönüştüğü tablo şekli',
+      department: 'Departman',
+      employee: 'Çalışan',
+      space: 'Park yeri',
+      game: 'Oyun',
+      r1: '“çok” tarafında bir yabancı anahtar',
+      r2: 'aynı zamanda UNIQUE olan bir yabancı anahtar',
+      r3: 'ortada bir tablo; iki anahtar birlikte birincil anahtar',
+    },
   },
 }
 
@@ -428,5 +539,7 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day08}er-chen${suffix}.svg`, chen(t.chen))
   writeFileSync(`${day08}er-crowsfoot${suffix}.svg`, crowsfoot(t.crowsfoot))
   writeFileSync(`${day09}junction${suffix}.svg`, junction(t.junction))
+  writeFileSync(`${day10}bugs-er${suffix}.svg`, bugsEr(t.bugsEr))
+  writeFileSync(`${day10}recipe${suffix}.svg`, recipe(t.recipe))
 }
 console.log('✓ diagrams written to', day01)

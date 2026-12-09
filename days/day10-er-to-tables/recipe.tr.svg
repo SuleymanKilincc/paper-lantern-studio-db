@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 350" width="840" height="350" role="img" aria-label="Üç çizim kalıbı ve her birinin dönüştüğü tablo şekli">
+<rect width="840" height="350" rx="14" fill="#0f0f17"/>
+<rect x="20" y="22" width="120" height="44" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="80" y="49" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#e4e4e7" text-anchor="middle">Departman</text>
+<rect x="250" y="22" width="120" height="44" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="310" y="49" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#e4e4e7" text-anchor="middle">Çalışan</text>
+<line x1="140" y1="44" x2="250" y2="44" stroke="#a1a1aa" stroke-width="1.5"/>
+<text x="195" y="32" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="600" fill="#f0abfc" text-anchor="middle">1:N</text>
+<path d="M150 35 L150 53" fill="none" stroke="#f0abfc" stroke-width="1.8"/><path d="M162 35 L162 53" fill="none" stroke="#f0abfc" stroke-width="1.8"/>
+<path d="M234 44 L250 35 M234 44 L250 53" fill="none" stroke="#f0abfc" stroke-width="1.8"/><circle cx="227" cy="44" r="5.5" fill="#0f0f17" stroke="#f0abfc" stroke-width="1.8"/>
+<path d="M395 44 L428 44 M420 38 L428 44 L420 50" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="450" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#e4e4e7">employees</text>
+<rect x="450" y="32" width="240" height="30" rx="4" fill="none" stroke="#2a2a35"/>
+<line x1="570" y1="32" x2="570" y2="62" stroke="#2a2a35"/>
+<text x="460" y="52" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#a1a1aa">…</text>
+<text x="580" y="52" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#67e8f9">department_id</text>
+<text x="450" y="84" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">“çok” tarafında bir yabancı anahtar</text>
+<rect x="20" y="130" width="120" height="44" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="80" y="157" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#e4e4e7" text-anchor="middle">Çalışan</text>
+<rect x="250" y="130" width="120" height="44" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="310" y="157" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#e4e4e7" text-anchor="middle">Park yeri</text>
+<line x1="140" y1="152" x2="250" y2="152" stroke="#a1a1aa" stroke-width="1.5"/>
+<text x="195" y="140" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="600" fill="#f0abfc" text-anchor="middle">1:1</text>
+<path d="M150 143 L150 161" fill="none" stroke="#f0abfc" stroke-width="1.8"/><circle cx="163" cy="152" r="5.5" fill="#0f0f17" stroke="#f0abfc" stroke-width="1.8"/>
+<path d="M240 143 L240 161" fill="none" stroke="#f0abfc" stroke-width="1.8"/><circle cx="227" cy="152" r="5.5" fill="#0f0f17" stroke="#f0abfc" stroke-width="1.8"/>
+<path d="M395 152 L428 152 M420 146 L428 152 L420 158" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="450" y="134" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#e4e4e7">parking_spaces</text>
+<rect x="450" y="140" width="240" height="30" rx="4" fill="none" stroke="#2a2a35"/>
+<line x1="570" y1="140" x2="570" y2="170" stroke="#2a2a35"/>
+<text x="460" y="160" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#a1a1aa">space_code</text>
+<text x="580" y="160" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#67e8f9">employee_id</text>
+<text x="450" y="192" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">aynı zamanda UNIQUE olan bir yabancı anahtar</text>
+<rect x="20" y="238" width="120" height="44" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="80" y="265" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#e4e4e7" text-anchor="middle">Çalışan</text>
+<rect x="250" y="238" width="120" height="44" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="310" y="265" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#e4e4e7" text-anchor="middle">Oyun</text>
+<line x1="140" y1="260" x2="250" y2="260" stroke="#a1a1aa" stroke-width="1.5"/>
+<text x="195" y="248" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="600" fill="#f0abfc" text-anchor="middle">M:N</text>
+<path d="M156 260 L140 251 M156 260 L140 269" fill="none" stroke="#f0abfc" stroke-width="1.8"/><circle cx="163" cy="260" r="5.5" fill="#0f0f17" stroke="#f0abfc" stroke-width="1.8"/>
+<path d="M234 260 L250 251 M234 260 L250 269" fill="none" stroke="#f0abfc" stroke-width="1.8"/><circle cx="227" cy="260" r="5.5" fill="#0f0f17" stroke="#f0abfc" stroke-width="1.8"/>
+<path d="M395 260 L428 260 M420 254 L428 260 L420 266" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="450" y="242" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#e4e4e7">assignments</text>
+<rect x="450" y="248" width="240" height="30" rx="4" fill="none" stroke="#2a2a35"/>
+<line x1="570" y1="248" x2="570" y2="278" stroke="#2a2a35"/>
+<text x="460" y="268" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#67e8f9">game_id</text>
+<text x="580" y="268" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#67e8f9">employee_id</text>
+<text x="450" y="300" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">ortada bir tablo; iki anahtar birlikte birincil anahtar</text>
+</svg>

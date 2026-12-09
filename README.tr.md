@@ -23,6 +23,7 @@ PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığı
 | 7 | [Kısıtlar](days/day07-constraints/README.tr.md) 🔥 | NOT NULL, UNIQUE, CHECK, DEFAULT ve ilk işe alım krizi |
 | 8 | [ER modeli](days/day08-er-model/README.tr.md) | Varlık, nitelik, ilişki ve kardinalite: kurmadan önce stüdyoyu çizmek |
 | 9 | [1:1 ve M:N ilişkiler](days/day09-one-to-one-many-to-many/README.tr.md) | Ara tablo, bileşik anahtar ve UNIQUE yabancı anahtar: stüdyonun ilk iki oyunu |
+| 10 | [ER diyagramından tablolara](days/day10-er-to-tables/README.tr.md) | Tarif, aynı tabloya iki anahtar ve silinince ne olur (CASCADE, SET NULL): Priya'nın hata takip sistemi |
 
 Yeni günler yolda; plan için [yol haritasına](ROADMAP.md), karakterler için [kadroya](CAST.md) bak (İngilizce).
 

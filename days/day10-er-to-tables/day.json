@@ -1,0 +1,149 @@
+{
+  "day": 10,
+  "week": 2,
+  "title": {
+    "en": "From ER diagram to tables",
+    "tr": "ER diyagramından tablolara"
+  },
+  "summary": {
+    "en": "Priya draws a bug tracker. A fixed recipe turns the drawing into tables, and each pointer gets a rule for what happens when the thing it points at is deleted.",
+    "tr": "Priya bir hata takip sistemi çiziyor. Sabit bir tarif çizimi tablolara dönüştürüyor ve her gösterici, gösterdiği şey silinince ne olacağı için bir kural alıyor."
+  },
+  "concepts": {
+    "en": [
+      "ER-to-table recipe",
+      "role names",
+      "two keys to one table",
+      "ON DELETE",
+      "CASCADE",
+      "SET NULL"
+    ],
+    "tr": [
+      "ER'den tabloya tarif",
+      "rol adları",
+      "aynı tabloya iki anahtar",
+      "ON DELETE",
+      "CASCADE",
+      "SET NULL"
+    ]
+  },
+  "sql": [
+    "01_create_bugs.sql",
+    "02_report_bugs.sql",
+    "03_read_the_roles.sql",
+    "04_choose_delete_rules.sql",
+    "05_try_delete_rules.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "A bug is both “reported by” and “assigned to” an employee. How does that look in the bugs table?",
+        "tr": "Bir hata hem bir çalışan tarafından “bildirilir” hem de bir çalışana “atanır”. Bu bugs tablosunda nasıl görünür?"
+      },
+      "options": [
+        {
+          "en": "One employee_id column",
+          "tr": "Tek bir employee_id sütunu"
+        },
+        {
+          "en": "Two foreign key columns to employees, each named after its role",
+          "tr": "Her biri rolüyle adlandırılmış, employees'i gösteren iki yabancı anahtar sütunu"
+        },
+        {
+          "en": "A junction table",
+          "tr": "Bir ara tablo"
+        },
+        {
+          "en": "Two copies of the employees table",
+          "tr": "employees tablosunun iki kopyası"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Two relationships, so two foreign keys. Naming them reported_by and assigned_to says what each one means.",
+        "tr": "İki ilişki, yani iki yabancı anahtar. Onlara reported_by ve assigned_to demek, her birinin ne anlama geldiğini söyler."
+      }
+    },
+    {
+      "question": {
+        "en": "ON DELETE SET NULL is chosen for a column declared NOT NULL. What happens when you delete the row it points at?",
+        "tr": "NOT NULL tanımlı bir sütun için ON DELETE SET NULL seçildi. Gösterdiği satırı silersen ne olur?"
+      },
+      "options": [
+        {
+          "en": "The child rows are quietly deleted",
+          "tr": "Çocuk satırlar sessizce silinir"
+        },
+        {
+          "en": "The DELETE fails: the rule wants to empty a column that must be filled",
+          "tr": "DELETE başarısız olur: kural, dolu olması gereken bir sütunu boşaltmak istiyor"
+        },
+        {
+          "en": "The column becomes 0",
+          "tr": "Sütun 0 olur"
+        },
+        {
+          "en": "Nothing, the rule is ignored",
+          "tr": "Hiçbir şey, kural yok sayılır"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Both rules are enforced and they cannot both be satisfied. SET NULL belongs only on pointers that are allowed to be empty (“may”, Day 8).",
+        "tr": "İki kural da uygulanır ve ikisi birden sağlanamaz. SET NULL yalnızca boş kalmasına izin verilen göstericilere uygundur (“olabilir”, 8. Gün)."
+      }
+    },
+    {
+      "question": {
+        "en": "A game is cancelled. Which rule fits assignments.game_id best?",
+        "tr": "Bir oyun iptal edildi. assignments.game_id için en uygun kural hangisi?"
+      },
+      "options": [
+        {
+          "en": "CASCADE: an assignment means nothing without its game",
+          "tr": "CASCADE: bir atama, oyunu olmadan hiçbir şey ifade etmez"
+        },
+        {
+          "en": "SET NULL: keep the row and empty the game",
+          "tr": "SET NULL: satırı koru, oyunu boşalt"
+        },
+        {
+          "en": "Never allow deleting games at all",
+          "tr": "Oyun silmeye hiç izin verme"
+        },
+        {
+          "en": "It does not matter",
+          "tr": "Fark etmez"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "game_id is half of the primary key, so it can never be empty, and a row that says “this person works on … nothing” is useless. The team assignments go with the game.",
+        "tr": "game_id birincil anahtarın yarısı, yani asla boş olamaz; “bu kişi … hiçbir şeyde çalışıyor” diyen bir satır da işe yaramaz. Takım atamaları oyunla birlikte gider."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: bug_comments points at bugs, and deleting a bug deletes its comments (CASCADE)",
+        "tr": "1. görev: bug_comments, bugs'ı gösteriyor ve bir hata silinince yorumları da siliniyor (CASCADE)"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE contype = 'f' AND conrelid = to_regclass('public.bug_comments') AND confrelid = to_regclass('public.bugs') AND confdeltype = 'c')"
+    },
+    {
+      "label": {
+        "en": "Task 1: every comment also points at the employee who wrote it",
+        "tr": "1. görev: her yorum, onu yazan çalışanı da gösteriyor"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE contype = 'f' AND conrelid = to_regclass('public.bug_comments') AND confrelid = to_regclass('public.employees'))"
+    },
+    {
+      "label": {
+        "en": "Task 2: at least one bug has two or more comments",
+        "tr": "2. görev: en az bir hatanın iki ya da daha fazla yorumu var"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM bug_comments GROUP BY bug_id HAVING count(*) >= 2)"
+    }
+  ]
+}
