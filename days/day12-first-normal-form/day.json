@@ -1,0 +1,149 @@
+{
+  "day": 12,
+  "week": 2,
+  "title": {
+    "en": "First normal form",
+    "tr": "Birinci normal form"
+  },
+  "summary": {
+    "en": "A messy sign-up sheet of play-testers arrives with lists inside cells. First normal form says one value per cell; unnest, trim and INSERT … SELECT turn the sheet into clean rows.",
+    "tr": "Hücrelerin içinde listeler olan, dağınık bir test oyuncusu kayıt tablosu geliyor. Birinci normal form hücre başına tek değer der; unnest, trim ve INSERT … SELECT tabloyu temiz satırlara çeviriyor."
+  },
+  "concepts": {
+    "en": [
+      "first normal form (1NF)",
+      "atomic value",
+      "repeating group",
+      "unnest",
+      "INSERT … SELECT",
+      "trim and lower"
+    ],
+    "tr": [
+      "birinci normal form (1NF)",
+      "atomik değer",
+      "tekrarlayan grup",
+      "unnest",
+      "INSERT … SELECT",
+      "trim ve lower"
+    ]
+  },
+  "sql": [
+    "01_receive_the_sheet.sql",
+    "02_split_one_cell.sql",
+    "03_clean_the_games.sql",
+    "04_clean_the_devices.sql",
+    "05_ask_again.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "Which cell breaks first normal form?",
+        "tr": "Hangi hücre birinci normal formu bozar?"
+      },
+      "options": [
+        {
+          "en": "devices = 'phone, tablet'",
+          "tr": "devices = 'phone, tablet'"
+        },
+        {
+          "en": "country = 'Turkey'",
+          "tr": "country = 'Turkey'"
+        },
+        {
+          "en": "tester_name = 'Elif Kaya'",
+          "tr": "tester_name = 'Elif Kaya'"
+        },
+        {
+          "en": "currency = 'TRY'",
+          "tr": "currency = 'TRY'"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "It holds two values in one cell. In first normal form every cell holds exactly one value.",
+        "tr": "Tek hücrede iki değer var. Birinci normal formda her hücre tam olarak bir değer taşır."
+      }
+    },
+    {
+      "question": {
+        "en": "Each tester has a list of games and an independent list of devices. How should they be stored?",
+        "tr": "Her test oyuncusunun bir oyun listesi ve bundan bağımsız bir cihaz listesi var. Nasıl saklanmalı?"
+      },
+      "options": [
+        {
+          "en": "Two tables, one list each",
+          "tr": "İki tablo, her liste için bir tane"
+        },
+        {
+          "en": "One table with a row for every game and device combination",
+          "tr": "Her oyun ve cihaz birleşimi için bir satır olan tek tablo"
+        },
+        {
+          "en": "Columns device1, device2, device3",
+          "tr": "device1, device2, device3 sütunları"
+        },
+        {
+          "en": "One text column with commas",
+          "tr": "Virgüllü tek bir metin sütunu"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The two lists have nothing to do with each other. Putting them in one table would invent a link between each game and each device, and multiply the rows. Repeating columns (device1, device2) break first normal form too.",
+        "tr": "İki listenin birbiriyle ilgisi yok. Tek tabloya koymak her oyun ile her cihaz arasında olmayan bir bağ uydurur ve satırları çoğaltır. Tekrarlayan sütunlar (device1, device2) de birinci normal formu bozar."
+      }
+    },
+    {
+      "question": {
+        "en": "Why does the INSERT use DISTINCT after lower(trim(email))?",
+        "tr": "INSERT neden lower(trim(email)) sonrasında DISTINCT kullanıyor?"
+      },
+      "options": [
+        {
+          "en": "Elif signed up twice with the same email typed differently; cleaning makes them equal and DISTINCT keeps one",
+          "tr": "Elif aynı e-postayı farklı yazarak iki kez kaydolmuş; temizlik ikisini eşitler ve DISTINCT birini tutar"
+        },
+        {
+          "en": "DISTINCT makes the query faster",
+          "tr": "DISTINCT sorguyu hızlandırır"
+        },
+        {
+          "en": "DISTINCT sorts the rows",
+          "tr": "DISTINCT satırları sıralar"
+        },
+        {
+          "en": "It is required by INSERT … SELECT",
+          "tr": "INSERT … SELECT için zorunludur"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Without it the primary key (email, game_title) would refuse the second Elif row. The same person must become one tester, not two.",
+        "tr": "O olmadan birincil anahtar (email, game_title) ikinci Elif satırını reddederdi. Aynı kişi iki değil, tek test oyuncusu olmalı."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 2: tester_languages exists and (email, language) is its primary key",
+        "tr": "2. görev: tester_languages var ve birincil anahtarı (email, language)"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE contype = 'p' AND conrelid = to_regclass('public.tester_languages') AND array_length(conkey, 1) = 2)"
+    },
+    {
+      "label": {
+        "en": "Task 3: the five languages are in, one per row, without stray spaces",
+        "tr": "3. görev: beş dil içeride, satır başına bir tane, fazladan boşluk yok"
+      },
+      "sql": "SELECT count(*) >= 5 AND bool_and(language = trim(language) AND position(',' IN language) = 0) FROM tester_languages"
+    },
+    {
+      "label": {
+        "en": "Task 3: the emails were cleaned the same way as in the other tables",
+        "tr": "3. görev: e-postalar diğer tablolardaki gibi temizlendi"
+      },
+      "sql": "SELECT count(*) > 0 AND bool_and(email = lower(trim(email))) FROM tester_languages"
+    }
+  ]
+}

@@ -25,6 +25,7 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 | 9 | [1:1 and M:N relationships](days/day09-one-to-one-many-to-many/README.md) | The junction table, composite keys and the UNIQUE foreign key: the studio's first two games |
 | 10 | [From ER diagram to tables](days/day10-er-to-tables/README.md) | The recipe, two keys to one table, and what happens on delete (CASCADE, SET NULL): Priya's bug tracker |
 | 11 | [Functional dependencies](days/day11-functional-dependencies/README.md) | "If I know X, I know Y": testing a dependency with counts, closure and keys |
+| 12 | [First normal form](days/day12-first-normal-form/README.md) | One value per cell: cleaning a messy play-tester sheet with unnest, trim and INSERT … SELECT |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 
