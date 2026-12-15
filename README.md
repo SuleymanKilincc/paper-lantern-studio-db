@@ -28,6 +28,7 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 | 12 | [First normal form](days/day12-first-normal-form/README.md) | One value per cell: cleaning a messy play-tester sheet with unnest, trim and INSERT … SELECT |
 | 13 | [2NF and 3NF](days/day13-second-and-third-normal-form/README.md) | Cutting a table along its dependencies, and proving nothing was lost: the tester data |
 | 14 | [🔥 Hiring wave 2: UPSERT, BCNF, 4NF](days/day14-upsert-and-bcnf/README.md) | HR's old spreadsheet: clean it, merge it with INSERT … ON CONFLICT, and find who silently went missing; bonus BCNF and 4NF |
+| 15 | [Filtering, sorting, CASE, NULL traps](days/day15-filtering-sorting-case-null/README.md) | "Label everyone junior or senior": WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN, CASE, and the places where NULL changes the answer |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 

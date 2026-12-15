@@ -2,7 +2,7 @@
 // Run: node scripts/make-diagrams.mjs   (from web/)
 // The SVGs carry their own dark background so they read well on GitHub's light and dark themes.
 
-import { writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const day01 = fileURLToPath(new URL('../../days/day01-your-first-table/', import.meta.url))
@@ -12,6 +12,7 @@ const day09 = fileURLToPath(new URL('../../days/day09-one-to-one-many-to-many/',
 const day10 = fileURLToPath(new URL('../../days/day10-er-to-tables/', import.meta.url))
 const day11 = fileURLToPath(new URL('../../days/day11-functional-dependencies/', import.meta.url))
 const day13 = fileURLToPath(new URL('../../days/day13-second-and-third-normal-form/', import.meta.url))
+const day15 = fileURLToPath(new URL('../../days/day15-filtering-sorting-case-null/', import.meta.url))
 
 const C = {
   bg: '#0f0f17',
@@ -448,6 +449,39 @@ function normalForms(t) {
   return s + '</svg>\n'
 }
 
+// Day 15: the order in which PostgreSQL thinks about a query (not the order we write it).
+function queryOrder(t) {
+  const steps = [
+    ['FROM', t.s1, t.n1, C.col],
+    ['WHERE', t.s2, t.n2, C.row],
+    ['SELECT', t.s3, t.n3, C.cell],
+    ['ORDER BY', t.s4, t.n4, C.col],
+    ['LIMIT', t.s5, t.n5, C.row],
+  ]
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="250" rx="14" fill="${C.bg}"/>
+<text x="20" y="28" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">${esc(t.head)}</text>
+`
+  steps.forEach(([kw, line1, line2, color], i) => {
+    const x = 20 + i * 148
+    s += `<rect x="${x}" y="46" width="128" height="44" rx="6" fill="${color}" fill-opacity="0.12" stroke="${color}"/>
+<text x="${x + 64}" y="73" ${MONO} font-size="14" font-weight="700" fill="${C.text}" text-anchor="middle">${i + 1}. ${kw}</text>
+<text x="${x + 64}" y="116" ${SANS} font-size="12.5" fill="${C.text}" text-anchor="middle">${esc(line1)}</text>
+<text x="${x + 64}" y="135" ${SANS} font-size="12" fill="${C.muted}" text-anchor="middle">${esc(line2)}</text>
+`
+    if (i < steps.length - 1) {
+      const ax = x + 130
+      s += `<path d="M${ax} 68 L${ax + 14} 68 M${ax + 8} 62 L${ax + 14} 68 L${ax + 8} 74" fill="none" stroke="${C.muted}" stroke-width="1.6"/>
+`
+    }
+  })
+  s += `<path d="M${20 + 148 * 2 + 64} 150 L${20 + 148 * 2 + 64} 166 L${20 + 64} 166 L${20 + 64} 150" fill="none" stroke="${C.dim}" stroke-dasharray="4 3"/>
+<text x="20" y="196" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="216" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
     anatomy: {
@@ -537,6 +571,17 @@ const text = {
       h3: 'Third normal form',
       l1: '2NF: name, country and currency depend on email alone, half of the key, so they move to their own table.',
       l2: '3NF: currency depends on country, not on the key, so it moves out too. Underlined = key, → = points at another table.',
+    },
+    queryOrder: {
+      aria: 'The order PostgreSQL works through a query: FROM, WHERE, SELECT, ORDER BY, LIMIT',
+      head: 'What PostgreSQL does first is not what we write first',
+      s1: 'which table?', n1: 'all its rows',
+      s2: 'which rows stay?', n2: 'only where true',
+      s3: 'which columns?', n3: 'aliases are born here',
+      s4: 'in what order?', n4: 'aliases work here',
+      s5: 'how many?', n5: 'the first n of the sorted rows',
+      l1: 'WHERE runs before SELECT, so it cannot see an alias that SELECT has not made yet.',
+      l2: 'ORDER BY runs after SELECT, so it can. LIMIT without ORDER BY takes "some" rows, not the first ones.',
     },
   },
   tr: {
@@ -628,6 +673,17 @@ const text = {
       l1: '2NF: ad, ülke ve para birimi yalnızca email\'e bağlı, yani anahtarın yarısına; bu yüzden kendi tablosuna taşınır.',
       l2: '3NF: para birimi anahtara değil ülkeye bağlı; o da dışarı taşınır. Altı çizili = anahtar, → = başka bir tabloyu gösterir.',
     },
+    queryOrder: {
+      aria: 'PostgreSQL\'in bir sorguyu işleme sırası: FROM, WHERE, SELECT, ORDER BY, LIMIT',
+      head: 'PostgreSQL\'in ilk yaptığı, bizim ilk yazdığımız değil',
+      s1: 'hangi tablo?', n1: 'bütün satırları',
+      s2: 'hangi satırlar kalır?', n2: 'yalnızca doğru olanlar',
+      s3: 'hangi sütunlar?', n3: 'takma adlar burada doğar',
+      s4: 'hangi sırayla?', n4: 'takma adlar burada çalışır',
+      s5: 'kaç tane?', n5: 'sıralı satırların ilk n\'i',
+      l1: 'WHERE, SELECT\'ten önce çalışır; SELECT\'in henüz üretmediği bir takma adı göremez.',
+      l2: 'ORDER BY, SELECT\'ten sonra çalışır; görebilir. ORDER BY olmadan LIMIT "bazı" satırları alır, ilk satırları değil.',
+    },
   },
 }
 
@@ -643,5 +699,7 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day10}recipe${suffix}.svg`, recipe(t.recipe))
   writeFileSync(`${day11}fd-arrows${suffix}.svg`, fdArrows(t.fdArrows))
   writeFileSync(`${day13}normal-forms${suffix}.svg`, normalForms(t.normalForms))
+  mkdirSync(day15, { recursive: true })
+  writeFileSync(`${day15}query-order${suffix}.svg`, queryOrder(t.queryOrder))
 }
 console.log('✓ diagrams written to', day01)

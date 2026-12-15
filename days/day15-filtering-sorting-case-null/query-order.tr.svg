@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-label="PostgreSQL'in bir sorguyu işleme sırası: FROM, WHERE, SELECT, ORDER BY, LIMIT">
+<rect width="780" height="250" rx="14" fill="#0f0f17"/>
+<text x="20" y="28" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa">PostgreSQL'in ilk yaptığı, bizim ilk yazdığımız değil</text>
+<rect x="20" y="46" width="128" height="44" rx="6" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="84" y="73" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#e4e4e7" text-anchor="middle">1. FROM</text>
+<text x="84" y="116" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7" text-anchor="middle">hangi tablo?</text>
+<text x="84" y="135" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa" text-anchor="middle">bütün satırları</text>
+<path d="M150 68 L164 68 M158 62 L164 68 L158 74" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<rect x="168" y="46" width="128" height="44" rx="6" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="232" y="73" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#e4e4e7" text-anchor="middle">2. WHERE</text>
+<text x="232" y="116" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7" text-anchor="middle">hangi satırlar kalır?</text>
+<text x="232" y="135" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa" text-anchor="middle">yalnızca doğru olanlar</text>
+<path d="M298 68 L312 68 M306 62 L312 68 L306 74" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<rect x="316" y="46" width="128" height="44" rx="6" fill="#f0abfc" fill-opacity="0.12" stroke="#f0abfc"/>
+<text x="380" y="73" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#e4e4e7" text-anchor="middle">3. SELECT</text>
+<text x="380" y="116" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7" text-anchor="middle">hangi sütunlar?</text>
+<text x="380" y="135" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa" text-anchor="middle">takma adlar burada doğar</text>
+<path d="M446 68 L460 68 M454 62 L460 68 L454 74" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<rect x="464" y="46" width="128" height="44" rx="6" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="528" y="73" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#e4e4e7" text-anchor="middle">4. ORDER BY</text>
+<text x="528" y="116" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7" text-anchor="middle">hangi sırayla?</text>
+<text x="528" y="135" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa" text-anchor="middle">takma adlar burada çalışır</text>
+<path d="M594 68 L608 68 M602 62 L608 68 L602 74" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<rect x="612" y="46" width="128" height="44" rx="6" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="676" y="73" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#e4e4e7" text-anchor="middle">5. LIMIT</text>
+<text x="676" y="116" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7" text-anchor="middle">kaç tane?</text>
+<text x="676" y="135" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa" text-anchor="middle">sıralı satırların ilk n'i</text>
+<path d="M380 150 L380 166 L84 166 L84 150" fill="none" stroke="#52525b" stroke-dasharray="4 3"/>
+<text x="20" y="196" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">WHERE, SELECT'ten önce çalışır; SELECT'in henüz üretmediği bir takma adı göremez.</text>
+<text x="20" y="216" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">ORDER BY, SELECT'ten sonra çalışır; görebilir. ORDER BY olmadan LIMIT "bazı" satırları alır, ilk satırları değil.</text>
+</svg>

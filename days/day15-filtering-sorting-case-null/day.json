@@ -1,0 +1,186 @@
+{
+  "day": 15,
+  "week": 3,
+  "title": {
+    "en": "Filtering, sorting, CASE, NULL traps",
+    "tr": "Filtreleme, sıralama, CASE, NULL tuzakları"
+  },
+  "summary": {
+    "en": "Week 3 begins: ask the table questions with WHERE, ORDER BY and LIMIT, label rows with CASE, and learn the places where NULL quietly changes the answer.",
+    "tr": "3. Hafta başlıyor: WHERE, ORDER BY ve LIMIT ile tabloya soru sor, CASE ile satırlara etiket koy ve NULL'ın cevabı sessizce değiştirdiği yerleri öğren."
+  },
+  "concepts": {
+    "en": [
+      "WHERE",
+      "BETWEEN / IN / LIKE",
+      "AND before OR",
+      "ORDER BY, NULLS LAST, LIMIT, OFFSET",
+      "order of evaluation",
+      "NULL traps (<>, NOT IN)",
+      "IS DISTINCT FROM",
+      "COALESCE",
+      "CASE WHEN"
+    ],
+    "tr": [
+      "WHERE",
+      "BETWEEN / IN / LIKE",
+      "OR'dan önce AND",
+      "ORDER BY, NULLS LAST, LIMIT, OFFSET",
+      "işlem sırası",
+      "NULL tuzakları (<>, NOT IN)",
+      "IS DISTINCT FROM",
+      "COALESCE",
+      "CASE WHEN"
+    ]
+  },
+  "sql": [
+    "01_add_salary.sql",
+    "02_filtering.sql",
+    "03_and_or.sql",
+    "04_sorting_and_limit.sql",
+    "05_null_traps.sql",
+    "06_coalesce.sql",
+    "07_case_labels.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "WHERE salary <> 3000: what happens to people whose salary is NULL?",
+        "tr": "WHERE salary <> 3000: maaşı NULL olanlara ne olur?"
+      },
+      "options": [
+        {
+          "en": "They are left out of the result",
+          "tr": "Sonuçtan çıkarılırlar"
+        },
+        {
+          "en": "They are included",
+          "tr": "Sonuca girerler"
+        },
+        {
+          "en": "The query fails",
+          "tr": "Sorgu hata verir"
+        },
+        {
+          "en": "They count as 0",
+          "tr": "0 sayılırlar"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Unknown is not 3000 is unknown, and WHERE keeps only rows where the condition is true. Use IS DISTINCT FROM or add OR salary IS NULL.",
+        "tr": "Bilinmeyen 3000 değil ifadesi bilinmiyor sonucunu verir ve WHERE yalnızca koşulun doğru olduğu satırları tutar. IS DISTINCT FROM kullan ya da OR salary IS NULL ekle."
+      }
+    },
+    {
+      "question": {
+        "en": "ORDER BY salary DESC LIMIT 3 returns three people with no salary. Why?",
+        "tr": "ORDER BY salary DESC LIMIT 3 maaşı olmayan üç kişiyi döndürüyor. Neden?"
+      },
+      "options": [
+        {
+          "en": "In PostgreSQL NULL counts as the biggest value",
+          "tr": "PostgreSQL'de NULL en büyük değer sayılır"
+        },
+        {
+          "en": "NULL counts as zero",
+          "tr": "NULL sıfır sayılır"
+        },
+        {
+          "en": "LIMIT picks random rows",
+          "tr": "LIMIT rastgele satır seçer"
+        },
+        {
+          "en": "DESC means smallest first",
+          "tr": "DESC önce en küçüğü getirir"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "In a descending sort NULL comes first. Write ORDER BY salary DESC NULLS LAST.",
+        "tr": "Azalan sıralamada NULL ilk gelir. ORDER BY salary DESC NULLS LAST yaz."
+      }
+    },
+    {
+      "question": {
+        "en": "salary NOT IN (3000, NULL) returns no rows at all. Why?",
+        "tr": "salary NOT IN (3000, NULL) hiç satır döndürmüyor. Neden?"
+      },
+      "options": [
+        {
+          "en": "salary <> NULL is unknown for every row, so the whole condition is never true",
+          "tr": "salary <> NULL her satır için bilinmiyor, bu yüzden koşul hiçbir zaman doğru olmaz"
+        },
+        {
+          "en": "NOT IN does not exist",
+          "tr": "NOT IN diye bir şey yok"
+        },
+        {
+          "en": "3000 is not in the table",
+          "tr": "3000 tabloda yok"
+        },
+        {
+          "en": "NULL is replaced by 0",
+          "tr": "NULL, 0 ile değiştirilir"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "One NULL in a NOT IN list makes the answer empty. Day 19 meets this again with subqueries.",
+        "tr": "Bir NOT IN listesindeki tek bir NULL cevabı boşaltır. 19. Gün bunu alt sorgularla yeniden karşılıyor."
+      }
+    },
+    {
+      "question": {
+        "en": "Why can ORDER BY use an alias but WHERE cannot?",
+        "tr": "ORDER BY neden takma adı kullanabiliyor da WHERE kullanamıyor?"
+      },
+      "options": [
+        {
+          "en": "The alias is created by SELECT, after WHERE and before ORDER BY",
+          "tr": "Takma adı SELECT üretir; WHERE'den sonra, ORDER BY'dan önce"
+        },
+        {
+          "en": "WHERE is older than ORDER BY in the standard",
+          "tr": "WHERE, standartta ORDER BY'dan eskidir"
+        },
+        {
+          "en": "Aliases only work on numbers",
+          "tr": "Takma adlar yalnızca sayılarda çalışır"
+        },
+        {
+          "en": "It is a bug in PostgreSQL",
+          "tr": "PostgreSQL'deki bir hata"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Order of work: FROM, WHERE, SELECT, ORDER BY, LIMIT.",
+        "tr": "İş sırası: FROM, WHERE, SELECT, ORDER BY, LIMIT."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: the table pay_review exists",
+        "tr": "1. görev: pay_review tablosu var"
+      },
+      "sql": "SELECT to_regclass('public.pay_review') IS NOT NULL"
+    },
+    {
+      "label": {
+        "en": "Task 2: it holds exactly the people hired in 2027 or later",
+        "tr": "2. görev: tam olarak 2027 ve sonrasında işe girenleri içeriyor"
+      },
+      "sql": "SELECT (SELECT count(*) FROM pay_review) = (SELECT count(*) FROM employees WHERE hired_on >= DATE '2027-01-01') AND NOT EXISTS (SELECT 1 FROM pay_review WHERE full_name IN (SELECT full_name FROM employees WHERE hired_on < DATE '2027-01-01'))"
+    },
+    {
+      "label": {
+        "en": "Task 3: the grades are right (Tomas junior, Mina mid) and nobody has an empty grade",
+        "tr": "3. görev: notlar doğru (Tomas junior, Mina mid) ve kimsenin notu boş değil"
+      },
+      "sql": "SELECT (SELECT grade FROM pay_review WHERE full_name = 'Tomas Novak') = 'junior' AND (SELECT grade FROM pay_review WHERE full_name = 'Mina Park') = 'mid' AND NOT EXISTS (SELECT 1 FROM pay_review WHERE grade IS NULL)"
+    }
+  ]
+}
