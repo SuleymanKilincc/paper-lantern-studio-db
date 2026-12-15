@@ -5,6 +5,7 @@ import { Checks } from './Checks'
 import { CourseMap } from './CourseMap'
 import { Dikw } from './Dikw'
 import { ExcelVsDb } from './ExcelVsDb'
+import { FdClosure } from './FdClosure'
 import { Junction } from './Junction'
 import { OnDelete } from './OnDelete'
 import { Quiz } from './Quiz'
@@ -33,4 +34,5 @@ export const widgets: Record<string, ComponentType<{ page: Page }>> = {
   cardinality: Cardinality,
   junction: Junction,
   'on-delete': OnDelete,
+  'fd-closure': FdClosure,
 }

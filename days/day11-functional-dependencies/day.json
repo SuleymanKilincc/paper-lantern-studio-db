@@ -1,0 +1,146 @@
+{
+  "day": 11,
+  "week": 2,
+  "title": {
+    "en": "Functional dependencies",
+    "tr": "Fonksiyonel bağımlılıklar"
+  },
+  "summary": {
+    "en": "Marek's one big sheet keeps contradicting itself. A precise tool, “if I know X, I know Y”, explains why, tells us how to test it, and shows that a key is just the strongest dependency.",
+    "tr": "Marek'in tek büyük tablosu kendiyle çelişiyor. “X'i biliyorsam Y'yi de bilirim” cümlesi nedenini açıklayan, nasıl sınanacağını söyleyen kesin bir araç ve anahtarın sadece en güçlü bağımlılık olduğunu gösteriyor."
+  },
+  "concepts": {
+    "en": [
+      "functional dependency",
+      "determinant",
+      "closure",
+      "candidate key",
+      "counterexample"
+    ],
+    "tr": [
+      "fonksiyonel bağımlılık",
+      "belirleyici",
+      "kapanış",
+      "aday anahtar",
+      "karşı örnek"
+    ]
+  },
+  "sql": [
+    "01_create_timesheet.sql",
+    "02_test_the_dependencies.sql",
+    "03_find_the_key.sql",
+    "04_a_lie_the_sheet_accepts.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "In the data, two rows have the same department but different floors. What do you know about department_name → floor?",
+        "tr": "Verideki iki satırın departmanı aynı ama katı farklı. department_name → floor hakkında ne biliyorsun?"
+      },
+      "options": [
+        {
+          "en": "It does not hold: one counterexample is enough",
+          "tr": "Geçerli değil: tek bir karşı örnek yeter"
+        },
+        {
+          "en": "It holds, with an exception",
+          "tr": "Geçerli, bir istisnayla"
+        },
+        {
+          "en": "It holds if there are few such rows",
+          "tr": "Böyle satırlar azsa geçerli"
+        },
+        {
+          "en": "Nothing yet",
+          "tr": "Henüz hiçbir şey"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "A dependency says “always”. One pair of rows that agrees on X and disagrees on Y breaks it for good.",
+        "tr": "Bir bağımlılık “her zaman” der. X'te aynı, Y'de farklı tek bir satır çifti onu kesin olarak bozar."
+      }
+    },
+    {
+      "question": {
+        "en": "In the 9 rows, employee_name → employee_id holds. Is it a real dependency?",
+        "tr": "9 satırda employee_name → employee_id geçerli. Bu gerçek bir bağımlılık mı?"
+      },
+      "options": [
+        {
+          "en": "Yes, the data proves it",
+          "tr": "Evet, veri bunu kanıtlıyor"
+        },
+        {
+          "en": "Not necessarily: the data cannot prove it, and a second person could have the same name",
+          "tr": "Şart değil: veri bunu kanıtlayamaz ve ikinci bir kişinin adı aynı olabilir"
+        },
+        {
+          "en": "Yes, because names are text",
+          "tr": "Evet, çünkü adlar metindir"
+        },
+        {
+          "en": "Only if the table has a primary key",
+          "tr": "Yalnızca tablonun birincil anahtarı varsa"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Data can only disprove a dependency. Whether it must always hold is a fact about the real world, which is why we key people by employee_id, not by name.",
+        "tr": "Veri bir bağımlılığı yalnızca çürütebilir. Her zaman geçerli olup olmadığı gerçek dünyayla ilgili bir bilgidir; bu yüzden insanları adla değil employee_id ile anahtarlıyoruz."
+      }
+    },
+    {
+      "question": {
+        "en": "The sheet has employee_id → department_name and department_name → floor. What else follows, with no extra rule?",
+        "tr": "Tabloda employee_id → department_name ve department_name → floor var. Ek bir kural olmadan başka ne çıkar?"
+      },
+      "options": [
+        {
+          "en": "floor → employee_id",
+          "tr": "floor → employee_id"
+        },
+        {
+          "en": "employee_id → floor",
+          "tr": "employee_id → floor"
+        },
+        {
+          "en": "Nothing",
+          "tr": "Hiçbir şey"
+        },
+        {
+          "en": "department_name → employee_id",
+          "tr": "department_name → employee_id"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Follow the arrows: from the person to the department, from the department to the floor. This chaining is the closure; the next lessons will call it a transitive dependency.",
+        "tr": "Okları takip et: kişiden departmana, departmandan kata. Bu zincirleme kapanıştır; sonraki dersler buna geçişli bağımlılık diyecek."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: floor_of_department exists and department_name is its primary key",
+        "tr": "1. görev: floor_of_department var ve birincil anahtarı department_name"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE contype = 'p' AND conrelid = to_regclass('public.floor_of_department') AND array_length(conkey, 1) = 1)"
+    },
+    {
+      "label": {
+        "en": "Task 2: department_of_employee exists and employee_id is its primary key",
+        "tr": "2. görev: department_of_employee var ve birincil anahtarı employee_id"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE contype = 'p' AND conrelid = to_regclass('public.department_of_employee') AND array_length(conkey, 1) = 1)"
+    },
+    {
+      "label": {
+        "en": "Tasks 1 and 2: no department and no person was lost on the way",
+        "tr": "1. ve 2. görev: yolda hiçbir departman ve hiçbir kişi kaybolmadı"
+      },
+      "sql": "SELECT (SELECT count(*) FROM floor_of_department) = (SELECT count(DISTINCT department_name) FROM timesheet) AND (SELECT count(*) FROM department_of_employee) = (SELECT count(DISTINCT employee_id) FROM timesheet)"
+    }
+  ]
+}

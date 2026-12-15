@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="The timesheet columns with arrows for the dependencies between them">
+<rect width="640" height="300" rx="14" fill="#0f0f17"/>
+<rect x="10" y="16" width="328" height="82" rx="8" fill="none" stroke="#fcd34d" stroke-dasharray="5 4"/>
+<text x="22" y="32" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#fcd34d">key: together they determine the rest</text>
+<rect x="24" y="44" width="140" height="40" rx="4" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="94" y="69" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="600" fill="#e4e4e7" text-anchor="middle">employee_id</text>
+<rect x="184" y="44" width="140" height="40" rx="4" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="254" y="69" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="600" fill="#e4e4e7" text-anchor="middle">game_title</text>
+<rect x="424" y="44" width="140" height="40" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="494" y="69" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="600" fill="#e4e4e7" text-anchor="middle">hours_per_week</text>
+<rect x="24" y="172" width="140" height="40" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="94" y="197" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="600" fill="#e4e4e7" text-anchor="middle">employee_name</text>
+<rect x="224" y="172" width="140" height="40" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="294" y="197" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="600" fill="#e4e4e7" text-anchor="middle">department_name</text>
+<rect x="424" y="172" width="140" height="40" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="494" y="197" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="600" fill="#e4e4e7" text-anchor="middle">floor</text>
+<line x1="338" y1="64" x2="420" y2="64" stroke="#a1a1aa" stroke-width="1.6"/>
+<path d="M411.9 60.1 L420 64 L411.9 67.9" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<line x1="94" y1="98" x2="94" y2="168" stroke="#a1a1aa" stroke-width="1.6"/>
+<path d="M97.9 159.9 L94 168 L90.1 159.9" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<line x1="130" y1="98" x2="262" y2="168" stroke="#a1a1aa" stroke-width="1.6"/>
+<path d="M256.7 160.7 L262 168 L253.0 167.7" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<line x1="364" y1="192" x2="420" y2="192" stroke="#a1a1aa" stroke-width="1.6"/>
+<path d="M411.9 188.1 L420 192 L411.9 195.9" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="24" y="250" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">Every arrow is a dependency: the column at the tail determines the one at the head.</text>
+<text x="24" y="272" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">employee_id reaches floor in two steps, through department_name.</text>
+</svg>

@@ -10,6 +10,7 @@ const day05 = fileURLToPath(new URL('../../days/day05-relationships/', import.me
 const day08 = fileURLToPath(new URL('../../days/day08-er-model/', import.meta.url))
 const day09 = fileURLToPath(new URL('../../days/day09-one-to-one-many-to-many/', import.meta.url))
 const day10 = fileURLToPath(new URL('../../days/day10-er-to-tables/', import.meta.url))
+const day11 = fileURLToPath(new URL('../../days/day11-functional-dependencies/', import.meta.url))
 
 const C = {
   bg: '#0f0f17',
@@ -376,6 +377,35 @@ function recipe(t) {
   return s + '</svg>\n'
 }
 
+// Day 11: the timesheet's columns and the arrows between them (functional dependencies).
+function fdArrows(t) {
+  const box = (x, y, name, hot) => `<rect x="${x}" y="${y}" width="140" height="40" rx="4" fill="${hot ? C.row : C.col}" fill-opacity="0.12" stroke="${hot ? C.row : C.col}"/>
+<text x="${x + 70}" y="${y + 25}" ${MONO} font-size="13" font-weight="600" fill="${C.text}" text-anchor="middle">${name}</text>
+`
+  const arrow = (x1, y1, x2, y2) => {
+    const a = Math.atan2(y2 - y1, x2 - x1)
+    const hx = (d) => [x2 - 9 * Math.cos(a + d), y2 - 9 * Math.sin(a + d)].map(n => n.toFixed(1)).join(' ')
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.muted}" stroke-width="1.6"/>
+<path d="M${hx(0.45)} L${x2} ${y2} L${hx(-0.45)}" fill="none" stroke="${C.muted}" stroke-width="1.6"/>
+`
+  }
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="${esc(t.aria)}">
+<rect width="640" height="300" rx="14" fill="${C.bg}"/>
+<rect x="10" y="16" width="328" height="82" rx="8" fill="none" stroke="${C.row}" stroke-dasharray="5 4"/>
+<text x="22" y="32" ${SANS} font-size="11" fill="${C.row}">${esc(t.key)}</text>
+`
+  s += box(24, 44, 'employee_id', true) + box(184, 44, 'game_title', true) + box(424, 44, 'hours_per_week', false)
+  s += box(24, 172, 'employee_name', false) + box(224, 172, 'department_name', false) + box(424, 172, 'floor', false)
+  s += arrow(338, 64, 420, 64)
+  s += arrow(94, 98, 94, 168)
+  s += arrow(130, 98, 262, 168)
+  s += arrow(364, 192, 420, 192)
+  s += `<text x="24" y="250" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="24" y="272" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
     anatomy: {
@@ -451,6 +481,12 @@ const text = {
       r1: 'a foreign key on the “many” side',
       r2: 'a foreign key that is also UNIQUE',
       r3: 'a table in the middle; both keys together are its primary key',
+    },
+    fdArrows: {
+      aria: 'The timesheet columns with arrows for the dependencies between them',
+      key: 'key: together they determine the rest',
+      l1: 'Every arrow is a dependency: the column at the tail determines the one at the head.',
+      l2: 'employee_id reaches floor in two steps, through department_name.',
     },
   },
   tr: {
@@ -528,6 +564,12 @@ const text = {
       r2: 'aynı zamanda UNIQUE olan bir yabancı anahtar',
       r3: 'ortada bir tablo; iki anahtar birlikte birincil anahtar',
     },
+    fdArrows: {
+      aria: 'Tablodaki sütunlar ve aralarındaki bağımlılıkları gösteren oklar',
+      key: 'anahtar: birlikte gerisini belirler',
+      l1: 'Her ok bir bağımlılık: okun çıktığı sütun, okun vardığı sütunu belirler.',
+      l2: 'employee_id, floor sütununa iki adımda ulaşır: department_name üzerinden.',
+    },
   },
 }
 
@@ -541,5 +583,6 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day09}junction${suffix}.svg`, junction(t.junction))
   writeFileSync(`${day10}bugs-er${suffix}.svg`, bugsEr(t.bugsEr))
   writeFileSync(`${day10}recipe${suffix}.svg`, recipe(t.recipe))
+  writeFileSync(`${day11}fd-arrows${suffix}.svg`, fdArrows(t.fdArrows))
 }
 console.log('✓ diagrams written to', day01)
