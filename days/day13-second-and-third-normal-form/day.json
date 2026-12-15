@@ -1,0 +1,147 @@
+{
+  "day": 13,
+  "week": 2,
+  "title": {
+    "en": "2NF and 3NF",
+    "tr": "2NF ve 3NF"
+  },
+  "summary": {
+    "en": "Cutting the tester table along the arrows from Day 11: second normal form removes what depends on half of the key, third normal form removes what depends on a non-key. Joining back proves nothing was lost.",
+    "tr": "Test oyuncusu tablosunu 11. Gündeki oklar boyunca kesmek: ikinci normal form anahtarın yarısına bağlı olanı, üçüncü normal form anahtar olmayana bağlı olanı çıkarır. Geri birleştirmek hiçbir şeyin kaybolmadığını kanıtlar."
+  },
+  "concepts": {
+    "en": [
+      "second normal form (2NF)",
+      "partial dependency",
+      "third normal form (3NF)",
+      "transitive dependency",
+      "lossless decomposition"
+    ],
+    "tr": [
+      "ikinci normal form (2NF)",
+      "kısmi bağımlılık",
+      "üçüncü normal form (3NF)",
+      "geçişli bağımlılık",
+      "kayıpsız ayrıştırma"
+    ]
+  },
+  "sql": [
+    "01_find_the_dependencies.sql",
+    "02_second_normal_form.sql",
+    "03_third_normal_form.sql",
+    "04_join_back_to_prove.sql",
+    "05_change_it_once.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "The key is (email, game_title) and tester_name depends on email alone. Which rule is broken?",
+        "tr": "Anahtar (email, game_title) ve tester_name yalnızca email'e bağlı. Hangi kural bozuluyor?"
+      },
+      "options": [
+        {
+          "en": "Second normal form: a partial dependency",
+          "tr": "İkinci normal form: kısmi bağımlılık"
+        },
+        {
+          "en": "First normal form",
+          "tr": "Birinci normal form"
+        },
+        {
+          "en": "Third normal form: a transitive dependency",
+          "tr": "Üçüncü normal form: geçişli bağımlılık"
+        },
+        {
+          "en": "None, it is fine",
+          "tr": "Hiçbiri, sorun yok"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "A column that depends on only part of a composite key is a partial dependency. The fix is to move it, with that part of the key, to its own table.",
+        "tr": "Bileşik anahtarın yalnızca bir parçasına bağlı sütun kısmi bağımlılıktır. Çözüm, onu anahtarın o parçasıyla birlikte kendi tablosuna taşımaktır."
+      }
+    },
+    {
+      "question": {
+        "en": "In testers (email key) the currency depends on country, and country depends on email. Which rule is broken?",
+        "tr": "testers (anahtar email) tablosunda para birimi ülkeye, ülke de email'e bağlı. Hangi kural bozuluyor?"
+      },
+      "options": [
+        {
+          "en": "Second normal form",
+          "tr": "İkinci normal form"
+        },
+        {
+          "en": "Third normal form: currency depends on the key only through country",
+          "tr": "Üçüncü normal form: para birimi anahtara yalnızca ülke üzerinden bağlı"
+        },
+        {
+          "en": "First normal form",
+          "tr": "Birinci normal form"
+        },
+        {
+          "en": "Nothing: both facts are about the tester",
+          "tr": "Hiçbiri: iki bilgi de test oyuncusuyla ilgili"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "That chain, key to country to currency, is a transitive dependency. Every tester from Turkey repeats the same currency. The currency belongs in a countries table.",
+        "tr": "Anahtardan ülkeye, ülkeden para birimine giden bu zincir geçişli bir bağımlılıktır. Türkiye'den gelen her test oyuncusu aynı para birimini tekrar eder. Para birimi bir countries tablosuna aittir."
+      }
+    },
+    {
+      "question": {
+        "en": "After splitting a table, what must joining the pieces back give?",
+        "tr": "Bir tabloyu böldükten sonra parçaları geri birleştirmek ne vermeli?"
+      },
+      "options": [
+        {
+          "en": "Exactly the original rows, no more and no fewer",
+          "tr": "Tam olarak orijinal satırlar, ne fazla ne eksik"
+        },
+        {
+          "en": "More rows, because tables multiply",
+          "tr": "Daha çok satır, çünkü tablolar çoğalır"
+        },
+        {
+          "en": "Fewer rows, because duplicates disappear",
+          "tr": "Daha az satır, çünkü tekrarlar kaybolur"
+        },
+        {
+          "en": "It does not matter",
+          "tr": "Fark etmez"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "A good split is lossless: nothing is lost and nothing is invented. Step 4 counted the matching rows to prove it.",
+        "tr": "İyi bir bölme kayıpsızdır: hiçbir şey kaybolmaz, hiçbir şey uydurulmaz. 4. Adım bunu kanıtlamak için eşleşen satırları saydı."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: timesheet_people, timesheet_departments and timesheet_hours exist, each with a primary key",
+        "tr": "1. görev: timesheet_people, timesheet_departments ve timesheet_hours var, her birinin birincil anahtarı var"
+      },
+      "sql": "SELECT count(*) = 3 FROM pg_constraint WHERE contype = 'p' AND conrelid IN (to_regclass('public.timesheet_people'), to_regclass('public.timesheet_departments'), to_regclass('public.timesheet_hours'))"
+    },
+    {
+      "label": {
+        "en": "Task 2: each fact is written once: employee_name, floor and hours_per_week appear in one table each",
+        "tr": "2. görev: her bilgi bir kez yazılı: employee_name, floor ve hours_per_week birer tabloda"
+      },
+      "sql": "SELECT count(*) FILTER (WHERE column_name = 'employee_name') = 1 AND count(*) FILTER (WHERE column_name = 'floor') = 1 AND count(*) FILTER (WHERE column_name = 'hours_per_week') = 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name IN ('timesheet_people', 'timesheet_departments', 'timesheet_hours')"
+    },
+    {
+      "label": {
+        "en": "Task 3: the tables point at each other with foreign keys",
+        "tr": "3. görev: tablolar yabancı anahtarlarla birbirini gösteriyor"
+      },
+      "sql": "SELECT count(*) >= 2 FROM pg_constraint WHERE contype = 'f' AND conrelid IN (to_regclass('public.timesheet_people'), to_regclass('public.timesheet_hours'))"
+    }
+  ]
+}

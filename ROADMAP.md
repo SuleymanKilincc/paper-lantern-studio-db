@@ -39,7 +39,7 @@ Status: ✅ written · ⏳ planned.
 | 10 | From ER diagram to tables | Turning the drawing into a schema | ✅ |
 | 11 | Functional dependencies | "If I know X, I know Y" | ✅ |
 | 12 | 1NF; cleaning data with INSERT … SELECT and unnest | A messy spreadsheet of play-testers arrives | ✅ |
-| 13 | 2NF and 3NF | Splitting the tester data properly | ⏳ |
+| 13 | 2NF and 3NF | Splitting the tester data properly | ✅ |
 | 14 | BCNF, 4NF *(bonus)* · UPSERT (INSERT … ON CONFLICT) · 🔥 crisis | Hiring wave 2 — HR sends the hiring list as an old spreadsheet: normalise it, then merge it | ⏳ |
 
 ## Week 3 — Asking questions

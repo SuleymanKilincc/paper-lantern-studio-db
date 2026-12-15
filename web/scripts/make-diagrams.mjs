@@ -11,6 +11,7 @@ const day08 = fileURLToPath(new URL('../../days/day08-er-model/', import.meta.ur
 const day09 = fileURLToPath(new URL('../../days/day09-one-to-one-many-to-many/', import.meta.url))
 const day10 = fileURLToPath(new URL('../../days/day10-er-to-tables/', import.meta.url))
 const day11 = fileURLToPath(new URL('../../days/day11-functional-dependencies/', import.meta.url))
+const day13 = fileURLToPath(new URL('../../days/day13-second-and-third-normal-form/', import.meta.url))
 
 const C = {
   bg: '#0f0f17',
@@ -406,6 +407,47 @@ function fdArrows(t) {
   return s + '</svg>\n'
 }
 
+// Day 13: one table split in two (2NF), then in three (3NF).
+function normalForms(t) {
+  // cols: [name, 'key' | 'fk' | 'keyfk' | ''] ; returns the svg and the bottom edge
+  const tbl = (x, y, name, cols) => {
+    const h = 30 + cols.length * 22
+    let g = `<rect x="${x}" y="${y}" width="200" height="${h}" rx="4" fill="${C.col}" fill-opacity="0.10" stroke="${C.col}"/>
+<text x="${x + 10}" y="${y + 20}" ${MONO} font-size="13" font-weight="700" fill="${C.text}">${name}</text>
+<line x1="${x}" y1="${y + 28}" x2="${x + 200}" y2="${y + 28}" stroke="${C.line}"/>
+`
+    cols.forEach(([n, kind], i) => {
+      const key = kind.includes('key')
+      const fk = kind.includes('fk')
+      const color = key ? C.row : fk ? C.col : C.muted
+      g += `<text x="${x + 10}" y="${y + 46 + i * 22}" ${MONO} font-size="12.5" fill="${color}"${key ? ' text-decoration="underline"' : ''}>${n}${fk ? ' →' : ''}</text>
+`
+    })
+    return g
+  }
+  const arrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.muted}" stroke-width="1.6"/>
+<path d="M${x2 - 9} ${y2 - 6} L${x2} ${y2} L${x2 - 9} ${y2 + 6}" fill="none" stroke="${C.muted}" stroke-width="1.6"/>
+`
+  const head = (x, text) => `<text x="${x + 100}" y="24" ${SANS} font-size="13" font-weight="600" fill="${C.muted}" text-anchor="middle">${esc(text)}</text>
+`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 392" width="780" height="392" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="392" rx="14" fill="${C.bg}"/>
+`
+  s += head(20, t.h1) + head(290, t.h2) + head(560, t.h3)
+  s += tbl(20, 40, 'playtests', [['email', 'key'], ['game_title', 'key'], ['tester_name', ''], ['country', ''], ['currency', '']])
+  s += arrow(228, 120, 284, 120)
+  s += tbl(290, 40, 'playtests', [['email', 'keyfk'], ['game_title', 'key']])
+  s += tbl(290, 134, 'testers', [['email', 'key'], ['tester_name', ''], ['country', ''], ['currency', '']])
+  s += arrow(498, 150, 554, 150)
+  s += tbl(560, 40, 'playtests', [['email', 'keyfk'], ['game_title', 'key']])
+  s += tbl(560, 134, 'testers', [['email', 'key'], ['tester_name', ''], ['country', 'fk']])
+  s += tbl(560, 250, 'countries', [['country', 'key'], ['currency', '']])
+  s += `<text x="20" y="352" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="372" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
     anatomy: {
@@ -487,6 +529,14 @@ const text = {
       key: 'key: together they determine the rest',
       l1: 'Every arrow is a dependency: the column at the tail determines the one at the head.',
       l2: 'employee_id reaches floor in two steps, through department_name.',
+    },
+    normalForms: {
+      aria: 'The playtests table split into playtests and testers (second normal form), then testers and countries (third normal form)',
+      h1: 'Day 12',
+      h2: 'Second normal form',
+      h3: 'Third normal form',
+      l1: '2NF: name, country and currency depend on email alone, half of the key, so they move to their own table.',
+      l2: '3NF: currency depends on country, not on the key, so it moves out too. Underlined = key, → = points at another table.',
     },
   },
   tr: {
@@ -570,6 +620,14 @@ const text = {
       l1: 'Her ok bir bağımlılık: okun çıktığı sütun, okun vardığı sütunu belirler.',
       l2: 'employee_id, floor sütununa iki adımda ulaşır: department_name üzerinden.',
     },
+    normalForms: {
+      aria: 'playtests tablosunun playtests ve testers olarak (ikinci normal form), sonra testers ve countries olarak (üçüncü normal form) bölünmesi',
+      h1: '12. Gün',
+      h2: 'İkinci normal form',
+      h3: 'Üçüncü normal form',
+      l1: '2NF: ad, ülke ve para birimi yalnızca email\'e bağlı, yani anahtarın yarısına; bu yüzden kendi tablosuna taşınır.',
+      l2: '3NF: para birimi anahtara değil ülkeye bağlı; o da dışarı taşınır. Altı çizili = anahtar, → = başka bir tabloyu gösterir.',
+    },
   },
 }
 
@@ -584,5 +642,6 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day10}bugs-er${suffix}.svg`, bugsEr(t.bugsEr))
   writeFileSync(`${day10}recipe${suffix}.svg`, recipe(t.recipe))
   writeFileSync(`${day11}fd-arrows${suffix}.svg`, fdArrows(t.fdArrows))
+  writeFileSync(`${day13}normal-forms${suffix}.svg`, normalForms(t.normalForms))
 }
 console.log('✓ diagrams written to', day01)

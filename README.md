@@ -26,6 +26,7 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 | 10 | [From ER diagram to tables](days/day10-er-to-tables/README.md) | The recipe, two keys to one table, and what happens on delete (CASCADE, SET NULL): Priya's bug tracker |
 | 11 | [Functional dependencies](days/day11-functional-dependencies/README.md) | "If I know X, I know Y": testing a dependency with counts, closure and keys |
 | 12 | [First normal form](days/day12-first-normal-form/README.md) | One value per cell: cleaning a messy play-tester sheet with unnest, trim and INSERT … SELECT |
+| 13 | [2NF and 3NF](days/day13-second-and-third-normal-form/README.md) | Cutting a table along its dependencies, and proving nothing was lost: the tester data |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 

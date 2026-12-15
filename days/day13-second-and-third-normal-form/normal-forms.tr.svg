@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 392" width="780" height="392" role="img" aria-label="playtests tablosunun playtests ve testers olarak (ikinci normal form), sonra testers ve countries olarak (üçüncü normal form) bölünmesi">
+<rect width="780" height="392" rx="14" fill="#0f0f17"/>
+<text x="120" y="24" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa" text-anchor="middle">12. Gün</text>
+<text x="390" y="24" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa" text-anchor="middle">İkinci normal form</text>
+<text x="660" y="24" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa" text-anchor="middle">Üçüncü normal form</text>
+<rect x="20" y="40" width="200" height="140" rx="4" fill="#67e8f9" fill-opacity="0.10" stroke="#67e8f9"/>
+<text x="30" y="60" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#e4e4e7">playtests</text>
+<line x1="20" y1="68" x2="220" y2="68" stroke="#2a2a35"/>
+<text x="30" y="86" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#fcd34d" text-decoration="underline">email</text>
+<text x="30" y="108" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#fcd34d" text-decoration="underline">game_title</text>
+<text x="30" y="130" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#a1a1aa">tester_name</text>
+<text x="30" y="152" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#a1a1aa">country</text>
+<text x="30" y="174" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#a1a1aa">currency</text>
+<line x1="228" y1="120" x2="284" y2="120" stroke="#a1a1aa" stroke-width="1.6"/>
+<path d="M275 114 L284 120 L275 126" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<rect x="290" y="40" width="200" height="74" rx="4" fill="#67e8f9" fill-opacity="0.10" stroke="#67e8f9"/>
+<text x="300" y="60" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#e4e4e7">playtests</text>
+<line x1="290" y1="68" x2="490" y2="68" stroke="#2a2a35"/>
+<text x="300" y="86" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#fcd34d" text-decoration="underline">email →</text>
+<text x="300" y="108" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#fcd34d" text-decoration="underline">game_title</text>
+<rect x="290" y="134" width="200" height="118" rx="4" fill="#67e8f9" fill-opacity="0.10" stroke="#67e8f9"/>
+<text x="300" y="154" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#e4e4e7">testers</text>
+<line x1="290" y1="162" x2="490" y2="162" stroke="#2a2a35"/>
+<text x="300" y="180" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#fcd34d" text-decoration="underline">email</text>
+<text x="300" y="202" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#a1a1aa">tester_name</text>
+<text x="300" y="224" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#a1a1aa">country</text>
+<text x="300" y="246" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#a1a1aa">currency</text>
+<line x1="498" y1="150" x2="554" y2="150" stroke="#a1a1aa" stroke-width="1.6"/>
+<path d="M545 144 L554 150 L545 156" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<rect x="560" y="40" width="200" height="74" rx="4" fill="#67e8f9" fill-opacity="0.10" stroke="#67e8f9"/>
+<text x="570" y="60" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#e4e4e7">playtests</text>
+<line x1="560" y1="68" x2="760" y2="68" stroke="#2a2a35"/>
+<text x="570" y="86" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#fcd34d" text-decoration="underline">email →</text>
+<text x="570" y="108" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#fcd34d" text-decoration="underline">game_title</text>
+<rect x="560" y="134" width="200" height="96" rx="4" fill="#67e8f9" fill-opacity="0.10" stroke="#67e8f9"/>
+<text x="570" y="154" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#e4e4e7">testers</text>
+<line x1="560" y1="162" x2="760" y2="162" stroke="#2a2a35"/>
+<text x="570" y="180" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#fcd34d" text-decoration="underline">email</text>
+<text x="570" y="202" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#a1a1aa">tester_name</text>
+<text x="570" y="224" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#67e8f9">country →</text>
+<rect x="560" y="250" width="200" height="74" rx="4" fill="#67e8f9" fill-opacity="0.10" stroke="#67e8f9"/>
+<text x="570" y="270" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#e4e4e7">countries</text>
+<line x1="560" y1="278" x2="760" y2="278" stroke="#2a2a35"/>
+<text x="570" y="296" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#fcd34d" text-decoration="underline">country</text>
+<text x="570" y="318" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#a1a1aa">currency</text>
+<text x="20" y="352" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">2NF: ad, ülke ve para birimi yalnızca email'e bağlı, yani anahtarın yarısına; bu yüzden kendi tablosuna taşınır.</text>
+<text x="20" y="372" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">3NF: para birimi anahtara değil ülkeye bağlı; o da dışarı taşınır. Altı çizili = anahtar, → = başka bir tabloyu gösterir.</text>
+</svg>
