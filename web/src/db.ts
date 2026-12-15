@@ -144,6 +144,14 @@ export class DayDatabase {
       }
     } catch (e) {
       const err = e as { message?: string; detail?: string; hint?: string; code?: string }
+      // A file that opened its own BEGIN and then failed would leave the session in an aborted transaction,
+      // so every later query would be refused. End it quietly; without a BEGIN this is a harmless no-op.
+      // (Revisit on Day 22 if a lesson wants to show the "aborted transaction" state on purpose.)
+      try {
+        await (await this.get()).exec('ROLLBACK')
+      } catch {
+        /* nothing to roll back */
+      }
       return { ok: false, error: err.message ?? String(e), detail: err.detail, hint: err.hint, code: err.code }
     }
   }
