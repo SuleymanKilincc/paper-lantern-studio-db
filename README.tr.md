@@ -27,6 +27,7 @@ PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığı
 | 11 | [Fonksiyonel bağımlılıklar](days/day11-functional-dependencies/README.tr.md) | "X'i biliyorsam Y'yi de bilirim": bağımlılığı sayımla sınamak, kapanış ve anahtarlar |
 | 12 | [Birinci normal form](days/day12-first-normal-form/README.tr.md) | Hücre başına tek değer: dağınık test oyuncusu tablosunu unnest, trim ve INSERT … SELECT ile temizlemek |
 | 13 | [2NF ve 3NF](days/day13-second-and-third-normal-form/README.tr.md) | Bir tabloyu bağımlılıkları boyunca kesmek ve hiçbir şeyin kaybolmadığını kanıtlamak: test oyuncusu verisi |
+| 14 | [🔥 2. işe alım dalgası: UPSERT, BCNF, 4NF](days/day14-upsert-and-bcnf/README.tr.md) | İK'nın eski tablosu: temizle, INSERT … ON CONFLICT ile birleştir ve sessizce kimin kaybolduğunu bul; bonus BCNF ve 4NF |
 
 Yeni günler yolda; plan için [yol haritasına](ROADMAP.md), karakterler için [kadroya](CAST.md) bak (İngilizce).
 

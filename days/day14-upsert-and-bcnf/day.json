@@ -1,0 +1,183 @@
+{
+  "day": 14,
+  "week": 2,
+  "crisis": true,
+  "title": {
+    "en": "BCNF, UPSERT",
+    "tr": "BCNF, UPSERT"
+  },
+  "summary": {
+    "en": "🔥 Hiring wave 2: HR sends an old spreadsheet. Clean it, add what is new, update what exists with INSERT … ON CONFLICT, and notice who silently went missing. Bonus: BCNF and 4NF.",
+    "tr": "🔥 2. işe alım dalgası: İK eski bir tablo gönderiyor. Temizle, yenileri ekle, var olanları INSERT … ON CONFLICT ile güncelle ve sessizce kimin kaybolduğunu fark et. Bonus: BCNF ve 4NF."
+  },
+  "concepts": {
+    "en": [
+      "INSERT … ON CONFLICT (upsert)",
+      "DO NOTHING / DO UPDATE",
+      "EXCLUDED",
+      "RETURNING",
+      "finding missing rows with LEFT JOIN",
+      "BCNF",
+      "4NF"
+    ],
+    "tr": [
+      "INSERT … ON CONFLICT (upsert)",
+      "DO NOTHING / DO UPDATE",
+      "EXCLUDED",
+      "RETURNING",
+      "LEFT JOIN ile eksik satırları bulmak",
+      "BCNF",
+      "4NF"
+    ]
+  },
+  "sql": [
+    "01_hr_sheet.sql",
+    "02_new_jobs.sql",
+    "03_upsert_employees.sql",
+    "04_check_the_wave.sql",
+    "05_bcnf_violation.sql",
+    "06_bcnf_split.sql",
+    "07_fourth_normal_form.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "In ON CONFLICT (work_email) DO UPDATE SET job_id = EXCLUDED.job_id, what is EXCLUDED?",
+        "tr": "ON CONFLICT (work_email) DO UPDATE SET job_id = EXCLUDED.job_id ifadesinde EXCLUDED nedir?"
+      },
+      "options": [
+        {
+          "en": "The row you tried to insert",
+          "tr": "Eklemeye çalıştığın satır"
+        },
+        {
+          "en": "The row that was already in the table",
+          "tr": "Tabloda zaten olan satır"
+        },
+        {
+          "en": "A deleted row",
+          "tr": "Silinmiş bir satır"
+        },
+        {
+          "en": "The list of conflicts",
+          "tr": "Çakışmaların listesi"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The table name gives the old values; EXCLUDED gives the new values that could not be inserted. Kenji's hired_on is not in the SET list, so it keeps its old value.",
+        "tr": "Tablo adı eski değerleri verir; EXCLUDED eklenemeyen yeni değerleri verir. Kenji'nin hired_on değeri SET listesinde olmadığı için eski değerini korur."
+      }
+    },
+    {
+      "question": {
+        "en": "Zoe's department, Legal, did not exist, and the INSERT used JOINs. What happened to her row?",
+        "tr": "Zoe'nin departmanı Legal yoktu ve INSERT JOIN kullanıyordu. Satırına ne oldu?"
+      },
+      "options": [
+        {
+          "en": "It was silently dropped: no error, just one fewer row",
+          "tr": "Sessizce atıldı: hata yok, yalnızca bir satır eksik"
+        },
+        {
+          "en": "The INSERT failed with an error",
+          "tr": "INSERT hatayla başarısız oldu"
+        },
+        {
+          "en": "She was added with an empty department",
+          "tr": "Boş departmanla eklendi"
+        },
+        {
+          "en": "A Legal department was created",
+          "tr": "Bir Legal departmanı oluşturuldu"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "A plain JOIN keeps only rows that find a match. That is why we compared the numbers afterwards: 7 on the list, 6 in the database.",
+        "tr": "Düz bir JOIN yalnızca eşleşme bulan satırları tutar. Bu yüzden sonradan sayıları karşılaştırdık: listede 7, veritabanında 6."
+      }
+    },
+    {
+      "question": {
+        "en": "reviewer → game_title holds, but reviewer is not a key. What is true?",
+        "tr": "reviewer → game_title geçerli ama reviewer bir anahtar değil. Hangisi doğru?"
+      },
+      "options": [
+        {
+          "en": "BCNF is violated; 3NF still passes because game_title is part of a candidate key",
+          "tr": "BCNF bozuluyor; 3NF yine geçiyor çünkü game_title bir aday anahtarın parçası"
+        },
+        {
+          "en": "3NF is violated, BCNF passes",
+          "tr": "3NF bozuluyor, BCNF geçiyor"
+        },
+        {
+          "en": "Both pass",
+          "tr": "İkisi de geçiyor"
+        },
+        {
+          "en": "First normal form is violated",
+          "tr": "Birinci normal form bozuluyor"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "BCNF demands that the left side of every arrow is a key. 3NF forgives a right side that belongs to some candidate key. The stricter rule catches the repeated reviewer-to-game fact.",
+        "tr": "BCNF her okun sol tarafının bir anahtar olmasını ister. 3NF, sağ tarafı bir aday anahtara ait olan oku bağışlar. Daha sıkı kural, tekrarlanan gözden geçiren-oyun bilgisini yakalar."
+      }
+    },
+    {
+      "question": {
+        "en": "A tester's games and devices are independent lists. What does one table holding both cost?",
+        "tr": "Bir test oyuncusunun oyunları ve cihazları bağımsız listeler. İkisini tutan tek bir tablonun bedeli ne?"
+      },
+      "options": [
+        {
+          "en": "A new device needs one new row for every game the tester plays",
+          "tr": "Yeni bir cihaz, test oyuncusunun oynadığı her oyun için bir yeni satır ister"
+        },
+        {
+          "en": "Nothing, it is more compact",
+          "tr": "Hiçbir şey, daha derli topludur"
+        },
+        {
+          "en": "The primary key becomes impossible",
+          "tr": "Birincil anahtar imkânsız olur"
+        },
+        {
+          "en": "Devices must be numbers",
+          "tr": "Cihazlar sayı olmak zorunda"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Independent lists multiply in one table. That is a multivalued dependency, and fourth normal form separates them, as we did by instinct on Day 12.",
+        "tr": "Bağımsız listeler tek tabloda çarpılır. Bu çok değerli bir bağımlılıktır ve dördüncü normal form onları ayırır; 12. Günde sezgiyle yaptığımız gibi."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: the Legal department exists",
+        "tr": "1. görev: Legal departmanı var"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM departments WHERE department_name = 'Legal')"
+    },
+    {
+      "label": {
+        "en": "Task 2: Zoe Laurent is in the database and works in Legal",
+        "tr": "2. görev: Zoe Laurent veritabanında ve Legal'de çalışıyor"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM employees AS e JOIN departments AS d ON d.department_id = e.department_id WHERE e.work_email = 'zoe.laurent@paperlantern.example' AND d.department_name = 'Legal')"
+    },
+    {
+      "label": {
+        "en": "Task 3: the second run added only Zoe: 16 employees, and Kenji kept his hire date",
+        "tr": "3. görev: ikinci çalıştırma yalnızca Zoe'yi ekledi: 16 çalışan var ve Kenji işe giriş tarihini korudu"
+      },
+      "sql": "SELECT (SELECT count(*) FROM employees) = 16 AND (SELECT hired_on FROM employees WHERE work_email = 'kenji@paperlantern.example') = DATE '2026-10-01'"
+    }
+  ]
+}
