@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290" role="img" aria-label="Eşleşen numaralarla birbirine bağlanan üç çalışan, üç atama satırı ve iki oyun; ataması olmayan çalışanın çizgisi yok">
+<rect width="780" height="290" rx="14" fill="#0f0f17"/>
+<text x="20" y="30" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa">employees</text>
+<text x="300" y="30" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa">assignments (çalışan, oyun, saat)</text>
+<text x="610" y="30" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa">games</text>
+<rect x="20" y="56" width="170" height="32" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9" stroke-opacity="1"/>
+<text x="30" y="77" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7">1  Emre</text>
+<rect x="20" y="100" width="170" height="32" rx="4" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9" stroke-opacity="1"/>
+<text x="30" y="121" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7">2  Marek</text>
+<rect x="20" y="144" width="170" height="32" rx="4" fill="#67e8f9" fill-opacity="0.04" stroke="#67e8f9" stroke-opacity="0.4" stroke-dasharray="4 3"/>
+<text x="30" y="165" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#52525b">6  Lucas</text>
+<rect x="300" y="56" width="170" height="32" rx="4" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d" stroke-opacity="1"/>
+<text x="310" y="77" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7">(1, 1, 20)</text>
+<rect x="300" y="100" width="170" height="32" rx="4" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d" stroke-opacity="1"/>
+<text x="310" y="121" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7">(2, 1, 15)</text>
+<rect x="300" y="144" width="170" height="32" rx="4" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d" stroke-opacity="1"/>
+<text x="310" y="165" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7">(2, 2, 20)</text>
+<rect x="610" y="78" width="150" height="32" rx="4" fill="#f0abfc" fill-opacity="0.12" stroke="#f0abfc" stroke-opacity="1"/>
+<text x="620" y="99" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7">1  Moonlit Harbor</text>
+<rect x="610" y="122" width="150" height="32" rx="4" fill="#f0abfc" fill-opacity="0.12" stroke="#f0abfc" stroke-opacity="1"/>
+<text x="620" y="143" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7">2  Paper Kites</text>
+<path d="M190 72 C240 72 250 72 300 72" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+<path d="M190 116 C240 116 250 116 300 116" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+<path d="M190 116 C240 116 250 160 300 160" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+<path d="M470 72 C520 72 560 94 610 94" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+<path d="M470 116 C520 116 560 94 610 94" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+<path d="M470 160 C520 160 560 138 610 138" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+<text x="200" y="165" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#52525b">← eşi yok</text>
+<text x="20" y="242" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">INNER JOIN çizgileri izler: employees'ten games'e giden her tam yol için bir sonuç satırı.</text>
+<text x="20" y="262" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">Çizgisi olmayan satır (Lucas) sonuçta yok. Marek'in iki çizgisi var, bu yüzden iki kez görünür.</text>
+</svg>

@@ -1,0 +1,184 @@
+{
+  "day": 16,
+  "week": 3,
+  "title": {
+    "en": "INNER JOIN",
+    "tr": "INNER JOIN"
+  },
+  "summary": {
+    "en": "Read data from several tables at once: a join pairs up rows and keeps the pairs that match. See why rows go missing, why they multiply, and how to read a join in your head.",
+    "tr": "Aynı anda birçok tablodan veri oku: bir birleştirme satırları eşler ve eşleşen çiftleri tutar. Satırların neden kaybolduğunu, neden çoğaldığını ve bir birleştirmeyi kafanda nasıl okuyacağını gör."
+  },
+  "concepts": {
+    "en": [
+      "join as pairs + a condition",
+      "CROSS JOIN, Cartesian product",
+      "INNER JOIN … ON",
+      "USING",
+      "table aliases",
+      "joining three or four tables",
+      "rows without a partner disappear",
+      "one row per matching pair",
+      "ambiguous column"
+    ],
+    "tr": [
+      "çiftler + koşul olarak birleştirme",
+      "CROSS JOIN, Kartezyen çarpım",
+      "INNER JOIN … ON",
+      "USING",
+      "tablo takma adları",
+      "üç ya da dört tabloyu birleştirmek",
+      "eşi olmayan satırlar kaybolur",
+      "eşleşen her çift için bir satır",
+      "belirsiz sütun"
+    ]
+  },
+  "sql": [
+    "01_every_pair.sql",
+    "02_inner_join.sql",
+    "03_join_and_filter.sql",
+    "04_who_is_missing.sql",
+    "05_pairs_multiply.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "employees has 15 rows and assignments has 9. How many rows does an INNER JOIN of the two on employee_id return?",
+        "tr": "employees 15, assignments 9 satırlı. İkisinin employee_id üzerinden INNER JOIN'i kaç satır döndürür?"
+      },
+      "options": [
+        {
+          "en": "9",
+          "tr": "9"
+        },
+        {
+          "en": "15",
+          "tr": "15"
+        },
+        {
+          "en": "24",
+          "tr": "24"
+        },
+        {
+          "en": "135",
+          "tr": "135"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "One row for every row of assignments, because each has exactly one person. Employees without an assignment do not appear.",
+        "tr": "assignments'ın her satırı için bir satır, çünkü her birinin tam bir kişisi var. Ataması olmayan çalışanlar görünmez."
+      }
+    },
+    {
+      "question": {
+        "en": "A join returns far too many rows because the join condition is missing. What happened?",
+        "tr": "Birleştirme koşulu eksik olduğu için sonuç gereğinden çok satırlı. Ne oldu?"
+      },
+      "options": [
+        {
+          "en": "Every possible pair of rows was returned (Cartesian product)",
+          "tr": "Olası her satır çifti döndürüldü (Kartezyen çarpım)"
+        },
+        {
+          "en": "PostgreSQL ignored the table",
+          "tr": "PostgreSQL tabloyu yok saydı"
+        },
+        {
+          "en": "The tables were merged into one",
+          "tr": "Tablolar tek tabloda birleştirildi"
+        },
+        {
+          "en": "NULL values were added",
+          "tr": "NULL değerler eklendi"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Rows of the first table times rows of the second: 15 × 2 = 30.",
+        "tr": "İlk tablonun satırları çarpı ikincinin satırları: 15 × 2 = 30."
+      }
+    },
+    {
+      "question": {
+        "en": "Why can an INNER JOIN not tell you who works on no game?",
+        "tr": "INNER JOIN neden kimin hiçbir oyunda çalışmadığını söyleyemez?"
+      },
+      "options": [
+        {
+          "en": "Rows without a partner are exactly the rows it leaves out",
+          "tr": "Eşi olmayan satırlar tam olarak onun dışarıda bıraktığı satırlar"
+        },
+        {
+          "en": "It cannot read the employees table",
+          "tr": "employees tablosunu okuyamaz"
+        },
+        {
+          "en": "It only works with two tables",
+          "tr": "Yalnızca iki tabloyla çalışır"
+        },
+        {
+          "en": "It sorts the rows wrongly",
+          "tr": "Satırları yanlış sıralar"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "You need an outer join for that (Day 17).",
+        "tr": "Bunun için dış birleştirme gerekir (17. Gün)."
+      }
+    },
+    {
+      "question": {
+        "en": "5 people and 4 bugs belong to the same game. Joining them on game_id gives 20 rows. Why?",
+        "tr": "5 kişi ve 4 hata aynı oyuna ait. game_id üzerinden birleştirmek 20 satır veriyor. Neden?"
+      },
+      "options": [
+        {
+          "en": "A join returns one row per matching pair: 5 × 4",
+          "tr": "Birleştirme eşleşen her çift için bir satır döndürür: 5 × 4"
+        },
+        {
+          "en": "Every row is counted twice",
+          "tr": "Her satır iki kez sayılır"
+        },
+        {
+          "en": "20 is the number of games",
+          "tr": "20, oyun sayısıdır"
+        },
+        {
+          "en": "It is an error in SQL",
+          "tr": "SQL'deki bir hata"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Each of the 5 people matches each of the 4 bugs. Check the row count after every join.",
+        "tr": "5 kişinin her biri 4 hatanın her biriyle eşleşir. Her birleştirmeden sonra satır sayısını kontrol et."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: the table kites_team exists",
+        "tr": "1. görev: kites_team tablosu var"
+      },
+      "sql": "SELECT to_regclass('public.kites_team') IS NOT NULL"
+    },
+    {
+      "label": {
+        "en": "Task 2: it has one row for every Paper Kites assignment and nobody from another game",
+        "tr": "2. görev: her Paper Kites ataması için bir satırı var ve başka oyundan kimse yok"
+      },
+      "sql": "SELECT (SELECT count(*) FROM kites_team) = (SELECT count(*) FROM assignments AS a JOIN games AS g ON g.game_id = a.game_id WHERE g.title = 'Paper Kites') AND NOT EXISTS (SELECT 1 FROM kites_team WHERE person = 'Mateus Silva')"
+    },
+    {
+      "label": {
+        "en": "Task 3: Kenji appears with his department Game Design and 35 hours",
+        "tr": "3. görev: Kenji, Game Design departmanı ve 35 saatle görünüyor"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM kites_team WHERE person = 'Kenji Watanabe' AND department = 'Game Design' AND hours = 35)"
+    }
+  ]
+}

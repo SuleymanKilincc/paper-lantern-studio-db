@@ -47,7 +47,7 @@ Status: ✅ written · ⏳ planned.
 | Day | Topic | Studio event | Status |
 |----:|-------|--------------|:------:|
 | 15 | Filtering and sorting: WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN, CASE WHEN · NULL traps (`= NULL`, IS NULL, COALESCE) | "Label everyone junior or senior" | ✅ |
-| 16 | INNER JOIN | Who works on which game? | ⏳ |
+| 16 | INNER JOIN | Who works on which game? | ✅ |
 | 17 | LEFT / RIGHT / FULL JOIN, self join (`employees.manager_id`) | The studio grows managers: "who is my manager?" | ⏳ |
 | 18 | Aggregates: GROUP BY, HAVING, COUNT(*) vs COUNT(column) | Headcount and payroll per department | ⏳ |
 | 19 | Subqueries, EXISTS, the NOT IN + NULL trap · UNION / INTERSECT / EXCEPT | "Who is on no project at all?" | ⏳ |

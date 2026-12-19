@@ -29,6 +29,7 @@ PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığı
 | 13 | [2NF ve 3NF](days/day13-second-and-third-normal-form/README.tr.md) | Bir tabloyu bağımlılıkları boyunca kesmek ve hiçbir şeyin kaybolmadığını kanıtlamak: test oyuncusu verisi |
 | 14 | [🔥 2. işe alım dalgası: UPSERT, BCNF, 4NF](days/day14-upsert-and-bcnf/README.tr.md) | İK'nın eski tablosu: temizle, INSERT … ON CONFLICT ile birleştir ve sessizce kimin kaybolduğunu bul; bonus BCNF ve 4NF |
 | 15 | [Filtreleme, sıralama, CASE, NULL tuzakları](days/day15-filtering-sorting-case-null/README.tr.md) | "Herkese junior ya da senior etiketi koy": WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN, CASE ve NULL'ın cevabı değiştirdiği yerler |
+| 16 | [INNER JOIN](days/day16-inner-join/README.tr.md) | "Kim hangi oyunda çalışıyor?": birleştirme, bir koşulla süzülmüş her satır çiftidir; eşi olmayan satırlar kaybolur, eşleşen çiftler çoğalır |
 
 Yeni günler yolda; plan için [yol haritasına](ROADMAP.md), karakterler için [kadroya](CAST.md) bak (İngilizce).
 

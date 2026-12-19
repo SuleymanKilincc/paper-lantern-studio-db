@@ -13,6 +13,7 @@ const day10 = fileURLToPath(new URL('../../days/day10-er-to-tables/', import.met
 const day11 = fileURLToPath(new URL('../../days/day11-functional-dependencies/', import.meta.url))
 const day13 = fileURLToPath(new URL('../../days/day13-second-and-third-normal-form/', import.meta.url))
 const day15 = fileURLToPath(new URL('../../days/day15-filtering-sorting-case-null/', import.meta.url))
+const day16 = fileURLToPath(new URL('../../days/day16-inner-join/', import.meta.url))
 
 const C = {
   bg: '#0f0f17',
@@ -482,6 +483,39 @@ function queryOrder(t) {
   return s + '</svg>\n'
 }
 
+// Day 16: an INNER JOIN follows the matching numbers; a row with no partner is left out.
+function joinPairs(t) {
+  const box = (x, y, w, label, color, dim) => `<rect x="${x}" y="${y}" width="${w}" height="32" rx="4" fill="${color}" fill-opacity="${dim ? 0.04 : 0.12}" stroke="${color}" stroke-opacity="${dim ? 0.4 : 1}"${dim ? ' stroke-dasharray="4 3"' : ''}/>
+<text x="${x + 10}" y="${y + 21}" ${MONO} font-size="12.5" fill="${dim ? C.dim : C.text}">${esc(label)}</text>
+`
+  const link = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} C${x1 + 50} ${y1} ${x2 - 50} ${y2} ${x2} ${y2}" fill="none" stroke="${C.muted}" stroke-width="1.5"/>
+`
+  const ry = i => 56 + i * 44
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="290" rx="14" fill="${C.bg}"/>
+<text x="20" y="30" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">${esc(t.h1)}</text>
+<text x="300" y="30" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">${esc(t.h2)}</text>
+<text x="610" y="30" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">${esc(t.h3)}</text>
+`
+  const people = [['1  Emre', false], ['2  Marek', false], ['6  Lucas', true]]
+  people.forEach(([n, dim], i) => { s += box(20, ry(i), 170, n, C.col, dim) })
+  const rows = ['(1, 1, 20)', '(2, 1, 15)', '(2, 2, 20)']
+  rows.forEach((n, i) => { s += box(300, ry(i), 170, n, C.row, false) })
+  s += box(610, ry(0) + 22, 150, '1  Moonlit Harbor', C.cell, false)
+  s += box(610, ry(2) - 22, 150, '2  Paper Kites', C.cell, false)
+  s += link(190, ry(0) + 16, 300, ry(0) + 16)
+  s += link(190, ry(1) + 16, 300, ry(1) + 16)
+  s += link(190, ry(1) + 16, 300, ry(2) + 16)
+  s += link(470, ry(0) + 16, 610, ry(0) + 38)
+  s += link(470, ry(1) + 16, 610, ry(0) + 38)
+  s += link(470, ry(2) + 16, 610, ry(2) - 6)
+  s += `<text x="200" y="${ry(2) + 21}" ${SANS} font-size="12" fill="${C.dim}">${esc(t.lonely)}</text>
+<text x="20" y="242" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="262" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
     anatomy: {
@@ -582,6 +616,13 @@ const text = {
       s5: 'how many?', n5: 'the first n of the sorted rows',
       l1: 'WHERE runs before SELECT, so it cannot see an alias that SELECT has not made yet.',
       l2: 'ORDER BY runs after SELECT, so it can. LIMIT without ORDER BY takes "some" rows, not the first ones.',
+    },
+    joinPairs: {
+      aria: 'Three employees, three assignment rows and two games joined by matching numbers; the employee without an assignment has no line',
+      h1: 'employees', h2: 'assignments (employee, game, hours)', h3: 'games',
+      lonely: '← no partner',
+      l1: 'INNER JOIN follows the lines: one result row for every complete path from employees to games.',
+      l2: 'A row with no line (Lucas) is not in the result. Marek has two lines, so he appears twice.',
     },
   },
   tr: {
@@ -684,6 +725,13 @@ const text = {
       l1: 'WHERE, SELECT\'ten önce çalışır; SELECT\'in henüz üretmediği bir takma adı göremez.',
       l2: 'ORDER BY, SELECT\'ten sonra çalışır; görebilir. ORDER BY olmadan LIMIT "bazı" satırları alır, ilk satırları değil.',
     },
+    joinPairs: {
+      aria: 'Eşleşen numaralarla birbirine bağlanan üç çalışan, üç atama satırı ve iki oyun; ataması olmayan çalışanın çizgisi yok',
+      h1: 'employees', h2: 'assignments (çalışan, oyun, saat)', h3: 'games',
+      lonely: '← eşi yok',
+      l1: 'INNER JOIN çizgileri izler: employees\'ten games\'e giden her tam yol için bir sonuç satırı.',
+      l2: 'Çizgisi olmayan satır (Lucas) sonuçta yok. Marek\'in iki çizgisi var, bu yüzden iki kez görünür.',
+    },
   },
 }
 
@@ -701,5 +749,6 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day13}normal-forms${suffix}.svg`, normalForms(t.normalForms))
   mkdirSync(day15, { recursive: true })
   writeFileSync(`${day15}query-order${suffix}.svg`, queryOrder(t.queryOrder))
+  writeFileSync(`${day16}join-pairs${suffix}.svg`, joinPairs(t.joinPairs))
 }
 console.log('✓ diagrams written to', day01)
