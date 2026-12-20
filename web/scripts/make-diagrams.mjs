@@ -14,6 +14,7 @@ const day11 = fileURLToPath(new URL('../../days/day11-functional-dependencies/',
 const day13 = fileURLToPath(new URL('../../days/day13-second-and-third-normal-form/', import.meta.url))
 const day15 = fileURLToPath(new URL('../../days/day15-filtering-sorting-case-null/', import.meta.url))
 const day16 = fileURLToPath(new URL('../../days/day16-inner-join/', import.meta.url))
+const day17 = fileURLToPath(new URL('../../days/day17-outer-and-self-joins/', import.meta.url))
 
 const C = {
   bg: '#0f0f17',
@@ -516,6 +517,35 @@ function joinPairs(t) {
   return s + '</svg>\n'
 }
 
+// Day 17: which rows each kind of join keeps.
+function joinKinds(t) {
+  const kinds = ['INNER', 'LEFT', 'RIGHT', 'FULL']
+  const rows = [[t.r1, [1, 1, 1, 1], C.col], [t.r2, [0, 1, 0, 1], C.row], [t.r3, [0, 0, 1, 1], C.cell]]
+  const cx = i => 370 + i * 100
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="250" rx="14" fill="${C.bg}"/>
+`
+  kinds.forEach((k, i) => { s += `<text x="${cx(i)}" y="36" ${MONO} font-size="14" font-weight="700" fill="${C.text}" text-anchor="middle">${k}</text>
+` })
+  rows.forEach(([label, keep, color], r) => {
+    const y = 54 + r * 46
+    s += `<rect x="20" y="${y}" width="290" height="36" rx="5" fill="${color}" fill-opacity="0.12" stroke="${color}"/>
+<text x="32" y="${y + 23}" ${SANS} font-size="12.5" fill="${C.text}">${esc(label)}</text>
+`
+    keep.forEach((on, i) => {
+      s += on
+        ? `<circle cx="${cx(i)}" cy="${y + 18}" r="11" fill="${color}" fill-opacity="0.85"/>
+`
+        : `<line x1="${cx(i) - 7}" y1="${y + 18}" x2="${cx(i) + 7}" y2="${y + 18}" stroke="${C.dim}" stroke-width="2"/>
+`
+    })
+  })
+  s += `<text x="20" y="218" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="236" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
     anatomy: {
@@ -623,6 +653,12 @@ const text = {
       lonely: '← no partner',
       l1: 'INNER JOIN follows the lines: one result row for every complete path from employees to games.',
       l2: 'A row with no line (Lucas) is not in the result. Marek has two lines, so he appears twice.',
+    },
+    joinKinds: {
+      aria: 'Which rows INNER, LEFT, RIGHT and FULL joins keep: matched pairs, left rows without a partner, right rows without a partner',
+      r1: 'a pair that matches', r2: 'a LEFT row with no partner', r3: 'a RIGHT row with no partner',
+      l1: 'A filled dot: the row is in the result. A kept row without a partner gets NULL in the other table\'s columns.',
+      l2: '"Left" is the table written before JOIN, "right" the one written after it.',
     },
   },
   tr: {
@@ -732,6 +768,12 @@ const text = {
       l1: 'INNER JOIN çizgileri izler: employees\'ten games\'e giden her tam yol için bir sonuç satırı.',
       l2: 'Çizgisi olmayan satır (Lucas) sonuçta yok. Marek\'in iki çizgisi var, bu yüzden iki kez görünür.',
     },
+    joinKinds: {
+      aria: 'INNER, LEFT, RIGHT ve FULL birleştirmelerin hangi satırları tuttuğu: eşleşen çiftler, eşi olmayan sol satırlar, eşi olmayan sağ satırlar',
+      r1: 'eşleşen bir çift', r2: 'eşi olmayan SOL satır', r3: 'eşi olmayan SAĞ satır',
+      l1: 'Dolu nokta: satır sonuçta. Eşi olmadan tutulan satır, diğer tablonun sütunlarında NULL alır.',
+      l2: '"Sol", JOIN\'den önce yazılan tablodur; "sağ" sonra yazılan.',
+    },
   },
 }
 
@@ -750,5 +792,6 @@ for (const [lang, t] of Object.entries(text)) {
   mkdirSync(day15, { recursive: true })
   writeFileSync(`${day15}query-order${suffix}.svg`, queryOrder(t.queryOrder))
   writeFileSync(`${day16}join-pairs${suffix}.svg`, joinPairs(t.joinPairs))
+  writeFileSync(`${day17}join-kinds${suffix}.svg`, joinKinds(t.joinKinds))
 }
 console.log('✓ diagrams written to', day01)

@@ -30,6 +30,7 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 | 14 | [🔥 Hiring wave 2: UPSERT, BCNF, 4NF](days/day14-upsert-and-bcnf/README.md) | HR's old spreadsheet: clean it, merge it with INSERT … ON CONFLICT, and find who silently went missing; bonus BCNF and 4NF |
 | 15 | [Filtering, sorting, CASE, NULL traps](days/day15-filtering-sorting-case-null/README.md) | "Label everyone junior or senior": WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN, CASE, and the places where NULL changes the answer |
 | 16 | [INNER JOIN](days/day16-inner-join/README.md) | "Who works on which game?": a join is every pair of rows filtered by a condition; rows with no partner disappear, matching pairs multiply |
+| 17 | [Outer joins and self join](days/day17-outer-and-self-joins/README.md) | "Who is my manager?": LEFT, RIGHT and FULL JOIN keep unmatched rows; ON versus WHERE; a table joined with itself |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-label="Which rows INNER, LEFT, RIGHT and FULL joins keep: matched pairs, left rows without a partner, right rows without a partner">
+<rect width="780" height="250" rx="14" fill="#0f0f17"/>
+<text x="370" y="36" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#e4e4e7" text-anchor="middle">INNER</text>
+<text x="470" y="36" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#e4e4e7" text-anchor="middle">LEFT</text>
+<text x="570" y="36" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#e4e4e7" text-anchor="middle">RIGHT</text>
+<text x="670" y="36" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#e4e4e7" text-anchor="middle">FULL</text>
+<rect x="20" y="54" width="290" height="36" rx="5" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="32" y="77" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7">a pair that matches</text>
+<circle cx="370" cy="72" r="11" fill="#67e8f9" fill-opacity="0.85"/>
+<circle cx="470" cy="72" r="11" fill="#67e8f9" fill-opacity="0.85"/>
+<circle cx="570" cy="72" r="11" fill="#67e8f9" fill-opacity="0.85"/>
+<circle cx="670" cy="72" r="11" fill="#67e8f9" fill-opacity="0.85"/>
+<rect x="20" y="100" width="290" height="36" rx="5" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="32" y="123" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7">a LEFT row with no partner</text>
+<line x1="363" y1="118" x2="377" y2="118" stroke="#52525b" stroke-width="2"/>
+<circle cx="470" cy="118" r="11" fill="#fcd34d" fill-opacity="0.85"/>
+<line x1="563" y1="118" x2="577" y2="118" stroke="#52525b" stroke-width="2"/>
+<circle cx="670" cy="118" r="11" fill="#fcd34d" fill-opacity="0.85"/>
+<rect x="20" y="146" width="290" height="36" rx="5" fill="#f0abfc" fill-opacity="0.12" stroke="#f0abfc"/>
+<text x="32" y="169" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7">a RIGHT row with no partner</text>
+<line x1="363" y1="164" x2="377" y2="164" stroke="#52525b" stroke-width="2"/>
+<line x1="463" y1="164" x2="477" y2="164" stroke="#52525b" stroke-width="2"/>
+<circle cx="570" cy="164" r="11" fill="#f0abfc" fill-opacity="0.85"/>
+<circle cx="670" cy="164" r="11" fill="#f0abfc" fill-opacity="0.85"/>
+<text x="20" y="218" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">A filled dot: the row is in the result. A kept row without a partner gets NULL in the other table's columns.</text>
+<text x="20" y="236" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">"Left" is the table written before JOIN, "right" the one written after it.</text>
+</svg>

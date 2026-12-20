@@ -1,0 +1,182 @@
+{
+  "day": 17,
+  "week": 3,
+  "title": {
+    "en": "Outer joins and self join",
+    "tr": "Dış birleştirmeler ve kendine birleştirme"
+  },
+  "summary": {
+    "en": "Keep the rows that have no partner with LEFT, RIGHT and FULL JOIN, see why ON and WHERE differ, and join a table with itself to find every person's manager.",
+    "tr": "LEFT, RIGHT ve FULL JOIN ile eşi olmayan satırları tut, ON ile WHERE'in neden farklı olduğunu gör ve herkesin yöneticisini bulmak için bir tabloyu kendisiyle birleştir."
+  },
+  "concepts": {
+    "en": [
+      "outer join",
+      "LEFT JOIN",
+      "RIGHT JOIN",
+      "FULL JOIN",
+      "anti-join with IS NULL",
+      "ON versus WHERE",
+      "self join",
+      "self-referencing foreign key"
+    ],
+    "tr": [
+      "dış birleştirme",
+      "LEFT JOIN",
+      "RIGHT JOIN",
+      "FULL JOIN",
+      "IS NULL ile anti-join",
+      "ON ile WHERE farkı",
+      "self join",
+      "kendi tablosunu gösteren yabancı anahtar"
+    ]
+  },
+  "sql": [
+    "01_add_managers.sql",
+    "02_left_join.sql",
+    "03_on_or_where.sql",
+    "04_right_and_full.sql",
+    "05_self_join.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "employees LEFT JOIN assignments returns 17 rows although there are 15 people. Why?",
+        "tr": "15 kişi olduğu halde employees LEFT JOIN assignments 17 satır döndürüyor. Neden?"
+      },
+      "options": [
+        {
+          "en": "Two people match two assignments each",
+          "tr": "İki kişi ikişer atamayla eşleşiyor"
+        },
+        {
+          "en": "Two people were added by the join",
+          "tr": "Birleştirme iki kişi ekledi"
+        },
+        {
+          "en": "NULL rows are counted twice",
+          "tr": "NULL satırlar iki kez sayılıyor"
+        },
+        {
+          "en": "The table has 17 people",
+          "tr": "Tabloda 17 kişi var"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Everyone appears at least once; Hana and Marek appear twice.",
+        "tr": "Herkes en az bir kez görünür; Hana ve Marek iki kez görünür."
+      }
+    },
+    {
+      "question": {
+        "en": "LEFT JOIN followed by WHERE a.game_id = 2: what happens to people with no game?",
+        "tr": "LEFT JOIN ardından WHERE a.game_id = 2: oyunu olmayanlara ne olur?"
+      },
+      "options": [
+        {
+          "en": "They disappear, because NULL = 2 is not true",
+          "tr": "Kaybolurlar, çünkü NULL = 2 doğru değildir"
+        },
+        {
+          "en": "They stay with NULL",
+          "tr": "NULL ile kalırlar"
+        },
+        {
+          "en": "The query fails",
+          "tr": "Sorgu hata verir"
+        },
+        {
+          "en": "They get game 2",
+          "tr": "2 numaralı oyunu alırlar"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Put the condition in ON to keep them.",
+        "tr": "Tutmak için koşulu ON'a koy."
+      }
+    },
+    {
+      "question": {
+        "en": "Why does a self join need two aliases?",
+        "tr": "Self join neden iki takma ad ister?"
+      },
+      "options": [
+        {
+          "en": "One table plays two roles and each needs a name",
+          "tr": "Tek tablo iki rol oynar ve her rolün bir adı olmalı"
+        },
+        {
+          "en": "PostgreSQL copies the table on disk",
+          "tr": "PostgreSQL tabloyu diske kopyalar"
+        },
+        {
+          "en": "Aliases make it faster",
+          "tr": "Takma adlar hızlandırır"
+        },
+        {
+          "en": "Only one alias is needed",
+          "tr": "Tek takma ad yeter"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Without two names the database cannot tell the copies apart.",
+        "tr": "İki ad olmazsa veritabanı kopyaları ayırt edemez."
+      }
+    },
+    {
+      "question": {
+        "en": "Why is Emre missing from the inner self join?",
+        "tr": "Emre neden iç self join'de yok?"
+      },
+      "options": [
+        {
+          "en": "manager_id is NULL, which equals nothing",
+          "tr": "manager_id NULL'dır ve hiçbir şeye eşit değildir"
+        },
+        {
+          "en": "Emre was deleted",
+          "tr": "Emre silindi"
+        },
+        {
+          "en": "Founders cannot be joined",
+          "tr": "Kurucular birleştirilemez"
+        },
+        {
+          "en": "The CHECK removed the row",
+          "tr": "CHECK satırı kaldırdı"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "A left join keeps the row.",
+        "tr": "Sol birleştirme satırı tutar."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: the table org_chart exists",
+        "tr": "1. görev: org_chart tablosu var"
+      },
+      "sql": "SELECT to_regclass('public.org_chart') IS NOT NULL"
+    },
+    {
+      "label": {
+        "en": "Task 2: it holds one row for every employee",
+        "tr": "2. görev: her çalışan için bir satır var"
+      },
+      "sql": "SELECT (SELECT count(*) FROM org_chart) = (SELECT count(*) FROM employees)"
+    },
+    {
+      "label": {
+        "en": "Task 3: Emre has (nobody), and Tomas is signed for by Priya in QA",
+        "tr": "3. görev: Emre için (nobody) yazıyor, Tomas için QA'da Priya imza atıyor"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM org_chart WHERE person = 'Emre Aksoy' AND manager = '(nobody)') AND EXISTS (SELECT 1 FROM org_chart WHERE person = 'Tomas Novak' AND manager = 'Priya Raman' AND department = 'QA')"
+    }
+  ]
+}
