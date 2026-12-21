@@ -47,10 +47,6 @@
       },
       "options": [
         {
-          "en": "The row you tried to insert",
-          "tr": "Eklemeye çalıştığın satır"
-        },
-        {
           "en": "The row that was already in the table",
           "tr": "Tabloda zaten olan satır"
         },
@@ -61,9 +57,13 @@
         {
           "en": "The list of conflicts",
           "tr": "Çakışmaların listesi"
+        },
+        {
+          "en": "The row you tried to insert",
+          "tr": "Eklemeye çalıştığın satır"
         }
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": {
         "en": "The table name gives the old values; EXCLUDED gives the new values that could not be inserted. Kenji's hired_on is not in the SET list, so it keeps its old value.",
         "tr": "Tablo adı eski değerleri verir; EXCLUDED eklenemeyen yeni değerleri verir. Kenji'nin hired_on değeri SET listesinde olmadığı için eski değerini korur."
@@ -76,6 +76,10 @@
       },
       "options": [
         {
+          "en": "A Legal department was created",
+          "tr": "Bir Legal departmanı oluşturuldu"
+        },
+        {
           "en": "It was silently dropped: no error, just one fewer row",
           "tr": "Sessizce atıldı: hata yok, yalnızca bir satır eksik"
         },
@@ -86,13 +90,9 @@
         {
           "en": "She was added with an empty department",
           "tr": "Boş departmanla eklendi"
-        },
-        {
-          "en": "A Legal department was created",
-          "tr": "Bir Legal departmanı oluşturuldu"
         }
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": {
         "en": "A plain JOIN keeps only rows that find a match. That is why we compared the numbers afterwards: 7 on the list, 6 in the database.",
         "tr": "Düz bir JOIN yalnızca eşleşme bulan satırları tutar. Bu yüzden sonradan sayıları karşılaştırdık: listede 7, veritabanında 6."
@@ -105,10 +105,6 @@
       },
       "options": [
         {
-          "en": "BCNF is violated; 3NF still passes because game_title is part of a candidate key",
-          "tr": "BCNF bozuluyor; 3NF yine geçiyor çünkü game_title bir aday anahtarın parçası"
-        },
-        {
           "en": "3NF is violated, BCNF passes",
           "tr": "3NF bozuluyor, BCNF geçiyor"
         },
@@ -119,9 +115,13 @@
         {
           "en": "First normal form is violated",
           "tr": "Birinci normal form bozuluyor"
+        },
+        {
+          "en": "BCNF is violated; 3NF still passes because game_title is part of a candidate key",
+          "tr": "BCNF bozuluyor; 3NF yine geçiyor çünkü game_title bir aday anahtarın parçası"
         }
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": {
         "en": "BCNF demands that the left side of every arrow is a key. 3NF forgives a right side that belongs to some candidate key. The stricter rule catches the repeated reviewer-to-game fact.",
         "tr": "BCNF her okun sol tarafının bir anahtar olmasını ister. 3NF, sağ tarafı bir aday anahtara ait olan oku bağışlar. Daha sıkı kural, tekrarlanan gözden geçiren-oyun bilgisini yakalar."
@@ -134,6 +134,10 @@
       },
       "options": [
         {
+          "en": "Devices must be numbers",
+          "tr": "Cihazlar sayı olmak zorunda"
+        },
+        {
           "en": "A new device needs one new row for every game the tester plays",
           "tr": "Yeni bir cihaz, test oyuncusunun oynadığı her oyun için bir yeni satır ister"
         },
@@ -144,13 +148,9 @@
         {
           "en": "The primary key becomes impossible",
           "tr": "Birincil anahtar imkânsız olur"
-        },
-        {
-          "en": "Devices must be numbers",
-          "tr": "Cihazlar sayı olmak zorunda"
         }
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": {
         "en": "Independent lists multiply in one table. That is a multivalued dependency, and fourth normal form separates them, as we did by instinct on Day 12.",
         "tr": "Bağımsız listeler tek tabloda çarpılır. Bu çok değerli bir bağımlılıktır ve dördüncü normal form onları ayırır; 12. Günde sezgiyle yaptığımız gibi."

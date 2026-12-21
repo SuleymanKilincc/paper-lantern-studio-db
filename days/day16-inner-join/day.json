@@ -48,6 +48,10 @@
       },
       "options": [
         {
+          "en": "135",
+          "tr": "135"
+        },
+        {
           "en": "9",
           "tr": "9"
         },
@@ -58,13 +62,9 @@
         {
           "en": "24",
           "tr": "24"
-        },
-        {
-          "en": "135",
-          "tr": "135"
         }
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": {
         "en": "One row for every row of assignments, because each has exactly one person. Employees without an assignment do not appear.",
         "tr": "assignments'ın her satırı için bir satır, çünkü her birinin tam bir kişisi var. Ataması olmayan çalışanlar görünmez."
@@ -77,10 +77,6 @@
       },
       "options": [
         {
-          "en": "Every possible pair of rows was returned (Cartesian product)",
-          "tr": "Olası her satır çifti döndürüldü (Kartezyen çarpım)"
-        },
-        {
           "en": "PostgreSQL ignored the table",
           "tr": "PostgreSQL tabloyu yok saydı"
         },
@@ -91,9 +87,13 @@
         {
           "en": "NULL values were added",
           "tr": "NULL değerler eklendi"
+        },
+        {
+          "en": "Every possible pair of rows was returned (Cartesian product)",
+          "tr": "Olası her satır çifti döndürüldü (Kartezyen çarpım)"
         }
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": {
         "en": "Rows of the first table times rows of the second: 15 × 2 = 30.",
         "tr": "İlk tablonun satırları çarpı ikincinin satırları: 15 × 2 = 30."
@@ -106,6 +106,10 @@
       },
       "options": [
         {
+          "en": "It sorts the rows wrongly",
+          "tr": "Satırları yanlış sıralar"
+        },
+        {
           "en": "Rows without a partner are exactly the rows it leaves out",
           "tr": "Eşi olmayan satırlar tam olarak onun dışarıda bıraktığı satırlar"
         },
@@ -116,13 +120,9 @@
         {
           "en": "It only works with two tables",
           "tr": "Yalnızca iki tabloyla çalışır"
-        },
-        {
-          "en": "It sorts the rows wrongly",
-          "tr": "Satırları yanlış sıralar"
         }
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": {
         "en": "You need an outer join for that (Day 17).",
         "tr": "Bunun için dış birleştirme gerekir (17. Gün)."
@@ -135,10 +135,6 @@
       },
       "options": [
         {
-          "en": "A join returns one row per matching pair: 5 × 4",
-          "tr": "Birleştirme eşleşen her çift için bir satır döndürür: 5 × 4"
-        },
-        {
           "en": "Every row is counted twice",
           "tr": "Her satır iki kez sayılır"
         },
@@ -149,9 +145,13 @@
         {
           "en": "It is an error in SQL",
           "tr": "SQL'deki bir hata"
+        },
+        {
+          "en": "A join returns one row per matching pair: 5 × 4",
+          "tr": "Birleştirme eşleşen her çift için bir satır döndürür: 5 × 4"
         }
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": {
         "en": "Each of the 5 people matches each of the 4 bugs. Check the row count after every join.",
         "tr": "5 kişinin her biri 4 hatanın her biriyle eşleşir. Her birleştirmeden sonra satır sayısını kontrol et."

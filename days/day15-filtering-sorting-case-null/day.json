@@ -50,23 +50,23 @@
       },
       "options": [
         {
-          "en": "They are left out of the result",
-          "tr": "Sonuçtan çıkarılırlar"
-        },
-        {
-          "en": "They are included",
-          "tr": "Sonuca girerler"
-        },
-        {
           "en": "The query fails",
           "tr": "Sorgu hata verir"
         },
         {
           "en": "They count as 0",
           "tr": "0 sayılırlar"
+        },
+        {
+          "en": "They are left out of the result",
+          "tr": "Sonuçtan çıkarılırlar"
+        },
+        {
+          "en": "They are included",
+          "tr": "Sonuca girerler"
         }
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": {
         "en": "Unknown is not 3000 is unknown, and WHERE keeps only rows where the condition is true. Use IS DISTINCT FROM or add OR salary IS NULL.",
         "tr": "Bilinmeyen 3000 değil ifadesi bilinmiyor sonucunu verir ve WHERE yalnızca koşulun doğru olduğu satırları tutar. IS DISTINCT FROM kullan ya da OR salary IS NULL ekle."
@@ -79,6 +79,10 @@
       },
       "options": [
         {
+          "en": "DESC means smallest first",
+          "tr": "DESC önce en küçüğü getirir"
+        },
+        {
           "en": "In PostgreSQL NULL counts as the biggest value",
           "tr": "PostgreSQL'de NULL en büyük değer sayılır"
         },
@@ -89,13 +93,9 @@
         {
           "en": "LIMIT picks random rows",
           "tr": "LIMIT rastgele satır seçer"
-        },
-        {
-          "en": "DESC means smallest first",
-          "tr": "DESC önce en küçüğü getirir"
         }
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": {
         "en": "In a descending sort NULL comes first. Write ORDER BY salary DESC NULLS LAST.",
         "tr": "Azalan sıralamada NULL ilk gelir. ORDER BY salary DESC NULLS LAST yaz."
@@ -108,23 +108,23 @@
       },
       "options": [
         {
-          "en": "salary <> NULL is unknown for every row, so the whole condition is never true",
-          "tr": "salary <> NULL her satır için bilinmiyor, bu yüzden koşul hiçbir zaman doğru olmaz"
-        },
-        {
-          "en": "NOT IN does not exist",
-          "tr": "NOT IN diye bir şey yok"
-        },
-        {
           "en": "3000 is not in the table",
           "tr": "3000 tabloda yok"
         },
         {
           "en": "NULL is replaced by 0",
           "tr": "NULL, 0 ile değiştirilir"
+        },
+        {
+          "en": "salary <> NULL is unknown for every row, so the whole condition is never true",
+          "tr": "salary <> NULL her satır için bilinmiyor, bu yüzden koşul hiçbir zaman doğru olmaz"
+        },
+        {
+          "en": "NOT IN does not exist",
+          "tr": "NOT IN diye bir şey yok"
         }
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": {
         "en": "One NULL in a NOT IN list makes the answer empty. Day 19 meets this again with subqueries.",
         "tr": "Bir NOT IN listesindeki tek bir NULL cevabı boşaltır. 19. Gün bunu alt sorgularla yeniden karşılıyor."
@@ -137,6 +137,10 @@
       },
       "options": [
         {
+          "en": "It is a bug in PostgreSQL",
+          "tr": "PostgreSQL'deki bir hata"
+        },
+        {
           "en": "The alias is created by SELECT, after WHERE and before ORDER BY",
           "tr": "Takma adı SELECT üretir; WHERE'den sonra, ORDER BY'dan önce"
         },
@@ -147,13 +151,9 @@
         {
           "en": "Aliases only work on numbers",
           "tr": "Takma adlar yalnızca sayılarda çalışır"
-        },
-        {
-          "en": "It is a bug in PostgreSQL",
-          "tr": "PostgreSQL'deki bir hata"
         }
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": {
         "en": "Order of work: FROM, WHERE, SELECT, ORDER BY, LIMIT.",
         "tr": "İş sırası: FROM, WHERE, SELECT, ORDER BY, LIMIT."

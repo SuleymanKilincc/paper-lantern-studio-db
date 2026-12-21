@@ -40,23 +40,23 @@
       },
       "options": [
         {
-          "en": "Second normal form: a partial dependency",
-          "tr": "İkinci normal form: kısmi bağımlılık"
-        },
-        {
-          "en": "First normal form",
-          "tr": "Birinci normal form"
-        },
-        {
           "en": "Third normal form: a transitive dependency",
           "tr": "Üçüncü normal form: geçişli bağımlılık"
         },
         {
           "en": "None, it is fine",
           "tr": "Hiçbiri, sorun yok"
+        },
+        {
+          "en": "Second normal form: a partial dependency",
+          "tr": "İkinci normal form: kısmi bağımlılık"
+        },
+        {
+          "en": "First normal form",
+          "tr": "Birinci normal form"
         }
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": {
         "en": "A column that depends on only part of a composite key is a partial dependency. The fix is to move it, with that part of the key, to its own table.",
         "tr": "Bileşik anahtarın yalnızca bir parçasına bağlı sütun kısmi bağımlılıktır. Çözüm, onu anahtarın o parçasıyla birlikte kendi tablosuna taşımaktır."
@@ -98,6 +98,10 @@
       },
       "options": [
         {
+          "en": "It does not matter",
+          "tr": "Fark etmez"
+        },
+        {
           "en": "Exactly the original rows, no more and no fewer",
           "tr": "Tam olarak orijinal satırlar, ne fazla ne eksik"
         },
@@ -108,13 +112,9 @@
         {
           "en": "Fewer rows, because duplicates disappear",
           "tr": "Daha az satır, çünkü tekrarlar kaybolur"
-        },
-        {
-          "en": "It does not matter",
-          "tr": "Fark etmez"
         }
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": {
         "en": "A good split is lossless: nothing is lost and nothing is invented. Step 4 counted the matching rows to prove it.",
         "tr": "İyi bir bölme kayıpsızdır: hiçbir şey kaybolmaz, hiçbir şey uydurulmaz. 4. Adım bunu kanıtlamak için eşleşen satırları saydı."
