@@ -2,6 +2,8 @@
   // Cloudflare serves the built site (web/dist) as static files. Unknown addresses get the real 404.html.
   "name": "paper-lantern-db",
   "compatibility_date": "2026-12-01",
+  // The site is served from this address only. Cloudflare creates the DNS record when it deploys.
+  "routes": [{ "pattern": "database.suleymankilinc.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
