@@ -1,0 +1,182 @@
+{
+  "day": 19,
+  "week": 3,
+  "title": {
+    "en": "Subqueries and set operations",
+    "tr": "Alt sorgular ve küme işlemleri"
+  },
+  "summary": {
+    "en": "Put one query inside another: use scalar subqueries, IN, EXISTS and NOT EXISTS, avoid the NOT IN + NULL trap, and combine result sets with UNION, INTERSECT and EXCEPT.",
+    "tr": "Bir sorguyu başka bir sorgunun içine koy: skaler alt sorgular, IN, EXISTS ve NOT EXISTS kullan, NOT IN + NULL tuzağından kaçın ve sonuç kümelerini UNION, INTERSECT ve EXCEPT ile birleştir."
+  },
+  "concepts": {
+    "en": [
+      "scalar subquery",
+      "subquery with IN",
+      "NOT IN and NULL",
+      "EXISTS and NOT EXISTS",
+      "correlated subquery",
+      "UNION versus UNION ALL",
+      "INTERSECT",
+      "EXCEPT"
+    ],
+    "tr": [
+      "skaler alt sorgu",
+      "IN ile alt sorgu",
+      "NOT IN ve NULL",
+      "EXISTS ve NOT EXISTS",
+      "ilişkili alt sorgu",
+      "UNION ile UNION ALL farkı",
+      "INTERSECT",
+      "EXCEPT"
+    ]
+  },
+  "sql": [
+    "01_scalar_subquery.sql",
+    "02_in_and_not_in.sql",
+    "03_exists.sql",
+    "04_union_intersect.sql",
+    "05_except.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "Why does WHERE salary > (SELECT salary FROM employees) fail?",
+        "tr": "WHERE salary > (SELECT salary FROM employees) neden hata verir?"
+      },
+      "options": [
+        {
+          "en": "A subquery cannot be written after >",
+          "tr": "> işaretinden sonra alt sorgu yazılamaz"
+        },
+        {
+          "en": "The salaries contain NULL",
+          "tr": "Maaşların içinde NULL var"
+        },
+        {
+          "en": "The inner query returns many rows, but a scalar subquery must return one value",
+          "tr": "İç sorgu birçok satır döndürür, ama skaler alt sorgu tek bir değer döndürmelidir"
+        },
+        {
+          "en": "employees has no salary column",
+          "tr": "employees tablosunda salary sütunu yok"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Use an aggregate such as (SELECT avg(salary) FROM employees) or add a condition that leaves one row: (SELECT salary FROM employees WHERE full_name = 'Priya Raman').",
+        "tr": "(SELECT avg(salary) FROM employees) gibi bir toplama kullan ya da tek satır bırakan bir koşul ekle: (SELECT salary FROM employees WHERE full_name = 'Priya Raman')."
+      }
+    },
+    {
+      "question": {
+        "en": "employee_id NOT IN (SELECT manager_id FROM employees) returns no rows at all. Why?",
+        "tr": "employee_id NOT IN (SELECT manager_id FROM employees) hiç satır döndürmüyor. Neden?"
+      },
+      "options": [
+        {
+          "en": "The manager_id list contains NULL (Emre), and x NOT IN (..., NULL) is never true",
+          "tr": "manager_id listesinde NULL var (Emre) ve x NOT IN (..., NULL) hiçbir zaman doğru olmaz"
+        },
+        {
+          "en": "Every employee is a manager",
+          "tr": "Her çalışan bir yöneticidir"
+        },
+        {
+          "en": "NOT IN cannot be used with a subquery",
+          "tr": "NOT IN bir alt sorguyla kullanılamaz"
+        },
+        {
+          "en": "employee_id is NULL",
+          "tr": "employee_id NULL'dır"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "x <> NULL is unknown, not true. Exclude NULL in the subquery, or better use NOT EXISTS or EXCEPT.",
+        "tr": "x <> NULL bilinmiyor sonucunu verir, doğru değil. Alt sorguda NULL'ı dışarıda bırak ya da daha iyisi NOT EXISTS veya EXCEPT kullan."
+      }
+    },
+    {
+      "question": {
+        "en": "Two queries list the people on Moonlit Harbor and the people on Paper Kites. What is the difference between UNION and UNION ALL?",
+        "tr": "İki sorgu Moonlit Harbor'dakileri ve Paper Kites'tekileri listeliyor. UNION ile UNION ALL arasındaki fark nedir?"
+      },
+      "options": [
+        {
+          "en": "UNION keeps duplicates; UNION ALL removes them",
+          "tr": "UNION kopyaları tutar; UNION ALL onları siler"
+        },
+        {
+          "en": "UNION works only on numbers",
+          "tr": "UNION yalnızca sayılarla çalışır"
+        },
+        {
+          "en": "UNION ALL sorts the result",
+          "tr": "UNION ALL sonucu sıralar"
+        },
+        {
+          "en": "UNION removes duplicate rows (7 people); UNION ALL keeps both copies (9 rows)",
+          "tr": "UNION kopya satırları siler (7 kişi); UNION ALL iki kopyayı da tutar (9 satır)"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Hana and Marek are on both games, so UNION ALL shows them twice. UNION returns each name once.",
+        "tr": "Hana ve Marek iki oyunda da var; bu yüzden UNION ALL onları iki kez gösterir. UNION her adı bir kez döndürür."
+      }
+    },
+    {
+      "question": {
+        "en": "In step 4, which people does INTERSECT return?",
+        "tr": "4. adımda INTERSECT hangi kişileri döndürür?"
+      },
+      "options": [
+        {
+          "en": "Everyone on at least one game",
+          "tr": "En az bir oyunda olan herkes"
+        },
+        {
+          "en": "Only Hana Kim and Marek Nowak, who are on both games",
+          "tr": "Yalnızca iki oyunda da olan Hana Kim ve Marek Nowak"
+        },
+        {
+          "en": "Everyone on no game",
+          "tr": "Hiçbir oyunda olmayan herkes"
+        },
+        {
+          "en": "Only Emre Aksoy and Priya Raman",
+          "tr": "Yalnızca Emre Aksoy ve Priya Raman"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "INTERSECT keeps only rows that appear in both result sets.",
+        "tr": "INTERSECT yalnızca iki sonuç kümesinde de görünen satırları tutar."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: the table no_project exists",
+        "tr": "1. görev: no_project tablosu var"
+      },
+      "sql": "SELECT to_regclass('public.no_project') IS NOT NULL"
+    },
+    {
+      "label": {
+        "en": "Task 2: it holds exactly the 8 employees who have no assignment",
+        "tr": "2. görev: ataması olmayan tam 8 çalışanı içeriyor"
+      },
+      "sql": "SELECT (SELECT count(*) FROM no_project) = (SELECT count(*) FROM employees AS e WHERE NOT EXISTS (SELECT 1 FROM assignments AS a WHERE a.employee_id = e.employee_id)) AND NOT EXISTS (SELECT 1 FROM no_project AS n JOIN employees AS e ON e.full_name = n.full_name WHERE EXISTS (SELECT 1 FROM assignments AS a WHERE a.employee_id = e.employee_id)) AND NOT EXISTS (SELECT 1 FROM employees AS e WHERE NOT EXISTS (SELECT 1 FROM assignments AS a WHERE a.employee_id = e.employee_id) AND NOT EXISTS (SELECT 1 FROM no_project AS n WHERE n.full_name = e.full_name))"
+    },
+    {
+      "label": {
+        "en": "Task 3: the department names are right (Lucas Audio, Ingrid Finance, Tomas QA, Mina Programming)",
+        "tr": "3. görev: departman adları doğru (Lucas Audio, Ingrid Finance, Tomas QA, Mina Programming)"
+      },
+      "sql": "SELECT (SELECT department_name FROM no_project WHERE full_name = 'Lucas Moreau') = 'Audio' AND (SELECT department_name FROM no_project WHERE full_name = 'Ingrid Johansson') = 'Finance' AND (SELECT department_name FROM no_project WHERE full_name = 'Tomas Novak') = 'QA' AND (SELECT department_name FROM no_project WHERE full_name = 'Mina Park') = 'Programming'"
+    }
+  ]
+}

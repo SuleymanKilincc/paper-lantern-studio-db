@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" role="img" aria-label="Departmana göre üç gruba ayrılan altı çalışan satırı, her grup için tek sonuç satırı ve WHERE, GROUP BY, HAVING, SELECT sırası">
+<rect width="780" height="330" rx="14" fill="#0f0f17"/>
+<text x="20" y="28" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#a1a1aa">employees (satırlar)</text>
+<text x="310" y="28" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#a1a1aa" text-anchor="middle">gruplar</text>
+<text x="500" y="28" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#a1a1aa">her grup için bir satır</text>
+<rect x="20" y="42" width="240" height="25" rx="4" fill="#67e8f9" fill-opacity="0.1" stroke="#67e8f9" stroke-opacity="0.8"/>
+<text x="30" y="59" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">Emre    Programming  NULL</text>
+<rect x="20" y="72" width="240" height="25" rx="4" fill="#67e8f9" fill-opacity="0.1" stroke="#67e8f9" stroke-opacity="0.8"/>
+<text x="30" y="89" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">Mateus  Programming  3000</text>
+<rect x="20" y="102" width="240" height="25" rx="4" fill="#fcd34d" fill-opacity="0.1" stroke="#fcd34d" stroke-opacity="0.8"/>
+<text x="30" y="119" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">Priya   QA           3900</text>
+<rect x="20" y="132" width="240" height="25" rx="4" fill="#fcd34d" fill-opacity="0.1" stroke="#fcd34d" stroke-opacity="0.8"/>
+<text x="30" y="149" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">Tomas   QA           2200</text>
+<rect x="20" y="162" width="240" height="25" rx="4" fill="#f0abfc" fill-opacity="0.1" stroke="#f0abfc" stroke-opacity="0.8"/>
+<text x="30" y="179" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">Hana    Art          NULL</text>
+<rect x="20" y="192" width="240" height="25" rx="4" fill="#f0abfc" fill-opacity="0.1" stroke="#f0abfc" stroke-opacity="0.8"/>
+<text x="30" y="209" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">Sofia   Art          3300</text>
+<path d="M260 54.5 C285 54.5 285 74 310 74" fill="none" stroke="#67e8f9" stroke-width="1.5" stroke-opacity="0.8"/>
+<path d="M260 84.5 C285 84.5 285 74 310 74" fill="none" stroke="#67e8f9" stroke-width="1.5" stroke-opacity="0.8"/>
+<rect x="310" y="48" width="140" height="52" rx="7" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="380" y="70" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#e4e4e7" text-anchor="middle">Programming</text>
+<text x="380" y="87" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#a1a1aa" text-anchor="middle">2 rows</text>
+<path d="M450 74 L490 74" fill="none" stroke="#67e8f9" stroke-width="1.5"/>
+<path d="M483 69 L490 74 L483 79" fill="none" stroke="#67e8f9" stroke-width="1.5"/>
+<path d="M260 114.5 C285 114.5 285 142 310 142" fill="none" stroke="#fcd34d" stroke-width="1.5" stroke-opacity="0.8"/>
+<path d="M260 144.5 C285 144.5 285 142 310 142" fill="none" stroke="#fcd34d" stroke-width="1.5" stroke-opacity="0.8"/>
+<rect x="310" y="116" width="140" height="52" rx="7" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="380" y="138" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#e4e4e7" text-anchor="middle">QA</text>
+<text x="380" y="155" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#a1a1aa" text-anchor="middle">2 rows</text>
+<path d="M450 142 L490 142" fill="none" stroke="#fcd34d" stroke-width="1.5"/>
+<path d="M483 137 L490 142 L483 147" fill="none" stroke="#fcd34d" stroke-width="1.5"/>
+<path d="M260 174.5 C285 174.5 285 210 310 210" fill="none" stroke="#f0abfc" stroke-width="1.5" stroke-opacity="0.8"/>
+<path d="M260 204.5 C285 204.5 285 210 310 210" fill="none" stroke="#f0abfc" stroke-width="1.5" stroke-opacity="0.8"/>
+<rect x="310" y="184" width="140" height="52" rx="7" fill="#f0abfc" fill-opacity="0.12" stroke="#f0abfc"/>
+<text x="380" y="206" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#e4e4e7" text-anchor="middle">Art</text>
+<text x="380" y="223" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#a1a1aa" text-anchor="middle">2 rows</text>
+<path d="M450 210 L490 210" fill="none" stroke="#f0abfc" stroke-width="1.5"/>
+<path d="M483 205 L490 210 L483 215" fill="none" stroke="#f0abfc" stroke-width="1.5"/>
+<rect x="500" y="42" width="260" height="190" rx="6" fill="none" stroke="#2a2a35"/>
+<rect x="500" y="42" width="260" height="28" fill="#a1a1aa" fill-opacity="0.08"/>
+<text x="508" y="60" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#a1a1aa">department</text>
+<text x="602" y="60" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#a1a1aa">people</text>
+<text x="642" y="60" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#a1a1aa">known</text>
+<text x="690" y="60" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#a1a1aa">payroll</text>
+<text x="508" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">Programming</text>
+<text x="606" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">2</text>
+<text x="646" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">1</text>
+<text x="694" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">3000</text>
+<line x1="500" y1="102" x2="760" y2="102" stroke="#2a2a35" stroke-opacity="0.6"/>
+<text x="508" y="123" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">QA</text>
+<text x="606" y="123" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">2</text>
+<text x="646" y="123" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">2</text>
+<text x="694" y="123" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">6100</text>
+<line x1="500" y1="134" x2="760" y2="134" stroke="#2a2a35" stroke-opacity="0.6"/>
+<text x="508" y="155" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">Art</text>
+<text x="606" y="155" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">2</text>
+<text x="646" y="155" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">1</text>
+<text x="694" y="155" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#e4e4e7">3300</text>
+<rect x="20" y="250" width="172" height="34" rx="6" fill="#fcd34d" fill-opacity="0.1" stroke="#fcd34d"/>
+<text x="106" y="271" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#e4e4e7" text-anchor="middle">WHERE satırları süzer</text>
+<path d="M195 267 L208 267" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+<rect x="210" y="250" width="172" height="34" rx="6" fill="#67e8f9" fill-opacity="0.1" stroke="#67e8f9"/>
+<text x="296" y="271" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#e4e4e7" text-anchor="middle">GROUP BY grupları kurar</text>
+<path d="M385 267 L398 267" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+<rect x="400" y="250" width="172" height="34" rx="6" fill="#fcd34d" fill-opacity="0.1" stroke="#fcd34d"/>
+<text x="486" y="271" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#e4e4e7" text-anchor="middle">HAVING grupları süzer</text>
+<path d="M575 267 L588 267" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+<rect x="590" y="250" width="172" height="34" rx="6" fill="#f0abfc" fill-opacity="0.1" stroke="#f0abfc"/>
+<text x="676" y="271" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#e4e4e7" text-anchor="middle">SELECT her grup için tek satır</text>
+<text x="20" y="304" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#a1a1aa">Aynı departmandaki satırlar tek grupta toplanır; toplama fonksiyonları her grup için tek değer hesaplar.</text>
+<text x="20" y="321" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#a1a1aa">WHERE gruplamadan önce, HAVING sonra çalışır. SUM ve AVG NULL maaşları atlar; onları sıfır saymaz.</text>
+</svg>

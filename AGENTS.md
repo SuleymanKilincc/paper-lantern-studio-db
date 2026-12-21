@@ -1,6 +1,6 @@
 # AGENTS.md — how to continue this course
 
-Instructions for any AI assistant (or human) who writes the next day of this project. Read this first, then [ROADMAP.md](ROADMAP.md) and [CAST.md](CAST.md).
+Instructions for any AI assistant (or human) who writes the next day of this project. Read this first, then [STATUS.md](STATUS.md) (quick state, files and commands), [ROADMAP.md](ROADMAP.md) and [CAST.md](CAST.md).
 
 ## What this project is
 
@@ -105,7 +105,7 @@ Long jobs (image downloads, big builds) belong in the background.
 
 Founders **Emre** (Türkiye, calm), **Marek** (Poland, hasty), **Hana** (South Korea, asks to *see* things). Recurring voices: **Priya** (QA, sceptical), **Ingrid** (accountant, meticulous), **Zeynep** (data analyst), **Burak** (backend engineer); **Zeynep and Burak have not spoken yet** and need an `employees` row when they first appear. A one-off: Omar (second accountant, Days 23–24). Names in the data never speak. Later hires are mostly international with a few Turks. Details in [CAST.md](CAST.md).
 
-## The data the course has built so far (state after Day 17)
+## The data the course has built so far (state after Day 20)
 
 Each day builds on the previous days' tables. Change a table only through a day's steps.
 
@@ -122,7 +122,9 @@ Each day builds on the previous days' tables. Change a table only through a day'
 | `tester_sheet`, `testers`, `countries`, `playtests`, `tester_devices` | 12–13 | normalisation of the play-tester data |
 | `hr_sheet`, `reviewer_games`, `reviews` | 14 | hiring wave 2, UPSERT, BCNF |
 
-Optional challenge tables that a learner may have created: `pay_review` (15), `kites_team` (16), `org_chart` (17), and others from earlier days.
+Days 18–20 are read-only query lessons: their steps add no tables or rows, so the state above is still the state after Day 20. They only leave optional challenge tables: `dept_report` (18), `no_project` (19) and `org_levels` (20).
+
+Optional challenge tables that a learner may have created: `pay_review` (15), `kites_team` (16), `org_chart` (17), `dept_report` (18), `no_project` (19), `org_levels` (20), and others from earlier days.
 
 ## Website facts that matter when writing a day
 
@@ -151,4 +153,4 @@ Optional challenge tables that a learner may have created: `pay_review` (15), `k
 
 ## What is next
 
-See ROADMAP.md: rows still marked ⏳ are the days to write, in order. Planned extras for the site: an optional taster query at the end of Day 0, a studio status card, a progress bar of 30 lanterns, badges, the cloud boxes on Days 26–30 and a bonus day "Databases in the cloud".
+Days 0–20 are written and committed; **Day 21 (window functions + hiring wave 3)** is next. See ROADMAP.md: rows still marked ⏳ are the days to write, in order, and STATUS.md for the current snapshot. Planned extras for the site: an optional taster query at the end of Day 0, a studio status card, a progress bar of 30 lanterns, badges, the cloud boxes on Days 26–30 and a bonus day "Databases in the cloud".

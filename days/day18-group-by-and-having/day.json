@@ -1,0 +1,180 @@
+{
+  "day": 18,
+  "week": 3,
+  "title": {
+    "en": "GROUP BY and HAVING",
+    "tr": "GROUP BY ve HAVING"
+  },
+  "summary": {
+    "en": "Turn many rows into one row per group: count people with GROUP BY, see why COUNT(*) and COUNT(column) differ, add up salaries without turning unknown into zero, and filter groups with HAVING.",
+    "tr": "Birçok satırı her grup için tek satıra indir: GROUP BY ile kişileri say, COUNT(*) ile COUNT(sütun) arasındaki farkı gör, bilinmeyeni sıfıra çevirmeden maaşları topla ve grupları HAVING ile süz."
+  },
+  "concepts": {
+    "en": [
+      "GROUP BY",
+      "aggregate functions",
+      "COUNT(*) versus COUNT(column)",
+      "SUM, AVG, MIN, MAX",
+      "aggregates ignore NULL",
+      "WHERE before groups, HAVING after groups",
+      "grouping by several columns"
+    ],
+    "tr": [
+      "GROUP BY",
+      "toplama fonksiyonları",
+      "COUNT(*) ile COUNT(sütun) farkı",
+      "SUM, AVG, MIN, MAX",
+      "toplamalar NULL'ı atlar",
+      "WHERE gruplardan önce, HAVING sonra",
+      "birden fazla sütunla gruplama"
+    ]
+  },
+  "sql": [
+    "01_group_by.sql",
+    "02_count_star_vs_column.sql",
+    "03_sum_avg_and_nulls.sql",
+    "04_where_before_having.sql",
+    "05_group_by_two_columns.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "Game Design has two people, but count(salary) returns 1. Why?",
+        "tr": "Game Design'da iki kişi var ama count(salary) 1 döndürüyor. Neden?"
+      },
+      "options": [
+        {
+          "en": "One person was deleted",
+          "tr": "Bir kişi silinmiş"
+        },
+        {
+          "en": "The other salary is NULL, and aggregate functions ignore NULL",
+          "tr": "Diğer maaş NULL'dır ve toplama fonksiyonları NULL'ı yok sayar"
+        },
+        {
+          "en": "count(salary) counts only different salaries",
+          "tr": "count(salary) yalnızca farklı maaşları sayar"
+        },
+        {
+          "en": "count(salary) always stops at one per group",
+          "tr": "count(salary) her grupta hep birde durur"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Marek's salary is unknown. count(*) counts rows, but count(salary) counts only the values that are not NULL.",
+        "tr": "Marek'in maaşı bilinmiyor. count(*) satırları sayar, count(salary) ise yalnızca NULL olmayan değerleri."
+      }
+    },
+    {
+      "question": {
+        "en": "Starting from departments LEFT JOIN employees, count(*) shows Marketing with 1 person even though nobody works there. What should you count instead?",
+        "tr": "departments LEFT JOIN employees ile başlayınca kimse çalışmadığı halde count(*) Marketing'i 1 kişi gösteriyor. Bunun yerine neyi saymalısın?"
+      },
+      "options": [
+        {
+          "en": "count(d.department_name)",
+          "tr": "count(d.department_name)"
+        },
+        {
+          "en": "sum(*)",
+          "tr": "sum(*)"
+        },
+        {
+          "en": "count(e.salary)",
+          "tr": "count(e.salary)"
+        },
+        {
+          "en": "count(e.employee_id)",
+          "tr": "count(e.employee_id)"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "The LEFT JOIN gives Marketing one row with NULL employee columns. count(*) counts that row; count(e.employee_id) ignores the NULL and returns 0.",
+        "tr": "LEFT JOIN Marketing'e çalışan sütunları NULL olan tek bir satır verir. count(*) bu satırı sayar; count(e.employee_id) NULL'ı yok sayıp 0 döndürür."
+      }
+    },
+    {
+      "question": {
+        "en": "Which sentence about WHERE and HAVING is true?",
+        "tr": "WHERE ve HAVING hakkındaki hangi cümle doğrudur?"
+      },
+      "options": [
+        {
+          "en": "WHERE filters rows before grouping; HAVING filters groups after aggregation",
+          "tr": "WHERE gruplamadan önce satırları süzer; HAVING toplamadan sonra grupları süzer"
+        },
+        {
+          "en": "HAVING filters rows before grouping; WHERE filters groups",
+          "tr": "HAVING gruplamadan önce satırları süzer; WHERE grupları süzer"
+        },
+        {
+          "en": "WHERE and HAVING can always replace each other",
+          "tr": "WHERE ile HAVING her zaman birbirinin yerine geçer"
+        },
+        {
+          "en": "HAVING runs before GROUP BY",
+          "tr": "HAVING, GROUP BY'dan önce çalışır"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "WHERE sees single rows and runs first. HAVING sees the groups and can test count(*) or sum(salary).",
+        "tr": "WHERE tek satırları görür ve önce çalışır. HAVING grupları görür; count(*) veya sum(salary) gibi toplamları sınayabilir."
+      }
+    },
+    {
+      "question": {
+        "en": "Programming has three people: two known salaries (3000 and 2800) and one NULL. What do sum(salary) and avg(salary) return?",
+        "tr": "Programming'de üç kişi var: iki bilinen maaş (3000 ve 2800) ve bir NULL. sum(salary) ile avg(salary) ne döndürür?"
+      },
+      "options": [
+        {
+          "en": "sum 5800; avg 1933.33",
+          "tr": "sum 5800; avg 1933.33"
+        },
+        {
+          "en": "sum 8700; avg 2900",
+          "tr": "sum 8700; avg 2900"
+        },
+        {
+          "en": "sum 5800; avg 2900",
+          "tr": "sum 5800; avg 2900"
+        },
+        {
+          "en": "Both are NULL because one salary is NULL",
+          "tr": "Bir maaş NULL olduğu için ikisi de NULL"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Aggregates skip NULL. sum adds 3000 + 2800 = 5800 and avg divides by the 2 known salaries: 2900. count(salary) confirms that 2 values were used.",
+        "tr": "Toplamalar NULL'ı atlar. sum 3000 + 2800 = 5800 eder, avg ise bilinen 2 maaşa böler: 2900. count(salary) kaç değerin kullanıldığını söyler."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: the table dept_report exists",
+        "tr": "1. görev: dept_report tablosu var"
+      },
+      "sql": "SELECT to_regclass('public.dept_report') IS NOT NULL"
+    },
+    {
+      "label": {
+        "en": "Task 2: there is exactly one row for every department",
+        "tr": "2. görev: her departman için tam olarak bir satır var"
+      },
+      "sql": "SELECT (SELECT count(*) FROM dept_report) = (SELECT count(*) FROM departments) AND NOT EXISTS (SELECT 1 FROM departments AS d WHERE NOT EXISTS (SELECT 1 FROM dept_report AS r WHERE r.department_name = d.department_name))"
+    },
+    {
+      "label": {
+        "en": "Task 3: QA, Art, Game Design and Marketing have the right counts and payroll",
+        "tr": "3. görev: QA, Art, Game Design ve Marketing'in sayıları ve maaş toplamı doğru"
+      },
+      "sql": "SELECT (SELECT people = 4 AND known_salaries = 4 AND missing_salaries = 0 AND payroll = 10600 FROM dept_report WHERE department_name = 'QA') AND (SELECT people = 3 AND known_salaries = 2 AND missing_salaries = 1 AND payroll = 6200 FROM dept_report WHERE department_name = 'Art') AND (SELECT people = 2 AND known_salaries = 1 AND missing_salaries = 1 AND payroll = 4200 FROM dept_report WHERE department_name = 'Game Design') AND (SELECT people = 0 AND known_salaries = 0 AND missing_salaries = 0 AND payroll IS NULL FROM dept_report WHERE department_name = 'Marketing')"
+    }
+  ]
+}

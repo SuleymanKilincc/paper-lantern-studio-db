@@ -15,6 +15,9 @@ const day13 = fileURLToPath(new URL('../../days/day13-second-and-third-normal-fo
 const day15 = fileURLToPath(new URL('../../days/day15-filtering-sorting-case-null/', import.meta.url))
 const day16 = fileURLToPath(new URL('../../days/day16-inner-join/', import.meta.url))
 const day17 = fileURLToPath(new URL('../../days/day17-outer-and-self-joins/', import.meta.url))
+const day18 = fileURLToPath(new URL('../../days/day18-group-by-and-having/', import.meta.url))
+const day19 = fileURLToPath(new URL('../../days/day19-subqueries-and-set-operations/', import.meta.url))
+const day20 = fileURLToPath(new URL('../../days/day20-cte-and-recursive-cte/', import.meta.url))
 
 const C = {
   bg: '#0f0f17',
@@ -546,6 +549,170 @@ function joinKinds(t) {
   return s + '</svg>\n'
 }
 
+// Day 18: rows collapse into groups, and each group becomes one result row.
+function groupBy(t) {
+  const rows = [
+    ['Emre', 'Programming', 'NULL', C.col],
+    ['Mateus', 'Programming', '3000', C.col],
+    ['Priya', 'QA', '3900', C.row],
+    ['Tomas', 'QA', '2200', C.row],
+    ['Hana', 'Art', 'NULL', C.cell],
+    ['Sofia', 'Art', '3300', C.cell],
+  ]
+  const groups = [
+    ['Programming', '2 rows', C.col, 0],
+    ['QA', '2 rows', C.row, 2],
+    ['Art', '2 rows', C.cell, 4],
+  ]
+  const result = [
+    ['Programming', '2', '1', '3000'],
+    ['QA', '2', '2', '6100'],
+    ['Art', '2', '1', '3300'],
+  ]
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="330" rx="14" fill="${C.bg}"/>
+<text x="20" y="28" ${SANS} font-size="12.5" font-weight="600" fill="${C.muted}">${esc(t.hRows)}</text>
+<text x="310" y="28" ${SANS} font-size="12.5" font-weight="600" fill="${C.muted}" text-anchor="middle">${esc(t.hGroups)}</text>
+<text x="500" y="28" ${SANS} font-size="12.5" font-weight="600" fill="${C.muted}">${esc(t.hResult)}</text>
+`
+  rows.forEach(([name, dept, salary, color], i) => {
+    const y = 42 + i * 30
+    s += `<rect x="20" y="${y}" width="240" height="25" rx="4" fill="${color}" fill-opacity="0.1" stroke="${color}" stroke-opacity="0.8"/>
+<text x="30" y="${y + 17}" ${MONO} font-size="11.5" fill="${C.text}">${esc(name.padEnd(7))} ${esc(dept.padEnd(12))} ${esc(salary)}</text>
+`
+  })
+  const rowCenter = i => 42 + i * 30 + 12.5
+  const groupCenter = g => 48 + g * 68 + 26
+  groups.forEach(([name, count, color, firstRow], g) => {
+    const y = 48 + g * 68
+    const cy = groupCenter(g)
+    s += `<path d="M260 ${rowCenter(firstRow)} C285 ${rowCenter(firstRow)} 285 ${cy} 310 ${cy}" fill="none" stroke="${color}" stroke-width="1.5" stroke-opacity="0.8"/>
+<path d="M260 ${rowCenter(firstRow + 1)} C285 ${rowCenter(firstRow + 1)} 285 ${cy} 310 ${cy}" fill="none" stroke="${color}" stroke-width="1.5" stroke-opacity="0.8"/>
+<rect x="310" y="${y}" width="140" height="52" rx="7" fill="${color}" fill-opacity="0.12" stroke="${color}"/>
+<text x="380" y="${y + 22}" ${MONO} font-size="12" font-weight="700" fill="${C.text}" text-anchor="middle">${esc(name)}</text>
+<text x="380" y="${y + 39}" ${SANS} font-size="11" fill="${C.muted}" text-anchor="middle">${esc(count)}</text>
+<path d="M450 ${cy} L490 ${cy}" fill="none" stroke="${color}" stroke-width="1.5"/>
+<path d="M483 ${cy - 5} L490 ${cy} L483 ${cy + 5}" fill="none" stroke="${color}" stroke-width="1.5"/>
+`
+  })
+  // result table
+  s += `<rect x="500" y="42" width="260" height="190" rx="6" fill="none" stroke="${C.line}"/>
+<rect x="500" y="42" width="260" height="28" fill="${C.muted}" fill-opacity="0.08"/>
+<text x="508" y="60" ${MONO} font-size="10.5" fill="${C.muted}">department</text>
+<text x="602" y="60" ${MONO} font-size="10.5" fill="${C.muted}">people</text>
+<text x="642" y="60" ${MONO} font-size="10.5" fill="${C.muted}">known</text>
+<text x="690" y="60" ${MONO} font-size="10.5" fill="${C.muted}">payroll</text>
+`
+  result.forEach(([dept, people, known, payroll], i) => {
+    const y = 70 + i * 32
+    if (i > 0) s += `<line x1="500" y1="${y}" x2="760" y2="${y}" stroke="${C.line}" stroke-opacity="0.6"/>\n`
+    s += `<text x="508" y="${y + 21}" ${MONO} font-size="11.5" fill="${C.text}">${esc(dept)}</text>
+<text x="606" y="${y + 21}" ${MONO} font-size="11.5" fill="${C.text}">${people}</text>
+<text x="646" y="${y + 21}" ${MONO} font-size="11.5" fill="${C.text}">${known}</text>
+<text x="694" y="${y + 21}" ${MONO} font-size="11.5" fill="${C.text}">${payroll}</text>
+`
+  })
+  // where -> group -> having -> select
+  const flow = [
+    [t.where, C.row],
+    [t.group, C.col],
+    [t.having, C.row],
+    [t.select, C.cell],
+  ]
+  flow.forEach(([label, color], i) => {
+    const x = 20 + i * 190
+    s += `<rect x="${x}" y="250" width="172" height="34" rx="6" fill="${color}" fill-opacity="0.1" stroke="${color}"/>
+<text x="${x + 86}" y="271" ${SANS} font-size="11.5" fill="${C.text}" text-anchor="middle">${esc(label)}</text>
+`
+    if (i < flow.length - 1) s += `<path d="M${x + 175} 267 L${x + 188} 267" fill="none" stroke="${C.muted}" stroke-width="1.5"/>\n`
+  })
+  s += `<text x="20" y="304" ${SANS} font-size="11.5" fill="${C.muted}">${esc(t.caption1)}</text>
+<text x="20" y="321" ${SANS} font-size="11.5" fill="${C.muted}">${esc(t.caption2)}</text>
+</svg>
+`
+  return s
+}
+
+// Day 19: a query inside a query on the left, the four set operations on the right.
+function subqueriesSetOps(t) {
+  const ops = [
+    ['UNION', t.uD, t.uN, C.col],
+    ['UNION ALL', t.uaD, t.uaN, C.row],
+    ['INTERSECT', t.iD, t.iN, C.cell],
+    ['EXCEPT', t.eD, t.eN, C.col],
+  ]
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" width="780" height="320" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="320" rx="14" fill="${C.bg}"/>
+<text x="20" y="28" ${SANS} font-size="12.5" font-weight="600" fill="${C.muted}">${esc(t.hSub)}</text>
+<text x="410" y="28" ${SANS} font-size="12.5" font-weight="600" fill="${C.muted}">${esc(t.hSet)}</text>
+<rect x="20" y="42" width="350" height="222" rx="8" fill="none" stroke="${C.line}"/>
+<text x="34" y="64" ${MONO} font-size="11.5" fill="${C.row}">SELECT full_name, salary</text>
+<text x="34" y="84" ${MONO} font-size="11.5" fill="${C.text}">FROM employees</text>
+<text x="34" y="104" ${MONO} font-size="11.5" fill="${C.text}">WHERE salary &gt; (</text>
+<rect x="70" y="122" width="270" height="66" rx="7" fill="${C.col}" fill-opacity="0.12" stroke="${C.col}"/>
+<text x="86" y="147" ${MONO} font-size="11.5" fill="${C.text}">${esc(t.inner1)}</text>
+<text x="86" y="166" ${MONO} font-size="11.5" fill="${C.text}">${esc(t.inner2)}</text>
+<text x="86" y="213" ${MONO} font-size="11.5" fill="${C.text}">)</text>
+<path d="M205 188 L205 230 L34 230" fill="none" stroke="${C.muted}" stroke-dasharray="4 3"/>
+<path d="M42 225 L34 230 L42 235" fill="none" stroke="${C.muted}"/>
+<text x="205" y="250" ${SANS} font-size="11.5" fill="${C.muted}" text-anchor="middle">${esc(t.scalar)}</text>
+`
+  ops.forEach(([name, desc, count, color], i) => {
+    const y = 42 + i * 56
+    s += `<rect x="410" y="${y}" width="350" height="46" rx="7" fill="${color}" fill-opacity="0.09" stroke="${color}"/>
+<text x="422" y="${y + 18}" ${MONO} font-size="12" font-weight="700" fill="${C.text}">${esc(name)}</text>
+<text x="528" y="${y + 18}" ${SANS} font-size="11" fill="${C.muted}">${esc(desc)}</text>
+<text x="748" y="${y + 38}" ${SANS} font-size="11" font-weight="600" fill="${color}" text-anchor="end">${esc(count)}</text>
+`
+  })
+  s += `<text x="20" y="296" ${SANS} font-size="11.5" fill="${C.muted}">${esc(t.caption1)}</text>
+<text x="20" y="312" ${SANS} font-size="11.5" fill="${C.muted}">${esc(t.caption2)}</text>
+</svg>
+`
+  return s
+}
+
+// Day 20: the manager tree from Emre down, with the anchor and recursive levels labelled.
+function orgTree(t) {
+  const box = (x, y, w, label, color, fill = 0.12) => `<rect x="${x}" y="${y}" width="${w}" height="30" rx="5" fill="${color}" fill-opacity="${fill}" stroke="${color}"/>
+<text x="${x + w / 2}" y="${y + 19}" ${MONO} font-size="11" fill="${C.text}" text-anchor="middle">${esc(label)}</text>
+`
+  const line = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.muted}" stroke-width="1.3"/>\n`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="330" rx="14" fill="${C.bg}"/>
+<text x="20" y="30" ${SANS} font-size="12" fill="${C.muted}">${esc(t.level0)} · 1</text>
+<text x="20" y="128" ${SANS} font-size="12" fill="${C.muted}">${esc(t.level1)} · 8</text>
+<text x="20" y="218" ${SANS} font-size="12" fill="${C.muted}">${esc(t.level2)} · 6</text>
+`
+  // connectors
+  s += line(390, 60, 390, 92)
+  s += line(90, 92, 550, 92)
+  ;[90, 220, 350, 550].forEach(cx => { s += line(cx, 92, cx, 122) })
+  s += line(90, 170, 90, 218)
+  s += line(220, 170, 220, 189) + line(190, 189, 280, 189) + line(190, 189, 190, 218) + line(280, 189, 280, 218)
+  s += line(350, 170, 350, 189) + line(390, 189, 570, 189) + line(390, 189, 390, 218) + line(480, 189, 480, 218) + line(570, 189, 570, 218)
+  // nodes
+  s += box(330, 30, 120, 'Emre', C.cell, 0.18)
+  s += box(40, 122, 100, 'Marek', C.col)
+  s += box(170, 122, 100, 'Hana', C.col)
+  s += box(300, 122, 100, 'Priya', C.col)
+  s += `<rect x="460" y="122" width="180" height="48" rx="6" fill="${C.muted}" fill-opacity="0.08" stroke="${C.muted}" stroke-dasharray="4 3"/>
+<text x="550" y="142" ${SANS} font-size="11.5" fill="${C.text}" text-anchor="middle">${esc(t.more)}</text>
+<text x="550" y="159" ${SANS} font-size="10.5" fill="${C.muted}" text-anchor="middle">${esc(t.moreNames)}</text>
+`
+  s += box(35, 218, 95, 'Lucas', C.row)
+  s += box(150, 218, 80, 'Sofia', C.row)
+  s += box(240, 218, 80, 'Deniz', C.row)
+  s += box(350, 218, 80, 'Tomas', C.row)
+  s += box(440, 218, 80, 'Chloe', C.row)
+  s += box(530, 218, 80, 'Yuki', C.row)
+  s += `<text x="20" y="286" ${SANS} font-size="11.5" fill="${C.muted}">${esc(t.caption1)}</text>
+<text x="20" y="304" ${SANS} font-size="11.5" fill="${C.muted}">${esc(t.caption2)}</text>
+</svg>
+`
+  return s
+}
+
 const text = {
   en: {
     anatomy: {
@@ -659,6 +826,31 @@ const text = {
       r1: 'a pair that matches', r2: 'a LEFT row with no partner', r3: 'a RIGHT row with no partner',
       l1: 'A filled dot: the row is in the result. A kept row without a partner gets NULL in the other table\'s columns.',
       l2: '"Left" is the table written before JOIN, "right" the one written after it.',
+    },
+    groupBy: {
+      aria: 'Six employee rows grouped by department into three groups, with one result row per group and the order WHERE, GROUP BY, HAVING, SELECT',
+      hRows: 'employees (rows)', hGroups: 'groups', hResult: 'one row per group',
+      where: 'WHERE filters rows', group: 'GROUP BY makes groups', having: 'HAVING filters groups', select: 'SELECT one row per group',
+      caption1: 'Rows with the same department collapse into one group; aggregate functions calculate one value per group.',
+      caption2: 'WHERE runs before grouping; HAVING runs after it. SUM and AVG skip NULL salaries instead of counting them as zero.',
+    },
+    subqueriesSetOps: {
+      aria: 'An inner query returning one value for the outer query, and UNION, UNION ALL, INTERSECT and EXCEPT with their result counts',
+      hSub: 'A query inside a query', hSet: 'Set operations on two results',
+      inner1: 'SELECT avg(salary)', inner2: 'FROM employees', scalar: 'returns one value',
+      uD: 'in first OR second, duplicates removed', uN: '7 people',
+      uaD: 'same, but both copies kept', uaN: '9 rows',
+      iD: 'rows in BOTH results', iN: '2 people',
+      eD: 'in first, NOT in second', eN: '8 people',
+      caption1: 'A scalar subquery returns one value; IN and EXISTS use a subquery as a list or a yes/no test.',
+      caption2: 'Set operations need the same number of columns on both sides, with matching types.',
+    },
+    orgTree: {
+      aria: 'The manager tree from Emre at level 0 through eight direct reports at level 1 to six people at level 2',
+      level0: 'level 0', level1: 'level 1', level2: 'level 2',
+      more: '5 more direct reports', moreNames: 'Ingrid, Amara, Kenji, Mateus, Mina',
+      caption1: 'Anchor: Emre has no manager (level 0). Recursive step: everyone whose manager is already in the result.',
+      caption2: '1 person at level 0, 8 at level 1, 6 at level 2 — 15 people in total.',
     },
   },
   tr: {
@@ -774,6 +966,31 @@ const text = {
       l1: 'Dolu nokta: satır sonuçta. Eşi olmadan tutulan satır, diğer tablonun sütunlarında NULL alır.',
       l2: '"Sol", JOIN\'den önce yazılan tablodur; "sağ" sonra yazılan.',
     },
+    groupBy: {
+      aria: 'Departmana göre üç gruba ayrılan altı çalışan satırı, her grup için tek sonuç satırı ve WHERE, GROUP BY, HAVING, SELECT sırası',
+      hRows: 'employees (satırlar)', hGroups: 'gruplar', hResult: 'her grup için bir satır',
+      where: 'WHERE satırları süzer', group: 'GROUP BY grupları kurar', having: 'HAVING grupları süzer', select: 'SELECT her grup için tek satır',
+      caption1: 'Aynı departmandaki satırlar tek grupta toplanır; toplama fonksiyonları her grup için tek değer hesaplar.',
+      caption2: 'WHERE gruplamadan önce, HAVING sonra çalışır. SUM ve AVG NULL maaşları atlar; onları sıfır saymaz.',
+    },
+    subqueriesSetOps: {
+      aria: 'Dış sorguya tek değer döndüren bir iç sorgu ve UNION, UNION ALL, INTERSECT, EXCEPT işlemleri ile sonuç sayıları',
+      hSub: 'Sorgunun içinde sorgu', hSet: 'İki sonuç üzerinde küme işlemleri',
+      inner1: 'SELECT avg(salary)', inner2: 'FROM employees', scalar: 'tek değer döndürür',
+      uD: 'birinci VEYA ikincide, kopyalar silinir', uN: '7 kişi',
+      uaD: 'aynısı, ama iki kopya da kalır', uaN: '9 satır',
+      iD: 'İKİ sonuçta da olan satırlar', iN: '2 kişi',
+      eD: 'birincide olup ikincide OLMAYANLAR', eN: '8 kişi',
+      caption1: 'Skaler alt sorgu tek değer döndürür; IN ve EXISTS alt sorguyu liste ya da evet/hayır sınaması olarak kullanır.',
+      caption2: 'Küme işlemleri iki tarafta da aynı sayıda ve uyumlu tipte sütun ister.',
+    },
+    orgTree: {
+      aria: 'Emre\'den seviye 0 olarak başlayıp seviye 1\'de sekiz doğrudan çalışana ve seviye 2\'de altı kişiye inen yönetici ağacı',
+      level0: 'seviye 0', level1: 'seviye 1', level2: 'seviye 2',
+      more: '5 doğrudan çalışan daha', moreNames: 'Ingrid, Amara, Kenji, Mateus, Mina',
+      caption1: 'Başlangıç: Emre\'nin yöneticisi yok (seviye 0). Özyinelemeli adım: yöneticisi sonuçta zaten bulunan herkes.',
+      caption2: 'Seviye 0\'da 1, seviye 1\'de 8, seviye 2\'de 6 kişi — toplam 15 kişi.',
+    },
   },
 }
 
@@ -793,5 +1010,11 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day15}query-order${suffix}.svg`, queryOrder(t.queryOrder))
   writeFileSync(`${day16}join-pairs${suffix}.svg`, joinPairs(t.joinPairs))
   writeFileSync(`${day17}join-kinds${suffix}.svg`, joinKinds(t.joinKinds))
+  mkdirSync(day18, { recursive: true })
+  mkdirSync(day19, { recursive: true })
+  mkdirSync(day20, { recursive: true })
+  writeFileSync(`${day18}group-by${suffix}.svg`, groupBy(t.groupBy))
+  writeFileSync(`${day19}subqueries-set-ops${suffix}.svg`, subqueriesSetOps(t.subqueriesSetOps))
+  writeFileSync(`${day20}org-tree${suffix}.svg`, orgTree(t.orgTree))
 }
 console.log('✓ diagrams written to', day01)

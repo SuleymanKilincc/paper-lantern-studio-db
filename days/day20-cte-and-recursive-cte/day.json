@@ -1,0 +1,181 @@
+{
+  "day": 20,
+  "week": 3,
+  "title": {
+    "en": "CTEs and recursive CTEs",
+    "tr": "CTE'ler ve özyinelemeli CTE"
+  },
+  "summary": {
+    "en": "Name a query with WITH, then let a recursive CTE walk the manager hierarchy from Emre to every new intern and back up a single chain.",
+    "tr": "WITH ile bir sorguya ad ver, sonra özyinelemeli bir CTE'nin yönetici hiyerarşisinde Emre'den her yeni stajyere kadar nasıl yürüdüğünü ve tek bir zincirde nasıl yukarı çıktığını gör."
+  },
+  "concepts": {
+    "en": [
+      "common table expression (WITH)",
+      "named query for one statement",
+      "recursive CTE",
+      "anchor member",
+      "recursive member",
+      "UNION ALL in recursion",
+      "level and path",
+      "recursive result with GROUP BY"
+    ],
+    "tr": [
+      "ortak tablo ifadesi (WITH)",
+      "tek ifade için adlandırılmış sorgu",
+      "özyinelemeli CTE",
+      "başlangıç (anchor) üyesi",
+      "özyinelemeli üye",
+      "özyinelemede UNION ALL",
+      "seviye ve yol",
+      "özyinelemeli sonucu GROUP BY ile özetleme"
+    ]
+  },
+  "sql": [
+    "01_cte.sql",
+    "02_recursive_org_chart.sql",
+    "03_manager_chain.sql",
+    "04_levels_and_teams.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "How long does the name dept_payroll from a WITH clause exist?",
+        "tr": "Bir WITH ifadesindeki dept_payroll adı ne kadar yaşar?"
+      },
+      "options": [
+        {
+          "en": "Forever, like a table",
+          "tr": "Bir tablo gibi sonsuza kadar"
+        },
+        {
+          "en": "Until the database is reset",
+          "tr": "Veritabanı sıfırlanana kadar"
+        },
+        {
+          "en": "Only for the single statement that follows WITH",
+          "tr": "Yalnızca WITH'dan sonra gelen tek ifade boyunca"
+        },
+        {
+          "en": "Until the end of the transaction",
+          "tr": "Transaction bitene kadar"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "A CTE is a temporary named query, not a stored table. A later statement cannot see the name.",
+        "tr": "CTE geçici olarak adlandırılmış bir sorgudur, saklanan bir tablo değil. Sonraki bir ifade bu adı göremez."
+      }
+    },
+    {
+      "question": {
+        "en": "In a recursive CTE, what are the two parts joined by UNION ALL?",
+        "tr": "Özyinelemeli bir CTE'de UNION ALL ile birleşen iki parça nedir?"
+      },
+      "options": [
+        {
+          "en": "The anchor (starting rows) and the recursive member that refers back to the CTE",
+          "tr": "Başlangıç (anchor) satırları ve CTE'ye geri başvuran özyinelemeli üye"
+        },
+        {
+          "en": "Two copies of the same query with no reference to the CTE",
+          "tr": "CTE'ye başvurmayan aynı sorgunun iki kopyası"
+        },
+        {
+          "en": "A SELECT and an UPDATE",
+          "tr": "Bir SELECT ve bir UPDATE"
+        },
+        {
+          "en": "A WHERE clause and a HAVING clause",
+          "tr": "Bir WHERE ve bir HAVING koşulu"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The anchor produces the first rows. The recursive member joins those rows to employees to produce the next level, until no new rows appear.",
+        "tr": "Başlangıç üyesi ilk satırları üretir. Özyinelemeli üye bu satırları employees ile birleştirip sonraki seviyeyi üretir; yeni satır gelmeyince durur."
+      }
+    },
+    {
+      "question": {
+        "en": "Why does the org chart query need UNION ALL between the anchor and the recursive member?",
+        "tr": "Org chart sorgusu neden başlangıç üyesi ile özyinelemeli üye arasında UNION ALL ister?"
+      },
+      "options": [
+        {
+          "en": "UNION ALL makes the query run faster",
+          "tr": "UNION ALL sorguyu hızlandırır"
+        },
+        {
+          "en": "PostgreSQL requires UNION ALL to connect the two parts; each step adds rows to the working result",
+          "tr": "PostgreSQL iki parçayı bağlamak için UNION ALL ister; her adım çalışma sonucuna yeni satırlar ekler"
+        },
+        {
+          "en": "UNION ALL removes duplicate names",
+          "tr": "UNION ALL kopya adları siler"
+        },
+        {
+          "en": "It is optional and can be left out",
+          "tr": "İsteğe bağlıdır, yazmasan da olur"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The recursive member reads the rows found so far and adds the next level. UNION ALL is the syntax that allows that repeated step.",
+        "tr": "Özyinelemeli üye o ana kadar bulunan satırları okur ve sonraki seviyeyi ekler. Bu tekrarlanan adıma izin veren sözdizimi UNION ALL'dır."
+      }
+    },
+    {
+      "question": {
+        "en": "In the recursive org chart, which rows have level = 2?",
+        "tr": "Özyinelemeli org chart'ta hangi satırlar level = 2 olur?"
+      },
+      "options": [
+        {
+          "en": "Only Emre",
+          "tr": "Yalnızca Emre"
+        },
+        {
+          "en": "Everyone Emre manages directly",
+          "tr": "Emre'nin doğrudan yönettiği herkes"
+        },
+        {
+          "en": "The six people who report to someone who reports to Emre",
+          "tr": "Emre'ye bağlı birine bağlı olan altı kişi"
+        },
+        {
+          "en": "Everyone with salary NULL",
+          "tr": "Maaşı NULL olan herkes"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Level 0 is Emre, level 1 is his eight direct reports, and level 2 is the six people one step further down.",
+        "tr": "Seviye 0 Emre'dir, seviye 1 onun sekiz doğrudan çalışanıdır, seviye 2 ise bir adım daha aşağıdaki altı kişidir."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: the table org_levels exists",
+        "tr": "1. görev: org_levels tablosu var"
+      },
+      "sql": "SELECT to_regclass('public.org_levels') IS NOT NULL"
+    },
+    {
+      "label": {
+        "en": "Task 2: it holds one row for every employee",
+        "tr": "2. görev: her çalışan için bir satır var"
+      },
+      "sql": "SELECT (SELECT count(*) FROM org_levels) = (SELECT count(*) FROM employees) AND NOT EXISTS (SELECT 1 FROM employees AS e WHERE NOT EXISTS (SELECT 1 FROM org_levels AS o WHERE o.full_name = e.full_name))"
+    },
+    {
+      "label": {
+        "en": "Task 3: Emre is at level 0 with no manager; Marek is level 1 under Emre; Lucas and Tomas are level 2 under Marek and Priya",
+        "tr": "3. görev: Emre yöneticisiz level 0'da; Marek Emre'ye bağlı level 1'de; Lucas ve Tomas Marek ile Priya'ya bağlı level 2'de"
+      },
+      "sql": "SELECT (SELECT manager IS NULL AND level = 0 FROM org_levels WHERE full_name = 'Emre Aksoy') AND (SELECT manager = 'Emre Aksoy' AND level = 1 FROM org_levels WHERE full_name = 'Marek Nowak') AND (SELECT manager = 'Marek Nowak' AND level = 2 FROM org_levels WHERE full_name = 'Lucas Moreau') AND (SELECT manager = 'Priya Raman' AND level = 2 FROM org_levels WHERE full_name = 'Tomas Novak')"
+    }
+  ]
+}

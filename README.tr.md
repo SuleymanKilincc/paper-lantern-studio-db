@@ -31,6 +31,9 @@ PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığı
 | 15 | [Filtreleme, sıralama, CASE, NULL tuzakları](days/day15-filtering-sorting-case-null/README.tr.md) | "Herkese junior ya da senior etiketi koy": WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN, CASE ve NULL'ın cevabı değiştirdiği yerler |
 | 16 | [INNER JOIN](days/day16-inner-join/README.tr.md) | "Kim hangi oyunda çalışıyor?": birleştirme, bir koşulla süzülmüş her satır çiftidir; eşi olmayan satırlar kaybolur, eşleşen çiftler çoğalır |
 | 17 | [Dış birleştirmeler ve self join](days/day17-outer-and-self-joins/README.tr.md) | "Yöneticim kim?": LEFT, RIGHT ve FULL JOIN eşi olmayan satırları tutar; ON ile WHERE farkı; kendisiyle birleşen tablo |
+| 18 | [GROUP BY ve HAVING](days/day18-group-by-and-having/README.tr.md) | "Departman başına kişi sayısı ve maaş toplamı": GROUP BY, HAVING, COUNT(*) ile COUNT(sütun) farkı, NULL maaşlarla SUM ve AVG |
+| 19 | [Alt sorgular ve küme işlemleri](days/day19-subqueries-and-set-operations/README.tr.md) | "Hiçbir projede olmayan kim?": skaler alt sorgular, IN, EXISTS, NOT IN + NULL tuzağı, UNION, INTERSECT ve EXCEPT |
+| 20 | [CTE'ler ve özyinelemeli CTE](days/day20-cte-and-recursive-cte/README.tr.md) | "Emre'den aşağı hiyerarşi": WITH ile adlandırılmış sorgular; özyinelemeli CTE'ler yönetici ağacında aşağı ve yukarı yürür |
 
 Yeni günler yolda; plan için [yol haritasına](ROADMAP.md), karakterler için [kadroya](CAST.md) bak (İngilizce).
 

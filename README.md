@@ -31,6 +31,9 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 | 15 | [Filtering, sorting, CASE, NULL traps](days/day15-filtering-sorting-case-null/README.md) | "Label everyone junior or senior": WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN, CASE, and the places where NULL changes the answer |
 | 16 | [INNER JOIN](days/day16-inner-join/README.md) | "Who works on which game?": a join is every pair of rows filtered by a condition; rows with no partner disappear, matching pairs multiply |
 | 17 | [Outer joins and self join](days/day17-outer-and-self-joins/README.md) | "Who is my manager?": LEFT, RIGHT and FULL JOIN keep unmatched rows; ON versus WHERE; a table joined with itself |
+| 18 | [GROUP BY and HAVING](days/day18-group-by-and-having/README.md) | "Headcount and payroll per department": GROUP BY, HAVING, COUNT(*) versus COUNT(column), SUM and AVG with NULL salaries |
+| 19 | [Subqueries and set operations](days/day19-subqueries-and-set-operations/README.md) | "Who is on no project at all?": scalar subqueries, IN, EXISTS, the NOT IN + NULL trap, UNION, INTERSECT and EXCEPT |
+| 20 | [CTEs and recursive CTEs](days/day20-cte-and-recursive-cte/README.md) | "The hierarchy from Emre down": named queries with WITH; recursive CTEs walk the manager tree up and down |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 
