@@ -1,0 +1,11 @@
+# Cloudflare reads this file the same way Netlify did. Built files have content-hashed names,
+# so browsers may keep them for a year. PGlite's WebAssembly and data files are several megabytes.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
