@@ -46,6 +46,10 @@
       },
       "options": [
         {
+          "en": "The table has 17 people",
+          "tr": "Tabloda 17 kişi var"
+        },
+        {
           "en": "Two people match two assignments each",
           "tr": "İki kişi ikişer atamayla eşleşiyor"
         },
@@ -56,13 +60,9 @@
         {
           "en": "NULL rows are counted twice",
           "tr": "NULL satırlar iki kez sayılıyor"
-        },
-        {
-          "en": "The table has 17 people",
-          "tr": "Tabloda 17 kişi var"
         }
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": {
         "en": "Everyone appears at least once; Hana and Marek appear twice.",
         "tr": "Herkes en az bir kez görünür; Hana ve Marek iki kez görünür."
@@ -75,23 +75,23 @@
       },
       "options": [
         {
-          "en": "They disappear, because NULL = 2 is not true",
-          "tr": "Kaybolurlar, çünkü NULL = 2 doğru değildir"
-        },
-        {
-          "en": "They stay with NULL",
-          "tr": "NULL ile kalırlar"
-        },
-        {
           "en": "The query fails",
           "tr": "Sorgu hata verir"
         },
         {
           "en": "They get game 2",
           "tr": "2 numaralı oyunu alırlar"
+        },
+        {
+          "en": "They disappear, because NULL = 2 is not true",
+          "tr": "Kaybolurlar, çünkü NULL = 2 doğru değildir"
+        },
+        {
+          "en": "They stay with NULL",
+          "tr": "NULL ile kalırlar"
         }
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": {
         "en": "Put the condition in ON to keep them.",
         "tr": "Tutmak için koşulu ON'a koy."
@@ -104,6 +104,10 @@
       },
       "options": [
         {
+          "en": "Only one alias is needed",
+          "tr": "Tek takma ad yeter"
+        },
+        {
           "en": "One table plays two roles and each needs a name",
           "tr": "Tek tablo iki rol oynar ve her rolün bir adı olmalı"
         },
@@ -114,13 +118,9 @@
         {
           "en": "Aliases make it faster",
           "tr": "Takma adlar hızlandırır"
-        },
-        {
-          "en": "Only one alias is needed",
-          "tr": "Tek takma ad yeter"
         }
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": {
         "en": "Without two names the database cannot tell the copies apart.",
         "tr": "İki ad olmazsa veritabanı kopyaları ayırt edemez."
@@ -133,23 +133,23 @@
       },
       "options": [
         {
-          "en": "manager_id is NULL, which equals nothing",
-          "tr": "manager_id NULL'dır ve hiçbir şeye eşit değildir"
-        },
-        {
-          "en": "Emre was deleted",
-          "tr": "Emre silindi"
-        },
-        {
           "en": "Founders cannot be joined",
           "tr": "Kurucular birleştirilemez"
         },
         {
           "en": "The CHECK removed the row",
           "tr": "CHECK satırı kaldırdı"
+        },
+        {
+          "en": "manager_id is NULL, which equals nothing",
+          "tr": "manager_id NULL'dır ve hiçbir şeye eşit değildir"
+        },
+        {
+          "en": "Emre was deleted",
+          "tr": "Emre silindi"
         }
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": {
         "en": "A left join keeps the row.",
         "tr": "Sol birleştirme satırı tutar."
