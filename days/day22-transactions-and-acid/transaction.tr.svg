@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-label="BEGIN, iki güncelleme, sonra ya COMMIT ikisini de tutar ya da ROLLBACK hiçbirini tutmaz">
+<rect width="780" height="250" rx="14" fill="#0f0f17"/>
+<rect x="20" y="80" width="90" height="36" rx="5" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="65" y="103" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7" text-anchor="middle">BEGIN</text>
+<rect x="145" y="80" width="170" height="36" rx="5" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="230" y="103" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7" text-anchor="middle">Programming − 10000</text>
+<rect x="350" y="80" width="160" height="36" rx="5" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="430" y="103" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7" text-anchor="middle">Marketing + 10000</text>
+<rect x="590" y="30" width="110" height="36" rx="5" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="645" y="53" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7" text-anchor="middle">COMMIT</text>
+<rect x="590" y="130" width="110" height="36" rx="5" fill="#f0abfc" fill-opacity="0.12" stroke="#f0abfc"/>
+<text x="645" y="153" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7" text-anchor="middle">ROLLBACK</text>
+<path d="M110 98 L143 98 M135.8 94.5 L143 98 L135.8 101.5" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<path d="M315 98 L348 98 M340.8 94.5 L348 98 L340.8 101.5" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<path d="M510 92 L586 52 M578.0 52.3 L586 52 L581.2 58.4" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<path d="M510 104 L586 144 M581.2 137.6 L586 144 L578.0 143.7" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="712" y="53" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa">ikisi</text>
+<text x="712" y="153" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa">hiçbiri</text>
+<text x="20" y="200" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">BEGIN ile COMMIT arasında değişiklikler beklemededir. COMMIT hepsini tek seferde kalıcı yapar.</text>
+<text x="20" y="222" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">COMMIT'ten önce ROLLBACK, hata ya da çökme hiçbirini tutmaz. Yarım aktarım yoktur.</text>
+</svg>

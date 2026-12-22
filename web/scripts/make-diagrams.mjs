@@ -21,6 +21,8 @@ const day20 = fileURLToPath(new URL('../../days/day20-cte-and-recursive-cte/', i
 
 const day21 = fileURLToPath(new URL('../../days/day21-window-functions/', import.meta.url))
 
+const day22 = fileURLToPath(new URL('../../days/day22-transactions-and-acid/', import.meta.url))
+
 const C = {
   bg: '#0f0f17',
   line: '#2a2a35',
@@ -738,8 +740,39 @@ function windowVsGroup(t) {
   return s + '</svg>\n'
 }
 
+// Day 22: a transaction has one of two ends.
+function txFlow(t) {
+  const box = (x, y, w, label, color) => `<rect x="${x}" y="${y}" width="${w}" height="36" rx="5" fill="${color}" fill-opacity="0.12" stroke="${color}"/>
+<text x="${x + w / 2}" y="${y + 23}" ${MONO} font-size="12.5" fill="${C.text}" text-anchor="middle">${label}</text>
+`
+  const arrow = (x1, y1, x2, y2) => {
+    const a = Math.atan2(y2 - y1, x2 - x1)
+    const h = d => [x2 - 8 * Math.cos(a + d), y2 - 8 * Math.sin(a + d)].map(n => n.toFixed(1)).join(' ')
+    return `<path d="M${x1} ${y1} L${x2} ${y2} M${h(0.45)} L${x2} ${y2} L${h(-0.45)}" fill="none" stroke="${C.muted}" stroke-width="1.6"/>
+`
+  }
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="250" rx="14" fill="${C.bg}"/>
+`
+  s += box(20, 80, 90, 'BEGIN', C.col) + box(145, 80, 170, 'Programming − 10000', C.row) + box(350, 80, 160, 'Marketing + 10000', C.row)
+  s += box(590, 30, 110, 'COMMIT', C.col) + box(590, 130, 110, 'ROLLBACK', C.cell)
+  s += arrow(110, 98, 143, 98) + arrow(315, 98, 348, 98) + arrow(510, 92, 586, 52) + arrow(510, 104, 586, 144)
+  s += `<text x="712" y="53" ${SANS} font-size="12" fill="${C.muted}">${esc(t.both)}</text>
+<text x="712" y="153" ${SANS} font-size="12" fill="${C.muted}">${esc(t.none)}</text>
+<text x="20" y="200" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="222" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
+    txFlow: {
+      aria: 'BEGIN, two updates, then either COMMIT keeps both or ROLLBACK keeps neither',
+      both: 'both', none: 'neither',
+      l1: 'Between BEGIN and COMMIT the changes are pending. COMMIT keeps all of them at once.',
+      l2: 'ROLLBACK, an error or a crash before COMMIT keeps none of them. There is no half transfer.',
+    },
     windowVsGroup: {
       aria: 'Five employee rows; GROUP BY returns two rows, OVER returns all five with the group answer beside each',
       h1: 'five rows',
@@ -885,6 +918,12 @@ const text = {
     },
   },
   tr: {
+    txFlow: {
+      aria: 'BEGIN, iki güncelleme, sonra ya COMMIT ikisini de tutar ya da ROLLBACK hiçbirini tutmaz',
+      both: 'ikisi', none: 'hiçbiri',
+      l1: 'BEGIN ile COMMIT arasında değişiklikler beklemededir. COMMIT hepsini tek seferde kalıcı yapar.',
+      l2: 'COMMIT\'ten önce ROLLBACK, hata ya da çökme hiçbirini tutmaz. Yarım aktarım yoktur.',
+    },
     windowVsGroup: {
       aria: 'Beş çalışan satırı; GROUP BY iki satır döndürür, OVER beşini de grubun cevabıyla birlikte döndürür',
       h1: 'beş satır',
@@ -1055,5 +1094,7 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day20}org-tree${suffix}.svg`, orgTree(t.orgTree))
   mkdirSync(day21, { recursive: true })
   writeFileSync(`${day21}window-vs-group${suffix}.svg`, windowVsGroup(t.windowVsGroup))
+  mkdirSync(day22, { recursive: true })
+  writeFileSync(`${day22}transaction${suffix}.svg`, txFlow(t.txFlow))
 }
 console.log('✓ diagrams written to', day01)
