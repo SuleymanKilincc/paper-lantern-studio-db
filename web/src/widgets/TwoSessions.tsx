@@ -32,14 +32,15 @@ function inline(node: Child, key: number): ReactNode {
   return <span key={key}>{inner}</span>
 }
 
-export function TwoSessions({ node }: ExtraProps) {
+export function TwoSessions({ node, children }: ExtraProps & { children?: ReactNode }) {
   const { lang } = useLang()
   const c = text[lang]
   const [shown, setShown] = useState(0)
 
   const rows = node ? elements(node, 'tr').map(tr => tr.children.filter((x): x is Node => x.type === 'element')) : []
   const [head, ...steps] = rows
-  if (!head || steps.length === 0) return null
+  // no table to play: show the block as written rather than nothing
+  if (!head || steps.length === 0) return <div>{children}</div>
   const cell = (cells: Node[], i: number) => cells[i]?.children.map(inline)
   const filled = (cells: Node[], i: number) => (cells[i]?.children.length ?? 0) > 0
   const button = 'rounded-md border border-stone-700 px-3 py-1.5 text-sm text-stone-200 hover:border-lantern-400 disabled:cursor-default disabled:opacity-40 disabled:hover:border-stone-700'

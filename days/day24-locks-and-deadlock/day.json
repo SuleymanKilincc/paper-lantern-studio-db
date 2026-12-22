@@ -169,7 +169,7 @@
         "en": "Task 2: the table launch_seats exists and cannot go below zero",
         "tr": "2. görev: launch_seats tablosu var ve sıfırın altına inemiyor"
       },
-      "sql": "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = to_regclass('public.launch_seats') AND contype = 'c')"
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = to_regclass('public.launch_seats') AND contype = 'c' AND pg_get_constraintdef(oid) ~ '(seats_left >= \\(?0|\\(0 <= seats_left)')"
     },
     {
       "label": {

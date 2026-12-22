@@ -172,7 +172,7 @@
         "en": "Task 2: a partial index on started_at for mobile sessions",
         "tr": "2. görev: mobil oturumlar için started_at üzerinde kısmi indeks"
       },
-      "sql": "SELECT EXISTS (SELECT 1 FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'play_sessions' AND indexdef ILIKE '%(started_at)%WHERE%mobile%')"
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'play_sessions' AND (indexdef ILIKE '%(started_at) WHERE (platform = ''mobile''::text)' OR indexdef ILIKE '%(started_at) WHERE (''mobile''::text = platform)'))"
     },
     {
       "label": {

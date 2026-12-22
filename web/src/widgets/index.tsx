@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import type { ExtraProps } from 'react-markdown'
 import type { Page } from '../content'
 import { Cardinality } from './Cardinality'
@@ -25,7 +25,7 @@ import { TwoSessions } from './TwoSessions'
 // is shown as the interactive widget on the website; GitHub shows the plain Markdown inside.
 // The names below are the values allowed in data-widget.
 
-export const widgets: Record<string, ComponentType<{ page: Page } & ExtraProps>> = {
+export const widgets: Record<string, ComponentType<{ page: Page; children?: ReactNode } & ExtraProps>> = {
   dikw: Dikw,
   'excel-vs-db': ExcelVsDb,
   sectors: SectorCards,

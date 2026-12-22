@@ -91,7 +91,7 @@ export function Lesson({ markdown, page }: { markdown: string; page: Page }) {
             // <div data-widget="name"> wraps plain Markdown for GitHub; here it becomes the widget.
             const name = (props as Record<string, unknown>)['data-widget']
             const Widget = typeof name === 'string' ? widgets[name] : undefined
-            if (Widget) return <Widget page={page} node={node} />
+            if (Widget) return <Widget page={page} node={node}>{children}</Widget>
             return <div>{children}</div>
           },
           blockquote({ children }) {

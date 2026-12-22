@@ -92,8 +92,8 @@
       ],
       "answer": 1,
       "explanation": {
-        "en": "REPEATABLE READ keeps one snapshot.",
-        "tr": "REPEATABLE READ tek anlık görüntü tutar."
+        "en": "Yes: in READ COMMITTED every statement takes a new snapshot, so it sees what was committed in between.",
+        "tr": "Evet: READ COMMITTED'da her komut yeni bir anlık görüntü alır, arada onaylananları görür."
       }
     },
     {
@@ -168,14 +168,14 @@
         "en": "Task 2: it has the four problems",
         "tr": "2. görev: dört sorun da içinde"
       },
-      "sql": "SELECT count(*) = 4 FROM isolation_answers WHERE problem IN ('dirty read', 'non-repeatable read', 'phantom read', 'write skew')"
+      "sql": "SELECT count(*) = 4 AND count(DISTINCT problem) = 4 FROM isolation_answers WHERE problem IN ('dirty read', 'non-repeatable read', 'phantom read', 'write skew')"
     },
     {
       "label": {
         "en": "Task 3: all twelve answers are right",
         "tr": "3. görev: on iki cevabın hepsi doğru"
       },
-      "sql": "SELECT count(*) = 4 FROM isolation_answers AS a JOIN (VALUES ('dirty read', false, false, false), ('non-repeatable read', true, false, false), ('phantom read', true, false, false), ('write skew', true, true, false)) AS k(problem, rc, rr, s) ON a.problem = k.problem AND a.in_read_committed = k.rc AND a.in_repeatable_read = k.rr AND a.in_serializable = k.s"
+      "sql": "SELECT count(*) = 4 AND count(DISTINCT a.problem) = 4 AND (SELECT count(*) FROM isolation_answers) = 4 FROM isolation_answers AS a JOIN (VALUES ('dirty read', false, false, false), ('non-repeatable read', true, false, false), ('phantom read', true, false, false), ('write skew', true, true, false)) AS k(problem, rc, rr, s) ON a.problem = k.problem AND a.in_read_committed = k.rc AND a.in_repeatable_read = k.rr AND a.in_serializable = k.s"
     }
   ]
 }
