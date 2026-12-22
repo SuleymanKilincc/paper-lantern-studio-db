@@ -1,0 +1,52 @@
+# 1 lost update
+A: BEGIN;
+B: BEGIN;
+A: SELECT monthly_limit FROM salary_budget WHERE department_id = 6;
+B: SELECT monthly_limit FROM salary_budget WHERE department_id = 6;
+A: UPDATE salary_budget SET monthly_limit = 181000 WHERE department_id = 6;
+B: UPDATE salary_budget SET monthly_limit = 179000 WHERE department_id = 6;
+A: COMMIT;
+B: COMMIT;
+A: SELECT monthly_limit FROM salary_budget WHERE department_id = 6;
+A: UPDATE salary_budget SET monthly_limit = 176000 WHERE department_id = 6;
+# 2 atomic
+A: BEGIN;
+A: UPDATE salary_budget SET monthly_limit = monthly_limit + 5000 WHERE department_id = 6;
+B: UPDATE salary_budget SET monthly_limit = monthly_limit + 3000 WHERE department_id = 6;
+A: COMMIT;
+A: SELECT monthly_limit FROM salary_budget WHERE department_id = 6;
+A: UPDATE salary_budget SET monthly_limit = 176000 WHERE department_id = 6;
+# 3 for update
+A: BEGIN;
+A: SELECT monthly_limit FROM salary_budget WHERE department_id = 6 FOR UPDATE;
+B: SELECT monthly_limit FROM salary_budget WHERE department_id = 6;
+B: SELECT monthly_limit FROM salary_budget WHERE department_id = 6 FOR UPDATE NOWAIT;
+B: BEGIN;
+B: SELECT monthly_limit FROM salary_budget WHERE department_id = 6 FOR UPDATE;
+A: UPDATE salary_budget SET monthly_limit = 181000 WHERE department_id = 6;
+A: COMMIT;
+B: UPDATE salary_budget SET monthly_limit = 184000 WHERE department_id = 6;
+B: COMMIT;
+A: UPDATE salary_budget SET monthly_limit = 176000 WHERE department_id = 6;
+# 4 deadlock
+A: BEGIN;
+B: BEGIN;
+A: UPDATE salary_budget SET monthly_limit = monthly_limit - 1000 WHERE department_id = 6;
+B: UPDATE salary_budget SET monthly_limit = monthly_limit - 1000 WHERE department_id = 2;
+A: UPDATE salary_budget SET monthly_limit = monthly_limit + 1000 WHERE department_id = 2;
+B: UPDATE salary_budget SET monthly_limit = monthly_limit + 1000 WHERE department_id = 6;
+A: COMMIT;
+B: COMMIT;
+A: SELECT department_id, monthly_limit FROM salary_budget WHERE department_id IN (2, 6) ORDER BY department_id;
+A: UPDATE salary_budget SET monthly_limit = 176000 WHERE department_id = 6;
+A: UPDATE salary_budget SET monthly_limit = 149000 WHERE department_id = 2;
+# 5 same order
+A: BEGIN;
+B: BEGIN;
+A: UPDATE salary_budget SET monthly_limit = monthly_limit + 1000 WHERE department_id = 2;
+B: UPDATE salary_budget SET monthly_limit = monthly_limit - 1000 WHERE department_id = 2;
+A: UPDATE salary_budget SET monthly_limit = monthly_limit - 1000 WHERE department_id = 6;
+A: COMMIT;
+B: UPDATE salary_budget SET monthly_limit = monthly_limit + 1000 WHERE department_id = 6;
+B: COMMIT;
+A: SELECT department_id, monthly_limit FROM salary_budget WHERE department_id IN (2, 6) ORDER BY department_id;

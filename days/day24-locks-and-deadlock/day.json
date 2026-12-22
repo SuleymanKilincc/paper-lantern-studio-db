@@ -1,0 +1,182 @@
+{
+  "day": 24,
+  "week": 4,
+  "title": {
+    "en": "Lost updates, locks, deadlock",
+    "tr": "Kayıp güncelleme, kilitler, deadlock"
+  },
+  "summary": {
+    "en": "Hiring wave 4: 200 new people, and two accountants editing one limit. Lost updates, row locks, FOR UPDATE, deadlock and lock order.",
+    "tr": "4. işe alım dalgası: 200 yeni kişi ve tek limiti değiştiren iki muhasebeci. Kayıp güncelleme, satır kilitleri, FOR UPDATE, deadlock ve kilit sırası."
+  },
+  "concepts": {
+    "en": [
+      "lost update",
+      "atomic update",
+      "row lock",
+      "SELECT FOR UPDATE",
+      "NOWAIT",
+      "deadlock",
+      "lock order",
+      "CROSS JOIN"
+    ],
+    "tr": [
+      "kayıp güncelleme",
+      "atomik güncelleme",
+      "satır kilidi",
+      "SELECT FOR UPDATE",
+      "NOWAIT",
+      "deadlock",
+      "kilit sırası",
+      "CROSS JOIN"
+    ]
+  },
+  "sql": [
+    "01_hiring_wave.sql",
+    "02_salary_budget.sql",
+    "03_atomic_update.sql",
+    "04_for_update.sql",
+    "05_lock_order.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "Both accountants read 176 000 and each writes their own total. What is lost?",
+        "tr": "İki muhasebeci de 176 000 okuyup kendi toplamını yazıyor. Ne kaybolur?"
+      },
+      "options": [
+        {
+          "en": "Nothing: the database adds them",
+          "tr": "Hiçbir şey: veritabanı toplar"
+        },
+        {
+          "en": "The second write",
+          "tr": "İkinci yazılan"
+        },
+        {
+          "en": "The first write, overwritten by a value computed from old data",
+          "tr": "İlk yazılan; eski veriden hesaplanan değer onun üstüne yazar"
+        },
+        {
+          "en": "The whole table",
+          "tr": "Bütün tablo"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Use one statement or lock the row when reading.",
+        "tr": "Tek komut kullan ya da okurken satırı kilitle."
+      }
+    },
+    {
+      "question": {
+        "en": "What does SELECT ... FOR UPDATE block?",
+        "tr": "SELECT ... FOR UPDATE neyi engeller?"
+      },
+      "options": [
+        {
+          "en": "Others that want to lock or change the same rows",
+          "tr": "Aynı satırları kilitlemek ya da değiştirmek isteyenleri"
+        },
+        {
+          "en": "Every read of the table",
+          "tr": "Tablodaki her okumayı"
+        },
+        {
+          "en": "Only new rows",
+          "tr": "Yalnızca yeni satırları"
+        },
+        {
+          "en": "Nothing until COMMIT",
+          "tr": "COMMIT'e kadar hiçbir şeyi"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Plain SELECT still reads the last committed version.",
+        "tr": "Düz SELECT son onaylanmış sürümü okumaya devam eder."
+      }
+    },
+    {
+      "question": {
+        "en": "Two transactions lock the same two rows in opposite order. What can happen?",
+        "tr": "İki transaction aynı iki satırı ters sırayla kilitliyor. Ne olabilir?"
+      },
+      "options": [
+        {
+          "en": "Both wait forever",
+          "tr": "İkisi de sonsuza kadar bekler"
+        },
+        {
+          "en": "Both succeed at once",
+          "tr": "İkisi de aynı anda başarır"
+        },
+        {
+          "en": "The table is locked for a day",
+          "tr": "Tablo bir gün kilitli kalır"
+        },
+        {
+          "en": "A deadlock; PostgreSQL cancels one of them",
+          "tr": "Deadlock; PostgreSQL birini iptal eder"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "The survivor continues; the cancelled one retries.",
+        "tr": "Kalan devam eder; iptal edilen yeniden dener."
+      }
+    },
+    {
+      "question": {
+        "en": "Which habit prevents most deadlocks?",
+        "tr": "Hangi alışkanlık çoğu deadlock'u önler?"
+      },
+      "options": [
+        {
+          "en": "Never using COMMIT",
+          "tr": "Hiç COMMIT kullanmamak"
+        },
+        {
+          "en": "Lock rows in the same order everywhere",
+          "tr": "Satırları her yerde aynı sırayla kilitlemek"
+        },
+        {
+          "en": "Using longer transactions",
+          "tr": "Daha uzun transaction'lar kullanmak"
+        },
+        {
+          "en": "Dropping all constraints",
+          "tr": "Bütün kısıtları kaldırmak"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "A circle needs opposite orders.",
+        "tr": "Döngü için ters sıralar gerekir."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: 4 000 moved from Art to Audio",
+        "tr": "1. görev: Art'tan Audio'ya 4 000 aktarıldı"
+      },
+      "sql": "SELECT (SELECT monthly_limit FROM salary_budget WHERE department_id = 7) = 136000 AND (SELECT monthly_limit FROM salary_budget WHERE department_id = 1) = 79000"
+    },
+    {
+      "label": {
+        "en": "Task 2: the table launch_seats exists and cannot go below zero",
+        "tr": "2. görev: launch_seats tablosu var ve sıfırın altına inemiyor"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = to_regclass('public.launch_seats') AND contype = 'c')"
+    },
+    {
+      "label": {
+        "en": "Task 3: 3 seats booked, the 20 refused: 7 left",
+        "tr": "3. görev: 3 koltuk ayrıldı, 20'lik istek reddedildi: 7 kaldı"
+      },
+      "sql": "SELECT (SELECT seats_left FROM launch_seats WHERE pool_name = 'launch') = 7"
+    }
+  ]
+}

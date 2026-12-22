@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" role="img" aria-label="Ingrid QA satırını tutup Programming’i bekliyor; Omar Programming’i tutup QA’yi bekliyor">
+<rect width="780" height="300" rx="14" fill="#0f0f17"/>
+<rect x="90" y="30" width="170" height="42" rx="21" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="175" y="56" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#e4e4e7" text-anchor="middle">Ingrid</text>
+<rect x="520" y="30" width="170" height="42" rx="5" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="605" y="56" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#e4e4e7" text-anchor="middle">QA satırı</text>
+<rect x="90" y="180" width="170" height="42" rx="5" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="175" y="206" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#e4e4e7" text-anchor="middle">Programming satırı</text>
+<rect x="520" y="180" width="170" height="42" rx="21" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="605" y="206" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#e4e4e7" text-anchor="middle">Omar</text>
+<path d="M262 51 L516 51" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<path d="M507.9 47.1 L516 51 L507.9 54.9" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="390" y="43" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa" text-anchor="middle">kilidi tutuyor</text>
+<path d="M518 201 L264 201" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<path d="M272.1 204.9 L264 201 L272.1 197.1" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="390" y="193" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa" text-anchor="middle">kilidi tutuyor</text>
+<path d="M175 74 L175 176" fill="none" stroke="#a1a1aa" stroke-width="1.6" stroke-dasharray="6 5"/>
+<path d="M178.9 167.9 L175 176 L171.1 167.9" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="130" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa" text-anchor="middle">bekliyor</text>
+<path d="M605 178 L605 76" fill="none" stroke="#a1a1aa" stroke-width="1.6" stroke-dasharray="6 5"/>
+<path d="M601.1 84.1 L605 76 L608.9 84.1" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="650" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa" text-anchor="middle">bekliyor</text>
+<text x="20" y="266" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">İkisi de diğerinin tuttuğu kilidi bekliyor; ikisi de asla bitemez.</text>
+<text x="20" y="286" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">PostgreSQL döngüyü bulur ve bir transaction’ı iptal eder. Diğeri devam eder.</text>
+</svg>

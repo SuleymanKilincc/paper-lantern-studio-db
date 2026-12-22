@@ -25,6 +25,8 @@ const day22 = fileURLToPath(new URL('../../days/day22-transactions-and-acid/', i
 
 const day23 = fileURLToPath(new URL('../../days/day23-isolation-and-mvcc/', import.meta.url))
 
+const day24 = fileURLToPath(new URL('../../days/day24-locks-and-deadlock/', import.meta.url))
+
 const C = {
   bg: '#0f0f17',
   line: '#2a2a35',
@@ -789,8 +791,41 @@ function mvcc(t) {
   return s + '</svg>\n'
 }
 
+// Day 24: a deadlock is a circle of waiting.
+function deadlock(t) {
+  const box = (x, y, label, color, round) => `<rect x="${x}" y="${y}" width="170" height="42" rx="${round}" fill="${color}" fill-opacity="0.12" stroke="${color}"/>
+<text x="${x + 85}" y="${y + 26}" ${SANS} font-size="13" fill="${C.text}" text-anchor="middle">${esc(label)}</text>
+`
+  const arrow = (x1, y1, x2, y2, label, lx, ly, dashed) => {
+    const a = Math.atan2(y2 - y1, x2 - x1)
+    const h = d => [x2 - 9 * Math.cos(a + d), y2 - 9 * Math.sin(a + d)].map(n => n.toFixed(1)).join(' ')
+    return `<path d="M${x1} ${y1} L${x2} ${y2}" fill="none" stroke="${C.muted}" stroke-width="1.6"${dashed ? ' stroke-dasharray="6 5"' : ''}/>
+<path d="M${h(0.45)} L${x2} ${y2} L${h(-0.45)}" fill="none" stroke="${C.muted}" stroke-width="1.6"/>
+<text x="${lx}" y="${ly}" ${SANS} font-size="12" fill="${C.muted}" text-anchor="middle">${esc(label)}</text>
+`
+  }
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="300" rx="14" fill="${C.bg}"/>
+`
+  s += box(90, 30, 'Ingrid', C.col, 21) + box(520, 30, t.qa, C.row, 5) + box(90, 180, t.prog, C.row, 5) + box(520, 180, 'Omar', C.col, 21)
+  s += arrow(262, 51, 516, 51, t.holds, 390, 43, false)
+  s += arrow(518, 201, 264, 201, t.holds, 390, 193, false)
+  s += arrow(175, 74, 175, 176, t.waits, 130, 130, true)
+  s += arrow(605, 178, 605, 76, t.waits, 650, 130, true)
+  s += `<text x="20" y="266" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="286" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
+    deadlock: {
+      aria: 'Ingrid holds the QA row and waits for Programming; Omar holds Programming and waits for QA',
+      qa: 'QA row', prog: 'Programming row', holds: 'holds the lock', waits: 'waits for',
+      l1: 'Each waits for a lock the other holds, so neither can ever finish.',
+      l2: 'PostgreSQL finds the circle and cancels one transaction. The other goes on.',
+    },
     mvcc: {
       aria: 'One row with two versions; Omar reads the old committed version while Ingrid already sees the new one',
       h1: 'one row, two versions', old: 'committed', newer: 'not committed yet',
@@ -949,6 +984,12 @@ const text = {
     },
   },
   tr: {
+    deadlock: {
+      aria: 'Ingrid QA satırını tutup Programming’i bekliyor; Omar Programming’i tutup QA’yi bekliyor',
+      qa: 'QA satırı', prog: 'Programming satırı', holds: 'kilidi tutuyor', waits: 'bekliyor',
+      l1: 'İkisi de diğerinin tuttuğu kilidi bekliyor; ikisi de asla bitemez.',
+      l2: 'PostgreSQL döngüyü bulur ve bir transaction’ı iptal eder. Diğeri devam eder.',
+    },
     mvcc: {
       aria: 'Tek satırın iki sürümü; Ingrid yeni sürümü görürken Omar eski onaylanmış sürümü okur',
       h1: 'bir satır, iki sürüm', old: 'onaylanmış', newer: 'henüz onaylanmadı',
@@ -1136,5 +1177,7 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day22}transaction${suffix}.svg`, txFlow(t.txFlow))
   mkdirSync(day23, { recursive: true })
   writeFileSync(`${day23}mvcc${suffix}.svg`, mvcc(t.mvcc))
+  mkdirSync(day24, { recursive: true })
+  writeFileSync(`${day24}deadlock${suffix}.svg`, deadlock(t.deadlock))
 }
 console.log('✓ diagrams written to', day01)

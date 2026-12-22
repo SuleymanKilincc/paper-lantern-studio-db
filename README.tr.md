@@ -37,6 +37,7 @@ PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığı
 | 21 | [🔥 3. işe alım dalgası: window fonksiyonları](days/day21-window-functions/README.tr.md) | Yarına rapor: sekiz yeni kişi, OVER ve PARTITION BY, sıralama, biriken toplam, LAG |
 | 22 | [Transaction ve ACID](days/day22-transactions-and-acid/README.tr.md) | Departmanlar arası bütçe aktarımı: BEGIN, COMMIT, ROLLBACK, SAVEPOINT, ya hepsi ya hiçbiri |
 | 23 | [İzolasyon ve MVCC](days/day23-isolation-and-mvcc/README.tr.md) | İki muhasebeci, tek bütçe: satır sürümleri, yalıtım seviyeleri, write skew, yeniden deneme |
+| 24 | [Kayıp güncelleme, kilitler, deadlock](days/day24-locks-and-deadlock/README.tr.md) | 4. dalga: 200 kişi, tek limit; FOR UPDATE, deadlock, kilit sırası |
 
 Yeni günler yolda; plan için [yol haritasına](ROADMAP.md), karakterler için [kadroya](CAST.md) bak (İngilizce).
 
