@@ -36,6 +36,7 @@ PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığı
 | 20 | [CTE'ler ve özyinelemeli CTE](days/day20-cte-and-recursive-cte/README.tr.md) | "Emre'den aşağı hiyerarşi": WITH ile adlandırılmış sorgular; özyinelemeli CTE'ler yönetici ağacında aşağı ve yukarı yürür |
 | 21 | [🔥 3. işe alım dalgası: window fonksiyonları](days/day21-window-functions/README.tr.md) | Yarına rapor: sekiz yeni kişi, OVER ve PARTITION BY, sıralama, biriken toplam, LAG |
 | 22 | [Transaction ve ACID](days/day22-transactions-and-acid/README.tr.md) | Departmanlar arası bütçe aktarımı: BEGIN, COMMIT, ROLLBACK, SAVEPOINT, ya hepsi ya hiçbiri |
+| 23 | [İzolasyon ve MVCC](days/day23-isolation-and-mvcc/README.tr.md) | İki muhasebeci, tek bütçe: satır sürümleri, yalıtım seviyeleri, write skew, yeniden deneme |
 
 Yeni günler yolda; plan için [yol haritasına](ROADMAP.md), karakterler için [kadroya](CAST.md) bak (İngilizce).
 

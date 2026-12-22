@@ -1,0 +1,60 @@
+# 1 no dirty reads
+A: BEGIN;
+A: UPDATE departments SET budget = budget + 10000 WHERE department_name = 'Finance';
+B: SELECT budget FROM departments WHERE department_name = 'Finance';
+A: SELECT budget FROM departments WHERE department_name = 'Finance';
+A: ROLLBACK;
+B: SELECT budget FROM departments WHERE department_name = 'Finance';
+# 2 READ COMMITTED: the same question, two answers
+B: BEGIN;
+B: SELECT budget FROM departments WHERE department_name = 'Production';
+B: SELECT count(*) FROM departments WHERE budget >= 90000;
+A: UPDATE departments SET budget = 95000 WHERE department_name = 'Production';
+B: SELECT budget FROM departments WHERE department_name = 'Production';
+B: SELECT count(*) FROM departments WHERE budget >= 90000;
+B: COMMIT;
+A: UPDATE departments SET budget = 70000 WHERE department_name = 'Production';
+# 3 REPEATABLE READ: one snapshot
+B: BEGIN ISOLATION LEVEL REPEATABLE READ;
+B: SELECT budget FROM departments WHERE department_name = 'Production';
+B: SELECT count(*) FROM departments WHERE budget >= 90000;
+A: UPDATE departments SET budget = 95000 WHERE department_name = 'Production';
+B: SELECT budget FROM departments WHERE department_name = 'Production';
+B: SELECT count(*) FROM departments WHERE budget >= 90000;
+B: COMMIT;
+B: SELECT budget FROM departments WHERE department_name = 'Production';
+B: SELECT count(*) FROM departments WHERE budget >= 90000;
+A: UPDATE departments SET budget = 70000 WHERE department_name = 'Production';
+# 4 REPEATABLE READ: writing a row someone else changed
+B: BEGIN ISOLATION LEVEL REPEATABLE READ;
+B: SELECT budget FROM departments WHERE department_name = 'Finance';
+A: UPDATE departments SET budget = budget + 5000 WHERE department_name = 'Finance';
+B: UPDATE departments SET budget = budget + 1000 WHERE department_name = 'Finance';
+B: ROLLBACK;
+B: UPDATE departments SET budget = budget + 1000 WHERE department_name = 'Finance';
+A: SELECT budget FROM departments WHERE department_name = 'Finance';
+A: UPDATE departments SET budget = 60000 WHERE department_name = 'Finance';
+# 5 write skew at REPEATABLE READ
+A: BEGIN ISOLATION LEVEL REPEATABLE READ;
+B: BEGIN ISOLATION LEVEL REPEATABLE READ;
+A: SELECT sum(budget) FROM departments;
+B: SELECT sum(budget) FROM departments;
+A: UPDATE departments SET budget = budget + 20000 WHERE department_name = 'Marketing';
+B: UPDATE departments SET budget = budget + 20000 WHERE department_name = 'QA';
+A: COMMIT;
+B: COMMIT;
+A: SELECT sum(budget) FROM departments;
+A: UPDATE departments SET budget = budget - 20000 WHERE department_name IN ('Marketing', 'QA');
+# 6 write skew at SERIALIZABLE
+A: BEGIN ISOLATION LEVEL SERIALIZABLE;
+B: BEGIN ISOLATION LEVEL SERIALIZABLE;
+A: SELECT sum(budget) FROM departments;
+B: SELECT sum(budget) FROM departments;
+A: UPDATE departments SET budget = budget + 20000 WHERE department_name = 'Marketing';
+B: UPDATE departments SET budget = budget + 20000 WHERE department_name = 'QA';
+A: COMMIT;
+B: COMMIT;
+B: BEGIN ISOLATION LEVEL SERIALIZABLE;
+B: SELECT sum(budget) FROM departments;
+B: ROLLBACK;
+A: UPDATE departments SET budget = budget - 20000 WHERE department_name = 'Marketing';

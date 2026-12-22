@@ -36,6 +36,7 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 | 20 | [CTEs and recursive CTEs](days/day20-cte-and-recursive-cte/README.md) | "The hierarchy from Emre down": named queries with WITH; recursive CTEs walk the manager tree up and down |
 | 21 | [🔥 Hiring wave 3: window functions](days/day21-window-functions/README.md) | A report by tomorrow: eight newcomers, OVER and PARTITION BY, ranking, running totals, LAG |
 | 22 | [Transactions and ACID](days/day22-transactions-and-acid/README.md) | Moving budget between departments: BEGIN, COMMIT, ROLLBACK, SAVEPOINT, all or nothing |
+| 23 | [Isolation and MVCC](days/day23-isolation-and-mvcc/README.md) | Two accountants, one budget: row versions, isolation levels, write skew, retry |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 

@@ -23,6 +23,8 @@ const day21 = fileURLToPath(new URL('../../days/day21-window-functions/', import
 
 const day22 = fileURLToPath(new URL('../../days/day22-transactions-and-acid/', import.meta.url))
 
+const day23 = fileURLToPath(new URL('../../days/day23-isolation-and-mvcc/', import.meta.url))
+
 const C = {
   bg: '#0f0f17',
   line: '#2a2a35',
@@ -765,8 +767,37 @@ function txFlow(t) {
   return s + '</svg>\n'
 }
 
+// Day 23: an UPDATE adds a new version of the row; each reader sees the version its snapshot allows.
+function mvcc(t) {
+  const version = (y, xmin, budget, color, label) => `<rect x="250" y="${y}" width="280" height="40" rx="5" fill="${color}" fill-opacity="0.12" stroke="${color}"/>
+<text x="264" y="${y + 25}" ${MONO} font-size="12.5" fill="${C.text}">xmin ${xmin} · Finance · ${budget}</text>
+<text x="544" y="${y + 25}" ${SANS} font-size="12" fill="${C.muted}">${esc(label)}</text>
+`
+  const who = (y, name, color) => `<rect x="20" y="${y}" width="150" height="40" rx="20" fill="${color}" fill-opacity="0.12" stroke="${color}"/>
+<text x="95" y="${y + 25}" ${SANS} font-size="12.5" fill="${C.text}" text-anchor="middle">${esc(name)}</text>
+<path d="M170 ${y + 20} L246 ${y + 20} M238 ${y + 15} L246 ${y + 20} L238 ${y + 25}" fill="none" stroke="${color}" stroke-width="1.6"/>
+`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 230" width="780" height="230" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="230" rx="14" fill="${C.bg}"/>
+<text x="250" y="34" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">${esc(t.h1)}</text>
+`
+  s += version(52, 700, '60000', C.row, t.old) + version(112, 712, '70000', C.col, t.newer)
+  s += who(52, t.omar, C.row) + who(112, t.ingrid, C.col)
+  s += `<text x="20" y="190" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="212" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
+    mvcc: {
+      aria: 'One row with two versions; Omar reads the old committed version while Ingrid already sees the new one',
+      h1: 'one row, two versions', old: 'committed', newer: 'not committed yet',
+      omar: 'Omar reads', ingrid: 'Ingrid reads',
+      l1: 'Nobody waits: the writer makes a new version, the reader keeps reading the old one.',
+      l2: 'After COMMIT, new snapshots see the new version. VACUUM later removes versions nobody needs.',
+    },
     txFlow: {
       aria: 'BEGIN, two updates, then either COMMIT keeps both or ROLLBACK keeps neither',
       both: 'both', none: 'neither',
@@ -918,6 +949,13 @@ const text = {
     },
   },
   tr: {
+    mvcc: {
+      aria: 'Tek satırın iki sürümü; Ingrid yeni sürümü görürken Omar eski onaylanmış sürümü okur',
+      h1: 'bir satır, iki sürüm', old: 'onaylanmış', newer: 'henüz onaylanmadı',
+      omar: 'Omar okuyor', ingrid: 'Ingrid okuyor',
+      l1: 'Kimse beklemez: yazan yeni bir sürüm üretir, okuyan eskisini okumaya devam eder.',
+      l2: 'COMMIT\'ten sonra yeni anlık görüntüler yeni sürümü görür. Kimsenin işine yaramayanları VACUUM siler.',
+    },
     txFlow: {
       aria: 'BEGIN, iki güncelleme, sonra ya COMMIT ikisini de tutar ya da ROLLBACK hiçbirini tutmaz',
       both: 'ikisi', none: 'hiçbiri',
@@ -1096,5 +1134,7 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day21}window-vs-group${suffix}.svg`, windowVsGroup(t.windowVsGroup))
   mkdirSync(day22, { recursive: true })
   writeFileSync(`${day22}transaction${suffix}.svg`, txFlow(t.txFlow))
+  mkdirSync(day23, { recursive: true })
+  writeFileSync(`${day23}mvcc${suffix}.svg`, mvcc(t.mvcc))
 }
 console.log('✓ diagrams written to', day01)

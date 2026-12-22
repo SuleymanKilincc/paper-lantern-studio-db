@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 230" width="780" height="230" role="img" aria-label="One row with two versions; Omar reads the old committed version while Ingrid already sees the new one">
+<rect width="780" height="230" rx="14" fill="#0f0f17"/>
+<text x="250" y="34" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa">one row, two versions</text>
+<rect x="250" y="52" width="280" height="40" rx="5" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="264" y="77" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7">xmin 700 · Finance · 60000</text>
+<text x="544" y="77" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa">committed</text>
+<rect x="250" y="112" width="280" height="40" rx="5" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="264" y="137" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7">xmin 712 · Finance · 70000</text>
+<text x="544" y="137" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa">not committed yet</text>
+<rect x="20" y="52" width="150" height="40" rx="20" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="95" y="77" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7" text-anchor="middle">Omar reads</text>
+<path d="M170 72 L246 72 M238 67 L246 72 L238 77" fill="none" stroke="#fcd34d" stroke-width="1.6"/>
+<rect x="20" y="112" width="150" height="40" rx="20" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="95" y="137" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7" text-anchor="middle">Ingrid reads</text>
+<path d="M170 132 L246 132 M238 127 L246 132 L238 137" fill="none" stroke="#67e8f9" stroke-width="1.6"/>
+<text x="20" y="190" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">Nobody waits: the writer makes a new version, the reader keeps reading the old one.</text>
+<text x="20" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">After COMMIT, new snapshots see the new version. VACUUM later removes versions nobody needs.</text>
+</svg>

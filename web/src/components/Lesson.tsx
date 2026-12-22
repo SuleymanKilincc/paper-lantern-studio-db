@@ -87,11 +87,11 @@ export function Lesson({ markdown, page }: { markdown: string; page: Page }) {
             const url = page.images[src] ?? src
             return <img src={url} alt={alt} loading="lazy" className="lesson-figure" />
           },
-          div({ children, ...props }) {
+          div({ children, node, ...props }) {
             // <div data-widget="name"> wraps plain Markdown for GitHub; here it becomes the widget.
             const name = (props as Record<string, unknown>)['data-widget']
             const Widget = typeof name === 'string' ? widgets[name] : undefined
-            if (Widget) return <Widget page={page} />
+            if (Widget) return <Widget page={page} node={node} />
             return <div>{children}</div>
           },
           blockquote({ children }) {
