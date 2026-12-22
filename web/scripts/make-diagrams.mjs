@@ -27,6 +27,8 @@ const day23 = fileURLToPath(new URL('../../days/day23-isolation-and-mvcc/', impo
 
 const day24 = fileURLToPath(new URL('../../days/day24-locks-and-deadlock/', import.meta.url))
 
+const day25 = fileURLToPath(new URL('../../days/day25-indexes/', import.meta.url))
+
 const C = {
   bg: '#0f0f17',
   line: '#2a2a35',
@@ -818,8 +820,34 @@ function deadlock(t) {
   return s + '</svg>\n'
 }
 
+// Day 25: a B-tree narrows the search at every level instead of reading every row.
+function btree(t) {
+  const node = (x, y, w, label, hit) => `<rect x="${x}" y="${y}" width="${w}" height="32" rx="5" fill="${hit ? C.col : C.cell}" fill-opacity="0.14" stroke="${hit ? C.col : C.cell}"/>
+<text x="${x + w / 2}" y="${y + 21}" ${MONO} font-size="12" fill="${C.text}" text-anchor="middle">${label}</text>
+`
+  const line = (x1, y1, x2, y2, hit) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${hit ? C.col : C.muted}" stroke-width="${hit ? 2.4 : 1}" fill="none"/>
+`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" width="780" height="260" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="260" rx="14" fill="${C.bg}"/>
+`
+  s += line(390, 52, 150, 90, true) + line(390, 52, 390, 90, false) + line(390, 52, 630, 90, false)
+  s += line(150, 122, 80, 160, false) + line(150, 122, 220, 160, true) + line(390, 122, 390, 160, false) + line(630, 122, 630, 160, false)
+  s += node(320, 20, 140, '7000 · 14000', true)
+  s += node(80, 90, 140, '2300 · 4600', true) + node(320, 90, 140, '9300 · 11600', false) + node(560, 90, 140, '16300 · 18600', false)
+  s += node(20, 160, 120, '1 … 2299', false) + node(160, 160, 120, '2300 … 4599', true) + node(330, 160, 120, '7000 …', false) + node(570, 160, 120, '14000 …', false)
+  s += `<text x="20" y="220" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="242" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
+    btree: {
+      aria: 'A tree of sorted values; finding player 4242 follows one branch at each level',
+      l1: 'Looking for player 4242: at each level, one branch. Three or four pages instead of the whole table.',
+      l2: 'The leaves are sorted and linked, so a range (all players 4000–5000) is read in one walk.',
+    },
     deadlock: {
       aria: 'Ingrid holds the QA row and waits for Programming; Omar holds Programming and waits for QA',
       qa: 'QA row', prog: 'Programming row', holds: 'holds the lock', waits: 'waits for',
@@ -984,6 +1012,11 @@ const text = {
     },
   },
   tr: {
+    btree: {
+      aria: 'Sıralı değerlerden bir ağaç; 4242 numaralı oyuncuyu ararken her katta tek dal izlenir',
+      l1: '4242 numaralı oyuncu aranıyor: her katta tek dal. Bütün tablo yerine üç dört sayfa.',
+      l2: 'Yapraklar sıralı ve birbirine bağlı; bir aralık (4000–5000 arası oyuncular) tek yürüyüşle okunur.',
+    },
     deadlock: {
       aria: 'Ingrid QA satırını tutup Programming’i bekliyor; Omar Programming’i tutup QA’yi bekliyor',
       qa: 'QA satırı', prog: 'Programming satırı', holds: 'kilidi tutuyor', waits: 'bekliyor',
@@ -1179,5 +1212,7 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day23}mvcc${suffix}.svg`, mvcc(t.mvcc))
   mkdirSync(day24, { recursive: true })
   writeFileSync(`${day24}deadlock${suffix}.svg`, deadlock(t.deadlock))
+  mkdirSync(day25, { recursive: true })
+  writeFileSync(`${day25}b-tree${suffix}.svg`, btree(t.btree))
 }
 console.log('✓ diagrams written to', day01)

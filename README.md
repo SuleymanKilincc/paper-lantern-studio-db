@@ -38,6 +38,7 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 | 22 | [Transactions and ACID](days/day22-transactions-and-acid/README.md) | Moving budget between departments: BEGIN, COMMIT, ROLLBACK, SAVEPOINT, all or nothing |
 | 23 | [Isolation and MVCC](days/day23-isolation-and-mvcc/README.md) | Two accountants, one budget: row versions, isolation levels, write skew, retry |
 | 24 | [Lost updates, locks, deadlock](days/day24-locks-and-deadlock/README.md) | Hiring wave 4: 200 hires, one limit; FOR UPDATE, deadlock detected, lock order |
+| 25 | [Indexes](days/day25-indexes/README.md) | The game is live: 100 000 play sessions; B-tree, composite, covering, partial indexes and their cost |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 

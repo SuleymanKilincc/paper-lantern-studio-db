@@ -61,7 +61,7 @@ Status: ✅ written · ⏳ planned.
 | 22 | Transactions and ACID (one user): BEGIN / COMMIT / ROLLBACK, autocommit, aborted transactions, SAVEPOINT, CHECK and consistency, durability and WAL | Moving budget from one project to another | ✅ |
 | 23 | Isolation and MVCC (two users): why dirty reads cannot happen, non-repeatable and phantom reads, READ COMMITTED vs REPEATABLE READ vs SERIALIZABLE, retrying on "could not serialize" | Two accountants look at the same budget | ✅ |
 | 24 | Lost updates, locks and deadlock: read → compute → write, atomic UPDATE, SELECT … FOR UPDATE, "deadlock detected", always lock in the same order | Hiring wave 4 — 200 hires before launch while Ingrid and Omar change the salary budget at the same moment | ✅ |
-| 25 | Indexes: B-tree, composite, covering, partial; the cost of an index | The game launches: millions of play sessions | ⏳ |
+| 25 | Indexes: B-tree, composite, covering, partial; the cost of an index | The game launches: millions of play sessions | ✅ |
 | 26 | EXPLAIN ANALYZE, large generated data (generate_series + setseed), denormalisation trade-offs · ☁️ scaling: bigger server (vertical) vs more servers (horizontal), read replicas | "Why is the dashboard so slow?" | ⏳ |
 | 27 | Views, roles and GRANT; SQL injection and parameterised queries · ☁️ who can reach the server: network rules, SSL, secrets | A staff list without salaries for everyone else | ⏳ |
 | 28 | Functions, procedures (PL/pgSQL), triggers, audit table | "Who changed this salary?" | ⏳ |

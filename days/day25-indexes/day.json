@@ -1,0 +1,185 @@
+{
+  "day": 25,
+  "week": 4,
+  "title": {
+    "en": "Indexes",
+    "tr": "İndeksler"
+  },
+  "summary": {
+    "en": "The game is live with 100 000 play sessions: B-tree, composite, covering and partial indexes, and what each one costs.",
+    "tr": "Oyun yayında ve 100 000 oturum var: B-tree, bileşik, kapsayan ve kısmi indeksler ve her birinin bedeli."
+  },
+  "concepts": {
+    "en": [
+      "sequential scan",
+      "B-tree index",
+      "composite index",
+      "covering index (INCLUDE)",
+      "partial index",
+      "unique index",
+      "VACUUM",
+      "cost of an index"
+    ],
+    "tr": [
+      "sequential scan",
+      "B-tree indeksi",
+      "bileşik indeks",
+      "kapsayan indeks (INCLUDE)",
+      "kısmi indeks",
+      "benzersiz indeks",
+      "VACUUM",
+      "indeksin bedeli"
+    ]
+  },
+  "sql": [
+    "01_play_sessions.sql",
+    "02_without_index.sql",
+    "03_btree.sql",
+    "04_composite.sql",
+    "05_vacuum.sql",
+    "06_covering.sql",
+    "07_partial.sql",
+    "08_cost.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "Why can a B-tree find one player without reading every row?",
+        "tr": "B-tree her satırı okumadan tek bir oyuncuyu nasıl bulur?"
+      },
+      "options": [
+        {
+          "en": "It keeps the whole table in memory",
+          "tr": "Bütün tabloyu bellekte tutar"
+        },
+        {
+          "en": "It keeps values sorted in a tree and discards most of them at each level",
+          "tr": "Değerleri ağaçta sıralı tutar ve her katta çoğunu eler"
+        },
+        {
+          "en": "It reads the rows in parallel",
+          "tr": "Satırları paralel okur"
+        },
+        {
+          "en": "It deletes unused rows",
+          "tr": "Kullanılmayan satırları siler"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Sorting is what makes skipping possible.",
+        "tr": "Atlamayı mümkün kılan sıralı olmasıdır."
+      }
+    },
+    {
+      "question": {
+        "en": "There is an index on (game_id, started_at). Which search is it built for?",
+        "tr": "(game_id, started_at) indeksi var. Hangi arama için kurulmuştur?"
+      },
+      "options": [
+        {
+          "en": "A search on started_at alone",
+          "tr": "Yalnızca started_at araması"
+        },
+        {
+          "en": "A search on minutes",
+          "tr": "minutes araması"
+        },
+        {
+          "en": "Every search on the table",
+          "tr": "Tablodaki her arama"
+        },
+        {
+          "en": "A search that fixes game_id, with or without a time range",
+          "tr": "Zaman aralığı olsun olmasın, game_id'yi sabitleyen arama"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "The index is sorted by the first column first.",
+        "tr": "İndeks önce ilk sütuna göre sıralıdır."
+      }
+    },
+    {
+      "question": {
+        "en": "Why does the database sometimes ignore an index?",
+        "tr": "Veritabanı neden bazen indeksi görmezden gelir?"
+      },
+      "options": [
+        {
+          "en": "A large part of the table matches, so reading it all is cheaper",
+          "tr": "Tablonun büyük kısmı eşleşiyor; hepsini okumak daha ucuz"
+        },
+        {
+          "en": "Indexes work only once",
+          "tr": "İndeksler yalnızca bir kez çalışır"
+        },
+        {
+          "en": "The index is older than the query",
+          "tr": "İndeks sorgudan eski"
+        },
+        {
+          "en": "It never does",
+          "tr": "Hiç görmezden gelmez"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The planner compares the costs.",
+        "tr": "Planlayıcı maliyetleri karşılaştırır."
+      }
+    },
+    {
+      "question": {
+        "en": "What does every extra index cost?",
+        "tr": "Her fazladan indeksin bedeli nedir?"
+      },
+      "options": [
+        {
+          "en": "Slower reads of the whole table",
+          "tr": "Bütün tablonun daha yavaş okunması"
+        },
+        {
+          "en": "Nothing",
+          "tr": "Hiçbir şey"
+        },
+        {
+          "en": "Disk space and extra work on writes",
+          "tr": "Disk alanı ve yazmalarda fazladan iş"
+        },
+        {
+          "en": "Loss of constraints",
+          "tr": "Kısıtların kaybolması"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Index what you search by, and drop what is unused.",
+        "tr": "Aradığını indeksle, kullanılmayanı sil."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: a unique index on (player_id, started_at)",
+        "tr": "1. görev: (player_id, started_at) üzerinde benzersiz indeks"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'play_sessions' AND indexdef ILIKE '%UNIQUE%(player_id, started_at)%')"
+    },
+    {
+      "label": {
+        "en": "Task 2: a partial index on started_at for mobile sessions",
+        "tr": "2. görev: mobil oturumlar için started_at üzerinde kısmi indeks"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'play_sessions' AND indexdef ILIKE '%(started_at)%WHERE%mobile%')"
+    },
+    {
+      "label": {
+        "en": "Task 3: an index on employees (department_id)",
+        "tr": "3. görev: employees (department_id) üzerinde indeks"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'employees' AND indexdef ILIKE '%(department_id)%')"
+    }
+  ]
+}
