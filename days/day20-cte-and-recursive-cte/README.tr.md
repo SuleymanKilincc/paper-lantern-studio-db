@@ -134,6 +134,7 @@ ORDER BY steps_up;
 - Başlangıç artık **tek bir kişi**: Tomas Novak. Özyinelemeli üye, `employees` tablosunu `m` (yönetici) takma adıyla o ana kadar bulunan satırlara `m.employee_id = c.manager_id` koşuluyla bağlar.
 - Tomas → Priya → Emre diye yukarı çıkar ve durur: Emre'nin `manager_id` değeri `NULL`'dır ve hiçbir çalışanla eşleşmez.
 - `steps_up` değerleri 0, 1 ve 2 olan üç satır. Aynı özyinelemeli desen iki yönde de çalışır; yalnızca birleştirme ve başlangıç satırı değişir.
+- Yürüyüş, bir `NULL`'a ulaştığı için biter. İki kişi birbirinin yöneticisi olsaydı (17. Günün `CHECK`'i bunu önleyemez), ikisinden birinden yukarı yürümek hiç durmazdı. Gerçek hiyerarşiler böyle döngülere karşı bir önlem ister.
 
 ### 4. Adım — hiyerarşiyi tablo gibi kullanmak
 
@@ -233,9 +234,9 @@ Başlangıç (anchor) satırları ve CTE'ye geri başvurarak sonraki kademeyi ü
 </details>
 
 <details>
-<summary>3. Org chart sorgusu neden başlangıç üyesi ile özyinelemeli üye arasında <code>UNION ALL</code> ister?</summary>
+<summary>3. Org chart sorgusu neden <code>UNION</code> değil de <code>UNION ALL</code> kullanıyor?</summary>
 
-PostgreSQL iki parçayı bağlamak için <code>UNION ALL</code> ister. Her adım çalışma sonucuna yeni satırlar ekler; bu tekrarlanan adıma izin veren sözdizimi <code>UNION ALL</code>'dır.
+Her tur yeni insanlar bulur, yani silinecek tekrar yoktur. <code>UNION ALL</code> satırları olduğu gibi ekler; özyinelemeli CTE'de <code>UNION</code> da kullanılabilir, ama olmayan tekrarları aramak için boşuna iş yapar.
 </details>
 
 <details>
@@ -256,7 +257,7 @@ Emre'ye bağlı birine bağlı olan altı kişi: Deniz, Sofia, Lucas, Chloe, Tom
 
 1. `org_levels` adında bir tablo oluştur; sütunları `full_name`, `manager` ve `level` olsun.
 2. İçinde **her çalışan tam olarak bir kez** bulunsun.
-3. Yöneticinin id'sini değil **adını** yaz. En tepedeki kişi için `manager` `NULL` olur. Emre seviye 0, doğrudan çalışanları seviye 1, herkes seviye 2'dir.
+3. Yöneticinin id'sini değil **adını** yaz. En tepedeki kişi için `manager` `NULL` olur. Emre seviye 0, doğrudan çalışanları seviye 1, geri kalan herkes seviye 2'dir.
 
 <details>
 <summary>İpuçları</summary>

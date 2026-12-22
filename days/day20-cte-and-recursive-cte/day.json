@@ -98,8 +98,8 @@
     },
     {
       "question": {
-        "en": "Why does the org chart query need UNION ALL between the anchor and the recursive member?",
-        "tr": "Org chart sorgusu neden başlangıç üyesi ile özyinelemeli üye arasında UNION ALL ister?"
+        "en": "Why does the org chart query use UNION ALL and not UNION?",
+        "tr": "Org chart sorgusu neden UNION değil de UNION ALL kullanıyor?"
       },
       "options": [
         {
@@ -107,22 +107,22 @@
           "tr": "UNION ALL sorguyu hızlandırır"
         },
         {
-          "en": "PostgreSQL requires UNION ALL to connect the two parts; each step adds rows to the working result",
-          "tr": "PostgreSQL iki parçayı bağlamak için UNION ALL ister; her adım çalışma sonucuna yeni satırlar ekler"
+          "en": "Every round finds new people, so there are no duplicates to remove",
+          "tr": "Her tur yeni insanlar bulur, yani silinecek tekrar yoktur"
         },
         {
           "en": "UNION ALL removes duplicate names",
           "tr": "UNION ALL kopya adları siler"
         },
         {
-          "en": "It is optional and can be left out",
-          "tr": "İsteğe bağlıdır, yazmasan da olur"
+          "en": "Without ALL the anchor member would not run",
+          "tr": "ALL olmadan başlangıç üyesi çalışmaz"
         }
       ],
       "answer": 1,
       "explanation": {
-        "en": "The recursive member reads the rows found so far and adds the next level. UNION ALL is the syntax that allows that repeated step.",
-        "tr": "Özyinelemeli üye o ana kadar bulunan satırları okur ve sonraki seviyeyi ekler. Bu tekrarlanan adıma izin veren sözdizimi UNION ALL'dır."
+        "en": "UNION is also allowed in a recursive CTE, but it would look for repeated rows that do not exist.",
+        "tr": "Özyinelemeli CTE'de UNION da kullanılabilir, ama olmayan tekrarları aramak için boşuna iş yapar."
       }
     },
     {
