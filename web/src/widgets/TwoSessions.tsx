@@ -46,7 +46,7 @@ export function TwoSessions({ node }: ExtraProps) {
 
   return (
     <div className="my-6 rounded-xl border border-stone-800 bg-stone-900/60 p-3 sm:p-4">
-      <div className="grid grid-cols-2 gap-2 text-xs font-semibold uppercase tracking-wide">
+      <div className="grid grid-cols-2 gap-2 text-xs font-semibold tracking-wide">
         <div className="text-lantern-300">{cell(head, 0)}</div>
         <div className="text-sky-300">{cell(head, 1)}</div>
       </div>

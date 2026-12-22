@@ -4,7 +4,7 @@ Instructions for any AI assistant (or human) who writes the next day of this pro
 
 ## What this project is
 
-A **30-day PostgreSQL course** (Day 0 to Day 30, 31 lessons) told as the story of a small game studio, **Paper Lantern Studio**, plus a website that runs the lessons against a real PostgreSQL **in the browser** (PGlite). Live at https://database.suleymankilinc.com (Netlify builds `main` automatically).
+A **30-day PostgreSQL course** (Day 0 to Day 30, 31 lessons) told as the story of a small game studio, **Paper Lantern Studio**, plus a website that runs the lessons against a real PostgreSQL **in the browser** (PGlite). Live at https://database.suleymankilinc.com (served by Cloudflare).
 
 - **Theory and reasoning first, code only as needed.** Every day: story → idea → SQL → result → "why?" questions → optional challenge.
 - **Problem first, concept second.** A character has a real problem; the lesson exists to solve it.
@@ -27,7 +27,7 @@ web/                    the website: Vite 5, React 18, TypeScript, Tailwind 4, @
 web/src/widgets/        interactive pieces, registered in web/src/widgets/index.tsx
 web/src/characters.tsx  avatars for the cast (keep in sync with CAST.md)
 web/scripts/            check-content.mjs (build-time lesson checks), make-diagrams.mjs (SVGs), prerender.ts (SEO)
-netlify.toml            build settings and an `ignore` rule that skips deploys when only unrelated files change
+netlify.toml            left from the earlier host
 ```
 
 ### Anatomy of a day
@@ -92,7 +92,7 @@ Long jobs (image downloads, big builds) belong in the background.
 - Fixed section order: title and one-line promise → "Remember Days …" → 📖 the story → the idea (diagram or widget) → 🛠️ steps → 🚫 errors on purpose → 🔍 "Something is missing — on purpose" (teases the next day) → 💭 quiz → 🧩 challenge → 💻 "Run it on your computer" → vocabulary → next day. Copy the structure of the latest written day.
 - Dialogue is written `> **Name:** text`; the website turns it into speech bubbles. Only people in [CAST.md](CAST.md) speak; everyone else is data.
 - Use `{{sql:file.sql}}` placeholders and run `tools/inject_sql.py`; never edit an injected block by hand (`check-content.mjs` fails the build if a block differs from its file).
-- Interactive widgets are `<div data-widget="name">` with a **blank line after the opening tag and before `</div>`** and a Markdown fallback inside, so GitHub shows something sensible. Registered names: `dikw`, `excel-vs-db`, `sectors`, `timeline`, `course-map`, `quiz`, `checks`, `cardinality`, `junction`, `on-delete`, `fd-closure`. A new widget is a component in `web/src/widgets/` plus an entry in `index.tsx`.
+- Interactive widgets are `<div data-widget="name">` with a **blank line after the opening tag and before `</div>`** and a Markdown fallback inside, so GitHub shows something sensible. Registered names: `dikw`, `excel-vs-db`, `sectors`, `timeline`, `course-map`, `quiz`, `checks`, `cardinality`, `junction`, `on-delete`, `fd-closure`, `two-sessions` (plays a Markdown table of two sessions step by step). A new widget is a component in `web/src/widgets/` plus an entry in `index.tsx`.
 - The quiz appears twice on purpose: as `<details>` in the README (for GitHub) and in `day.json` (for the website). Keep them identical.
 - Industry remarks are "general practice", not claims about a named company.
 - Cloud topics appear only as short ☁️ boxes on Days 26, 27, 29, 30 and a bonus day, always in relation to databases (see ROADMAP.md, "The cloud thread").
@@ -103,9 +103,9 @@ Long jobs (image downloads, big builds) belong in the background.
 
 ## Characters
 
-Founders **Emre** (Türkiye, calm), **Marek** (Poland, hasty), **Hana** (South Korea, asks to *see* things). Recurring voices: **Priya** (QA, sceptical), **Ingrid** (accountant, meticulous), **Zeynep** (data analyst), **Burak** (backend engineer); **Zeynep and Burak have not spoken yet** and need an `employees` row when they first appear. A one-off: Omar (second accountant, Days 23–24). Names in the data never speak. Later hires are mostly international with a few Turks. Details in [CAST.md](CAST.md).
+Founders **Emre** (Türkiye, calm), **Marek** (Poland, hasty), **Hana** (South Korea, asks to *see* things). Recurring voices: **Priya** (QA, sceptical), **Ingrid** (accountant, meticulous), **Zeynep** (data analyst), **Burak** (backend engineer); Zeynep and Burak joined on Day 21 (Burak first speaks on Day 25). A one-off: Omar (second accountant, Days 23–24). Names in the data never speak. Later hires are mostly international with a few Turks. Details in [CAST.md](CAST.md).
 
-## The data the course has built so far (state after Day 20)
+## The data the course has built so far (state after Day 25)
 
 Each day builds on the previous days' tables. Change a table only through a day's steps.
 
@@ -124,6 +124,10 @@ Each day builds on the previous days' tables. Change a table only through a day'
 
 Days 18–20 are read-only query lessons: their steps add no tables or rows, so the state above is still the state after Day 20. They only leave optional challenge tables: `dept_report` (18), `no_project` (19) and `org_levels` (20).
 
+Days 21–25 add: eight hires including Omar, Zeynep and Burak (21), budget transfers (22), 200 hires and `salary_budget` (24), `play_sessions` with indexes (25). Details in STATUS.md.
+
+The browser engine (PGlite) is a newer PostgreSQL than the Docker one (16), so query plans can differ.
+
 Optional challenge tables that a learner may have created: `pay_review` (15), `kites_team` (16), `org_chart` (17), `dept_report` (18), `no_project` (19), `org_levels` (20), and others from earlier days.
 
 ## Website facts that matter when writing a day
@@ -136,10 +140,10 @@ Optional challenge tables that a learner may have created: `pay_review` (15), `k
 
 ## Deploy and Git
 
-- Branch: `main`. Netlify deploys every push that changes lesson or site files; the `ignore` rule in `netlify.toml` skips pushes that only touch other files.
+- Branch: `main`. The live site is served by **Cloudflare** (`web/wrangler.jsonc`); a push to `main` leads to a deployment. `netlify.toml` is left from the earlier host.
 - **Never push or deploy without the owner's explicit approval, every time.** Commit at milestones (after each day) without asking.
-- Netlify's free plan has a monthly credit budget shared with the owner's other sites, and each production deploy costs credits. **Push several days in one go**, not one push per day.
-- DNS and Netlify settings are the owner's. Describe the steps; do not assume access.
+- **Push several days in one go**, not one push per day.
+- DNS and hosting settings are the owner's. Describe the steps; do not assume access.
 - Commit messages end with the attribution line your tool requires.
 
 ## Pitfalls we already hit
@@ -153,4 +157,4 @@ Optional challenge tables that a learner may have created: `pay_review` (15), `k
 
 ## What is next
 
-Days 0–20 are written and committed; **Day 21 (window functions + hiring wave 3)** is next. See ROADMAP.md: rows still marked ⏳ are the days to write, in order, and STATUS.md for the current snapshot. Planned extras for the site: an optional taster query at the end of Day 0, a studio status card, a progress bar of 30 lanterns, badges, the cloud boxes on Days 26–30 and a bonus day "Databases in the cloud".
+Days 0–25 are written and committed; **Day 26 (`EXPLAIN ANALYZE` and large data)** is next. See ROADMAP.md: rows still marked ⏳ are the days to write, in order, and STATUS.md for the current snapshot. Planned extras for the site: an optional taster query at the end of Day 0, a studio status card, a progress bar of 30 lanterns, badges, the cloud boxes on Days 26–30 and a bonus day "Databases in the cloud".
