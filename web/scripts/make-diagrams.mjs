@@ -19,6 +19,8 @@ const day18 = fileURLToPath(new URL('../../days/day18-group-by-and-having/', imp
 const day19 = fileURLToPath(new URL('../../days/day19-subqueries-and-set-operations/', import.meta.url))
 const day20 = fileURLToPath(new URL('../../days/day20-cte-and-recursive-cte/', import.meta.url))
 
+const day21 = fileURLToPath(new URL('../../days/day21-window-functions/', import.meta.url))
+
 const C = {
   bg: '#0f0f17',
   line: '#2a2a35',
@@ -713,8 +715,37 @@ function orgTree(t) {
   return s
 }
 
+// Day 21: GROUP BY folds rows together; OVER keeps every row and adds the group's answer beside it.
+function windowVsGroup(t) {
+  const rows = [['Art', 'Elena', 3300], ['Art', 'Sofia', 3300], ['Art', 'Deniz', 2900], ['Audio', 'Kofi', 3100], ['Audio', 'Lucas', 3100]]
+  const color = d => (d === 'Art' ? C.row : C.col)
+  const row = (x, y, w, parts, c) => `<rect x="${x}" y="${y}" width="${w}" height="24" rx="3" fill="${c}" fill-opacity="0.12" stroke="${c}"/>
+` + parts.map(([dx, v]) => `<text x="${x + dx}" y="${y + 17}" ${MONO} font-size="12" fill="${C.text}">${v}</text>
+`).join('')
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" width="780" height="320" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="320" rx="14" fill="${C.bg}"/>
+<text x="20" y="30" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">${esc(t.h1)}</text>
+<text x="270" y="30" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">GROUP BY</text>
+<text x="490" y="30" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">OVER (PARTITION BY …)</text>
+`
+  rows.forEach(([d, n, v], i) => { s += row(20, 44 + i * 30, 200, [[8, d], [66, n], [150, v]], color(d)) })
+  s += row(270, 74, 170, [[8, 'Art'], [70, '3 · max 3300']], C.row)
+  s += row(270, 164, 170, [[8, 'Audio'], [70, '2 · max 3100']], C.col)
+  rows.forEach(([d, n, v], i) => { s += row(490, 44 + i * 30, 270, [[8, n], [70, v], [130, d === 'Art' ? '3 · max 3300' : '2 · max 3100']], color(d)) })
+  s += `<text x="20" y="230" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="252" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
+    windowVsGroup: {
+      aria: 'Five employee rows; GROUP BY returns two rows, OVER returns all five with the group answer beside each',
+      h1: 'five rows',
+      l1: 'GROUP BY: one row per department. The people are gone.',
+      l2: 'OVER: every person stays, and the answer for their department is written beside them.',
+    },
     anatomy: {
       aria: 'The departments table with a row, a column and a value labelled',
       table: 'table = relation',
@@ -854,6 +885,12 @@ const text = {
     },
   },
   tr: {
+    windowVsGroup: {
+      aria: 'Beş çalışan satırı; GROUP BY iki satır döndürür, OVER beşini de grubun cevabıyla birlikte döndürür',
+      h1: 'beş satır',
+      l1: 'GROUP BY: departman başına bir satır. İnsanlar kayboldu.',
+      l2: 'OVER: herkes kalır ve departmanının cevabı yanına yazılır.',
+    },
     anatomy: {
       aria: 'Satırı, sütunu ve bir değeri etiketlenmiş departments tablosu',
       table: 'tablo = ilişki',
@@ -1016,5 +1053,7 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day18}group-by${suffix}.svg`, groupBy(t.groupBy))
   writeFileSync(`${day19}subqueries-set-ops${suffix}.svg`, subqueriesSetOps(t.subqueriesSetOps))
   writeFileSync(`${day20}org-tree${suffix}.svg`, orgTree(t.orgTree))
+  mkdirSync(day21, { recursive: true })
+  writeFileSync(`${day21}window-vs-group${suffix}.svg`, windowVsGroup(t.windowVsGroup))
 }
 console.log('✓ diagrams written to', day01)

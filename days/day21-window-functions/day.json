@@ -1,0 +1,184 @@
+{
+  "day": 21,
+  "week": 3,
+  "crisis": true,
+  "title": {
+    "en": "Window functions",
+    "tr": "Window fonksiyonları"
+  },
+  "summary": {
+    "en": "🔥 Hiring wave 3: bring in eight newcomers and build the quarterly report with window functions, which calculate over a group while keeping every row.",
+    "tr": "🔥 3. işe alım dalgası: sekiz yeni kişiyi ekle ve her satırı koruyarak grup üzerinde hesap yapan window fonksiyonlarıyla üç aylık raporu hazırla."
+  },
+  "concepts": {
+    "en": [
+      "window function",
+      "OVER and PARTITION BY",
+      "row_number, rank, dense_rank",
+      "running total",
+      "peers",
+      "lag and lead",
+      "filtering a window result with a CTE"
+    ],
+    "tr": [
+      "window fonksiyonu",
+      "OVER ve PARTITION BY",
+      "row_number, rank, dense_rank",
+      "biriken toplam",
+      "eşler (peers)",
+      "lag ve lead",
+      "window sonucunu CTE ile süzmek"
+    ]
+  },
+  "sql": [
+    "01_new_jobs.sql",
+    "02_hiring_wave.sql",
+    "03_newcomers_per_department.sql",
+    "04_keep_the_rows.sql",
+    "05_rank.sql",
+    "06_running_total.sql",
+    "07_lag.sql",
+    "08_top_per_department.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "What is the difference between GROUP BY and PARTITION BY?",
+        "tr": "GROUP BY ile PARTITION BY arasındaki fark nedir?"
+      },
+      "options": [
+        {
+          "en": "They are two spellings of the same thing",
+          "tr": "Aynı şeyin iki yazılışı"
+        },
+        {
+          "en": "PARTITION BY splits the table on disk",
+          "tr": "PARTITION BY tabloyu diskte böler"
+        },
+        {
+          "en": "GROUP BY returns one row per group; PARTITION BY keeps every row",
+          "tr": "GROUP BY grup başına bir satır döndürür; PARTITION BY her satırı korur"
+        },
+        {
+          "en": "GROUP BY keeps every row",
+          "tr": "GROUP BY her satırı korur"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "PARTITION BY only says which rows belong together for the calculation.",
+        "tr": "PARTITION BY yalnızca hesapta hangi satırların birlikte olduğunu söyler."
+      }
+    },
+    {
+      "question": {
+        "en": "Two people share second place. What does the next person get with rank and with dense_rank?",
+        "tr": "İki kişi ikinciliği paylaşıyor. Sonraki kişi rank ve dense_rank ile kaç alır?"
+      },
+      "options": [
+        {
+          "en": "4 and 3",
+          "tr": "4 ve 3"
+        },
+        {
+          "en": "3 and 4",
+          "tr": "3 ve 4"
+        },
+        {
+          "en": "3 and 3",
+          "tr": "3 ve 3"
+        },
+        {
+          "en": "4 and 4",
+          "tr": "4 ve 4"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "rank skips after a tie, dense_rank does not.",
+        "tr": "rank eşitlikten sonra atlar, dense_rank atlamaz."
+      }
+    },
+    {
+      "question": {
+        "en": "Why can a window function not stand in WHERE?",
+        "tr": "Window fonksiyonu neden WHERE'de duramaz?"
+      },
+      "options": [
+        {
+          "en": "WHERE accepts only numbers",
+          "tr": "WHERE yalnızca sayı kabul eder"
+        },
+        {
+          "en": "Window functions work only on indexes",
+          "tr": "Window fonksiyonları yalnızca indekslerde çalışır"
+        },
+        {
+          "en": "It is allowed",
+          "tr": "Kullanılabilir"
+        },
+        {
+          "en": "The window is computed after WHERE has chosen the rows",
+          "tr": "Window, WHERE satırları seçtikten sonra hesaplanır"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Compute it in a CTE, then filter outside.",
+        "tr": "CTE içinde hesapla, sonra dışarıda süz."
+      }
+    },
+    {
+      "question": {
+        "en": "count(*) OVER (ORDER BY hired_on) shows 2 for both people hired on the first day. Why?",
+        "tr": "count(*) OVER (ORDER BY hired_on) ilk gün işe giren iki kişi için de 2 gösteriyor. Neden?"
+      },
+      "options": [
+        {
+          "en": "count starts at 2",
+          "tr": "count 2'den başlar"
+        },
+        {
+          "en": "Equal values in ORDER BY are peers and are counted together",
+          "tr": "ORDER BY'daki eşit değerler eştir ve birlikte sayılır"
+        },
+        {
+          "en": "One row is duplicated",
+          "tr": "Bir satır kopyalanmış"
+        },
+        {
+          "en": "PARTITION BY is missing",
+          "tr": "PARTITION BY eksik"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Add a tie-breaker to count one by one.",
+        "tr": "Tek tek saymak için eşitlik bozucu ekle."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: the table pay_ranking exists",
+        "tr": "1. görev: pay_ranking tablosu var"
+      },
+      "sql": "SELECT to_regclass('public.pay_ranking') IS NOT NULL"
+    },
+    {
+      "label": {
+        "en": "Task 2: it holds exactly the people with a known salary",
+        "tr": "2. görev: tam olarak maaşı bilinen kişileri içeriyor"
+      },
+      "sql": "SELECT (SELECT count(*) FROM pay_ranking) = (SELECT count(salary) FROM employees) AND NOT EXISTS (SELECT 1 FROM pay_ranking WHERE salary IS NULL)"
+    },
+    {
+      "label": {
+        "en": "Task 3: places and gaps are right (Deniz is 2nd in Art, 400 below the top; two people share 1st)",
+        "tr": "3. görev: sıralar ve farklar doğru (Deniz Art'ta 2., zirveden 400 aşağıda; iki kişi 1.liği paylaşıyor)"
+      },
+      "sql": "SELECT (SELECT place = 2 AND below_top = 400 FROM pay_ranking WHERE full_name = 'Deniz Yilmaz') AND (SELECT count(*) FROM pay_ranking WHERE department_name = 'Art' AND place = 1) = 2"
+    }
+  ]
+}

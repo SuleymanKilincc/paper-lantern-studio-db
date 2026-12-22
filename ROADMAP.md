@@ -52,7 +52,7 @@ Status: ✅ written · ⏳ planned.
 | 18 | Aggregates: GROUP BY, HAVING, COUNT(*) vs COUNT(column) | Headcount and payroll per department | ✅ |
 | 19 | Subqueries, EXISTS, the NOT IN + NULL trap · UNION / INTERSECT / EXCEPT | "Who is on no project at all?" | ✅ |
 | 20 | CTE · recursive CTE *(bonus)* | The full hierarchy from the CEO down to the newest intern | ✅ |
-| 21 | Window functions: RANK, ROW_NUMBER, LAG, running totals · 🔥 crisis | Hiring wave 3 — management wants newcomers per department and a quarterly report by tomorrow | ⏳ |
+| 21 | Window functions: RANK, ROW_NUMBER, LAG, running totals · 🔥 crisis | Hiring wave 3 — management wants newcomers per department and a quarterly report by tomorrow | ✅ |
 
 ## Week 4 — The real world
 
