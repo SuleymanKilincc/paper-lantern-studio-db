@@ -1,4 +1,5 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
+import type { ExtraProps } from 'react-markdown'
 import type { Page } from '../content'
 import { Cardinality } from './Cardinality'
 import { Checks } from './Checks'
@@ -11,6 +12,7 @@ import { OnDelete } from './OnDelete'
 import { Quiz } from './Quiz'
 import { SectorCards } from './SectorCards'
 import { Timeline } from './Timeline'
+import { TwoSessions } from './TwoSessions'
 
 // In a README, a block wrapped like
 //
@@ -23,7 +25,7 @@ import { Timeline } from './Timeline'
 // is shown as the interactive widget on the website; GitHub shows the plain Markdown inside.
 // The names below are the values allowed in data-widget.
 
-export const widgets: Record<string, ComponentType<{ page: Page }>> = {
+export const widgets: Record<string, ComponentType<{ page: Page; children?: ReactNode } & ExtraProps>> = {
   dikw: Dikw,
   'excel-vs-db': ExcelVsDb,
   sectors: SectorCards,
@@ -35,4 +37,5 @@ export const widgets: Record<string, ComponentType<{ page: Page }>> = {
   junction: Junction,
   'on-delete': OnDelete,
   'fd-closure': FdClosure,
+  'two-sessions': TwoSessions,
 }

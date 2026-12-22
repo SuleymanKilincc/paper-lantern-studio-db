@@ -134,6 +134,7 @@ ORDER BY steps_up;
 - The anchor is now **one person**: Tomas Novak. The recursive member joins `employees` as `m` (the manager) to the rows already found, using `m.employee_id = c.manager_id`.
 - It climbs Tomas → Priya → Emre and stops: Emre's `manager_id` is `NULL`, which matches no employee.
 - Three rows with `steps_up` 0, 1 and 2. The same recursive pattern works in either direction; only the join and the starting row change.
+- The walk ends because it reaches a `NULL`. If two people were each other's manager (the `CHECK` of Day 17 cannot prevent that), walking up from either of them would never stop. Real hierarchies need a guard against such circles.
 
 ### Step 4 — use the hierarchy like a table
 
@@ -233,9 +234,9 @@ The anchor (starting rows) and the recursive member that refers back to the CTE 
 </details>
 
 <details>
-<summary>3. Why does the org chart query need <code>UNION ALL</code> between the anchor and the recursive member?</summary>
+<summary>3. Why does the org chart query use <code>UNION ALL</code> and not <code>UNION</code>?</summary>
 
-PostgreSQL requires <code>UNION ALL</code> to connect the two parts. Each step adds new rows to the working result; <code>UNION ALL</code> is the syntax that allows that repeated step.
+Every round finds new people, so there are no duplicates to remove. <code>UNION ALL</code> adds the rows as they are; <code>UNION</code> is also allowed in a recursive CTE, but it would spend work looking for repeated rows that do not exist.
 </details>
 
 <details>

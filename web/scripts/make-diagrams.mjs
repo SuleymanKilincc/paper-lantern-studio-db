@@ -19,6 +19,16 @@ const day18 = fileURLToPath(new URL('../../days/day18-group-by-and-having/', imp
 const day19 = fileURLToPath(new URL('../../days/day19-subqueries-and-set-operations/', import.meta.url))
 const day20 = fileURLToPath(new URL('../../days/day20-cte-and-recursive-cte/', import.meta.url))
 
+const day21 = fileURLToPath(new URL('../../days/day21-window-functions/', import.meta.url))
+
+const day22 = fileURLToPath(new URL('../../days/day22-transactions-and-acid/', import.meta.url))
+
+const day23 = fileURLToPath(new URL('../../days/day23-isolation-and-mvcc/', import.meta.url))
+
+const day24 = fileURLToPath(new URL('../../days/day24-locks-and-deadlock/', import.meta.url))
+
+const day25 = fileURLToPath(new URL('../../days/day25-indexes/', import.meta.url))
+
 const C = {
   bg: '#0f0f17',
   line: '#2a2a35',
@@ -713,8 +723,156 @@ function orgTree(t) {
   return s
 }
 
+// Day 21: GROUP BY folds rows together; OVER keeps every row and adds the group's answer beside it.
+function windowVsGroup(t) {
+  const rows = [['Art', 'Elena', 3300], ['Art', 'Sofia', 3300], ['Art', 'Deniz', 2900], ['Audio', 'Kofi', 3100], ['Audio', 'Lucas', 3100]]
+  const color = d => (d === 'Art' ? C.row : C.col)
+  const row = (x, y, w, parts, c) => `<rect x="${x}" y="${y}" width="${w}" height="24" rx="3" fill="${c}" fill-opacity="0.12" stroke="${c}"/>
+` + parts.map(([dx, v]) => `<text x="${x + dx}" y="${y + 17}" ${MONO} font-size="12" fill="${C.text}">${v}</text>
+`).join('')
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" width="780" height="320" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="320" rx="14" fill="${C.bg}"/>
+<text x="20" y="30" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">${esc(t.h1)}</text>
+<text x="270" y="30" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">GROUP BY</text>
+<text x="490" y="30" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">OVER (PARTITION BY …)</text>
+`
+  rows.forEach(([d, n, v], i) => { s += row(20, 44 + i * 30, 200, [[8, d], [66, n], [150, v]], color(d)) })
+  s += row(270, 74, 170, [[8, 'Art'], [70, '3 · max 3300']], C.row)
+  s += row(270, 164, 170, [[8, 'Audio'], [70, '2 · max 3100']], C.col)
+  rows.forEach(([d, n, v], i) => { s += row(490, 44 + i * 30, 270, [[8, n], [70, v], [130, d === 'Art' ? '3 · max 3300' : '2 · max 3100']], color(d)) })
+  s += `<text x="20" y="230" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="252" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
+// Day 22: a transaction has one of two ends.
+function txFlow(t) {
+  const box = (x, y, w, label, color) => `<rect x="${x}" y="${y}" width="${w}" height="36" rx="5" fill="${color}" fill-opacity="0.12" stroke="${color}"/>
+<text x="${x + w / 2}" y="${y + 23}" ${MONO} font-size="12.5" fill="${C.text}" text-anchor="middle">${label}</text>
+`
+  const arrow = (x1, y1, x2, y2) => {
+    const a = Math.atan2(y2 - y1, x2 - x1)
+    const h = d => [x2 - 8 * Math.cos(a + d), y2 - 8 * Math.sin(a + d)].map(n => n.toFixed(1)).join(' ')
+    return `<path d="M${x1} ${y1} L${x2} ${y2} M${h(0.45)} L${x2} ${y2} L${h(-0.45)}" fill="none" stroke="${C.muted}" stroke-width="1.6"/>
+`
+  }
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="250" rx="14" fill="${C.bg}"/>
+`
+  s += box(20, 80, 90, 'BEGIN', C.col) + box(145, 80, 170, 'Programming − 10000', C.row) + box(350, 80, 160, 'Marketing + 10000', C.row)
+  s += box(590, 30, 110, 'COMMIT', C.col) + box(590, 130, 110, 'ROLLBACK', C.cell)
+  s += arrow(110, 98, 143, 98) + arrow(315, 98, 348, 98) + arrow(510, 92, 586, 52) + arrow(510, 104, 586, 144)
+  s += `<text x="712" y="53" ${SANS} font-size="12" fill="${C.muted}">${esc(t.both)}</text>
+<text x="712" y="153" ${SANS} font-size="12" fill="${C.muted}">${esc(t.none)}</text>
+<text x="20" y="200" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="222" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
+// Day 23: an UPDATE adds a new version of the row; each reader sees the version its snapshot allows.
+function mvcc(t) {
+  const version = (y, xmin, budget, color, label) => `<rect x="250" y="${y}" width="280" height="40" rx="5" fill="${color}" fill-opacity="0.12" stroke="${color}"/>
+<text x="264" y="${y + 25}" ${MONO} font-size="12.5" fill="${C.text}">xmin ${xmin} · Finance · ${budget}</text>
+<text x="544" y="${y + 25}" ${SANS} font-size="12" fill="${C.muted}">${esc(label)}</text>
+`
+  const who = (y, name, color) => `<rect x="20" y="${y}" width="150" height="40" rx="20" fill="${color}" fill-opacity="0.12" stroke="${color}"/>
+<text x="95" y="${y + 25}" ${SANS} font-size="12.5" fill="${C.text}" text-anchor="middle">${esc(name)}</text>
+<path d="M170 ${y + 20} L246 ${y + 20} M238 ${y + 15} L246 ${y + 20} L238 ${y + 25}" fill="none" stroke="${color}" stroke-width="1.6"/>
+`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 230" width="780" height="230" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="230" rx="14" fill="${C.bg}"/>
+<text x="250" y="34" ${SANS} font-size="13" font-weight="600" fill="${C.muted}">${esc(t.h1)}</text>
+`
+  s += version(52, 700, '60000', C.row, t.old) + version(112, 712, '70000', C.col, t.newer)
+  s += who(52, t.omar, C.row) + who(112, t.ingrid, C.col)
+  s += `<text x="20" y="190" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="212" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
+// Day 24: a deadlock is a circle of waiting.
+function deadlock(t) {
+  const box = (x, y, label, color, round) => `<rect x="${x}" y="${y}" width="170" height="42" rx="${round}" fill="${color}" fill-opacity="0.12" stroke="${color}"/>
+<text x="${x + 85}" y="${y + 26}" ${SANS} font-size="13" fill="${C.text}" text-anchor="middle">${esc(label)}</text>
+`
+  const arrow = (x1, y1, x2, y2, label, lx, ly, dashed) => {
+    const a = Math.atan2(y2 - y1, x2 - x1)
+    const h = d => [x2 - 9 * Math.cos(a + d), y2 - 9 * Math.sin(a + d)].map(n => n.toFixed(1)).join(' ')
+    return `<path d="M${x1} ${y1} L${x2} ${y2}" fill="none" stroke="${C.muted}" stroke-width="1.6"${dashed ? ' stroke-dasharray="6 5"' : ''}/>
+<path d="M${h(0.45)} L${x2} ${y2} L${h(-0.45)}" fill="none" stroke="${C.muted}" stroke-width="1.6"/>
+<text x="${lx}" y="${ly}" ${SANS} font-size="12" fill="${C.muted}" text-anchor="middle">${esc(label)}</text>
+`
+  }
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="300" rx="14" fill="${C.bg}"/>
+`
+  s += box(90, 30, 'Ingrid', C.col, 21) + box(520, 30, t.qa, C.row, 5) + box(90, 180, t.prog, C.row, 5) + box(520, 180, 'Omar', C.col, 21)
+  s += arrow(262, 51, 516, 51, t.holds, 390, 43, false)
+  s += arrow(518, 201, 264, 201, t.holds, 390, 193, false)
+  s += arrow(175, 74, 175, 176, t.waits, 130, 130, true)
+  s += arrow(605, 178, 605, 76, t.waits, 650, 130, true)
+  s += `<text x="20" y="266" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="286" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
+// Day 25: a B-tree narrows the search at every level instead of reading every row.
+function btree(t) {
+  const node = (x, y, w, label, hit) => `<rect x="${x}" y="${y}" width="${w}" height="32" rx="5" fill="${hit ? C.col : C.cell}" fill-opacity="0.14" stroke="${hit ? C.col : C.cell}"/>
+<text x="${x + w / 2}" y="${y + 21}" ${MONO} font-size="12" fill="${C.text}" text-anchor="middle">${label}</text>
+`
+  const line = (x1, y1, x2, y2, hit) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${hit ? C.col : C.muted}" stroke-width="${hit ? 2.4 : 1}" fill="none"/>
+`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" width="780" height="260" role="img" aria-label="${esc(t.aria)}">
+<rect width="780" height="260" rx="14" fill="${C.bg}"/>
+`
+  s += line(390, 52, 150, 90, true) + line(390, 52, 390, 90, false) + line(390, 52, 630, 90, false)
+  s += line(150, 122, 80, 160, false) + line(150, 122, 220, 160, true) + line(390, 122, 390, 160, false) + line(630, 122, 630, 160, false)
+  s += node(320, 20, 140, '7000 · 14000', true)
+  s += node(80, 90, 140, '2300 · 4600', true) + node(320, 90, 140, '9300 · 11600', false) + node(560, 90, 140, '16300 · 18600', false)
+  s += node(20, 160, 120, '1 … 2299', false) + node(160, 160, 120, '2300 … 4599', true) + node(330, 160, 120, '7000 …', false) + node(570, 160, 120, '14000 …', false)
+  s += `<text x="20" y="220" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l1)}</text>
+<text x="20" y="242" ${SANS} font-size="12.5" fill="${C.muted}">${esc(t.l2)}</text>
+`
+  return s + '</svg>\n'
+}
+
 const text = {
   en: {
+    btree: {
+      aria: 'A tree of sorted values; finding player 4242 follows one branch at each level',
+      l1: 'Looking for player 4242: at each level, one branch. Three or four pages instead of the whole table.',
+      l2: 'The leaves are sorted and linked, so a range (all players 4000–5000) is read in one walk.',
+    },
+    deadlock: {
+      aria: 'Ingrid holds the QA row and waits for Programming; Omar holds Programming and waits for QA',
+      qa: 'QA row', prog: 'Programming row', holds: 'holds the lock', waits: 'waits for',
+      l1: 'Each waits for a lock the other holds, so neither can ever finish.',
+      l2: 'PostgreSQL finds the circle and cancels one transaction. The other goes on.',
+    },
+    mvcc: {
+      aria: 'One row with two versions; Omar reads the old committed version while Ingrid already sees the new one',
+      h1: 'one row, two versions', old: 'committed', newer: 'not committed yet',
+      omar: 'Omar reads', ingrid: 'Ingrid reads',
+      l1: 'Nobody waits: the writer makes a new version, the reader keeps reading the old one.',
+      l2: 'After COMMIT, new snapshots see the new version. VACUUM later removes versions nobody needs.',
+    },
+    txFlow: {
+      aria: 'BEGIN, two updates, then either COMMIT keeps both or ROLLBACK keeps neither',
+      both: 'both', none: 'neither',
+      l1: 'Between BEGIN and COMMIT the changes are pending. COMMIT keeps all of them at once.',
+      l2: 'ROLLBACK, an error or a crash before COMMIT keeps none of them. There is no half transfer.',
+    },
+    windowVsGroup: {
+      aria: 'Five employee rows; GROUP BY returns two rows, OVER returns all five with the group answer beside each',
+      h1: 'five rows',
+      l1: 'GROUP BY: one row per department. The people are gone.',
+      l2: 'OVER: every person stays, and the answer for their department is written beside them.',
+    },
     anatomy: {
       aria: 'The departments table with a row, a column and a value labelled',
       table: 'table = relation',
@@ -854,6 +1012,36 @@ const text = {
     },
   },
   tr: {
+    btree: {
+      aria: 'Sıralı değerlerden bir ağaç; 4242 numaralı oyuncuyu ararken her katta tek dal izlenir',
+      l1: '4242 numaralı oyuncu aranıyor: her katta tek dal. Bütün tablo yerine üç dört sayfa.',
+      l2: 'Yapraklar sıralı ve birbirine bağlı; bir aralık (4000–5000 arası oyuncular) tek yürüyüşle okunur.',
+    },
+    deadlock: {
+      aria: 'Ingrid QA satırını tutup Programming’i bekliyor; Omar Programming’i tutup QA’yi bekliyor',
+      qa: 'QA satırı', prog: 'Programming satırı', holds: 'kilidi tutuyor', waits: 'bekliyor',
+      l1: 'İkisi de diğerinin tuttuğu kilidi bekliyor; ikisi de asla bitemez.',
+      l2: 'PostgreSQL döngüyü bulur ve bir transaction’ı iptal eder. Diğeri devam eder.',
+    },
+    mvcc: {
+      aria: 'Tek satırın iki sürümü; Ingrid yeni sürümü görürken Omar eski onaylanmış sürümü okur',
+      h1: 'bir satır, iki sürüm', old: 'onaylanmış', newer: 'henüz onaylanmadı',
+      omar: 'Omar okuyor', ingrid: 'Ingrid okuyor',
+      l1: 'Kimse beklemez: yazan yeni bir sürüm üretir, okuyan eskisini okumaya devam eder.',
+      l2: 'COMMIT\'ten sonra yeni anlık görüntüler yeni sürümü görür. Kimsenin işine yaramayanları VACUUM siler.',
+    },
+    txFlow: {
+      aria: 'BEGIN, iki güncelleme, sonra ya COMMIT ikisini de tutar ya da ROLLBACK hiçbirini tutmaz',
+      both: 'ikisi', none: 'hiçbiri',
+      l1: 'BEGIN ile COMMIT arasında değişiklikler beklemededir. COMMIT hepsini tek seferde kalıcı yapar.',
+      l2: 'COMMIT\'ten önce ROLLBACK, hata ya da çökme hiçbirini tutmaz. Yarım aktarım yoktur.',
+    },
+    windowVsGroup: {
+      aria: 'Beş çalışan satırı; GROUP BY iki satır döndürür, OVER beşini de grubun cevabıyla birlikte döndürür',
+      h1: 'beş satır',
+      l1: 'GROUP BY: departman başına bir satır. İnsanlar kayboldu.',
+      l2: 'OVER: herkes kalır ve departmanının cevabı yanına yazılır.',
+    },
     anatomy: {
       aria: 'Satırı, sütunu ve bir değeri etiketlenmiş departments tablosu',
       table: 'tablo = ilişki',
@@ -1016,5 +1204,15 @@ for (const [lang, t] of Object.entries(text)) {
   writeFileSync(`${day18}group-by${suffix}.svg`, groupBy(t.groupBy))
   writeFileSync(`${day19}subqueries-set-ops${suffix}.svg`, subqueriesSetOps(t.subqueriesSetOps))
   writeFileSync(`${day20}org-tree${suffix}.svg`, orgTree(t.orgTree))
+  mkdirSync(day21, { recursive: true })
+  writeFileSync(`${day21}window-vs-group${suffix}.svg`, windowVsGroup(t.windowVsGroup))
+  mkdirSync(day22, { recursive: true })
+  writeFileSync(`${day22}transaction${suffix}.svg`, txFlow(t.txFlow))
+  mkdirSync(day23, { recursive: true })
+  writeFileSync(`${day23}mvcc${suffix}.svg`, mvcc(t.mvcc))
+  mkdirSync(day24, { recursive: true })
+  writeFileSync(`${day24}deadlock${suffix}.svg`, deadlock(t.deadlock))
+  mkdirSync(day25, { recursive: true })
+  writeFileSync(`${day25}b-tree${suffix}.svg`, btree(t.btree))
 }
 console.log('✓ diagrams written to', day01)

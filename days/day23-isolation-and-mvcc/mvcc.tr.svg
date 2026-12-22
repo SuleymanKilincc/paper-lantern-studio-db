@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 230" width="780" height="230" role="img" aria-label="Tek satırın iki sürümü; Ingrid yeni sürümü görürken Omar eski onaylanmış sürümü okur">
+<rect width="780" height="230" rx="14" fill="#0f0f17"/>
+<text x="250" y="34" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa">bir satır, iki sürüm</text>
+<rect x="250" y="52" width="280" height="40" rx="5" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="264" y="77" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7">xmin 700 · Finance · 60000</text>
+<text x="544" y="77" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa">onaylanmış</text>
+<rect x="250" y="112" width="280" height="40" rx="5" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="264" y="137" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#e4e4e7">xmin 712 · Finance · 70000</text>
+<text x="544" y="137" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#a1a1aa">henüz onaylanmadı</text>
+<rect x="20" y="52" width="150" height="40" rx="20" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="95" y="77" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7" text-anchor="middle">Omar okuyor</text>
+<path d="M170 72 L246 72 M238 67 L246 72 L238 77" fill="none" stroke="#fcd34d" stroke-width="1.6"/>
+<rect x="20" y="112" width="150" height="40" rx="20" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="95" y="137" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#e4e4e7" text-anchor="middle">Ingrid okuyor</text>
+<path d="M170 132 L246 132 M238 127 L246 132 L238 137" fill="none" stroke="#67e8f9" stroke-width="1.6"/>
+<text x="20" y="190" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">Kimse beklemez: yazan yeni bir sürüm üretir, okuyan eskisini okumaya devam eder.</text>
+<text x="20" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">COMMIT'ten sonra yeni anlık görüntüler yeni sürümü görür. Kimsenin işine yaramayanları VACUUM siler.</text>
+</svg>

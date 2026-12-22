@@ -1,0 +1,181 @@
+{
+  "day": 23,
+  "week": 4,
+  "title": {
+    "en": "Isolation and MVCC",
+    "tr": "İzolasyon ve MVCC"
+  },
+  "summary": {
+    "en": "Two accountants, one budget: what a transaction can see of another, row versions (MVCC), isolation levels, write skew and retrying.",
+    "tr": "İki muhasebeci, tek bütçe: bir transaction diğerinden ne görür, satır sürümleri (MVCC), yalıtım seviyeleri, write skew ve yeniden deneme."
+  },
+  "concepts": {
+    "en": [
+      "MVCC and row versions",
+      "snapshot",
+      "READ COMMITTED",
+      "REPEATABLE READ",
+      "SERIALIZABLE",
+      "non-repeatable and phantom reads",
+      "write skew",
+      "retry"
+    ],
+    "tr": [
+      "MVCC ve satır sürümleri",
+      "anlık görüntü",
+      "READ COMMITTED",
+      "REPEATABLE READ",
+      "SERIALIZABLE",
+      "tekrarlanamayan ve phantom okuma",
+      "write skew",
+      "yeniden deneme"
+    ]
+  },
+  "sql": [
+    "01_level.sql",
+    "02_row_versions.sql",
+    "03_the_rule.sql",
+    "04_report_snapshot.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "Ingrid updated a row and has not committed. What does Omar get when reading it?",
+        "tr": "Ingrid bir satırı güncelledi, onaylamadı. Omar okuyunca ne alır?"
+      },
+      "options": [
+        {
+          "en": "The new value",
+          "tr": "Yeni değeri"
+        },
+        {
+          "en": "Omar waits until Ingrid commits",
+          "tr": "Omar, Ingrid onaylayana kadar bekler"
+        },
+        {
+          "en": "An error",
+          "tr": "Hata"
+        },
+        {
+          "en": "The last committed version, at once",
+          "tr": "Son onaylanmış sürümü, hemen"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Readers do not wait for writers.",
+        "tr": "Okuyanlar yazanları beklemez."
+      }
+    },
+    {
+      "question": {
+        "en": "In READ COMMITTED, can the same SELECT give two answers inside one transaction?",
+        "tr": "READ COMMITTED'da aynı SELECT tek transaction içinde iki farklı cevap verebilir mi?"
+      },
+      "options": [
+        {
+          "en": "No, a transaction always sees one moment",
+          "tr": "Hayır, transaction hep tek bir anı görür"
+        },
+        {
+          "en": "Yes, each statement takes a new snapshot",
+          "tr": "Evet, her komut yeni bir anlık görüntü alır"
+        },
+        {
+          "en": "Only if you changed the data yourself",
+          "tr": "Yalnızca veriyi kendin değiştirdiysen"
+        },
+        {
+          "en": "Only after a crash",
+          "tr": "Yalnızca çökmeden sonra"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Yes: in READ COMMITTED every statement takes a new snapshot, so it sees what was committed in between.",
+        "tr": "Evet: READ COMMITTED'da her komut yeni bir anlık görüntü alır, arada onaylananları görür."
+      }
+    },
+    {
+      "question": {
+        "en": "What is write skew?",
+        "tr": "Write skew nedir?"
+      },
+      "options": [
+        {
+          "en": "Two transactions change the same row",
+          "tr": "İki transaction aynı satırı değiştirir"
+        },
+        {
+          "en": "A half written row after a crash",
+          "tr": "Çökmeden sonra yarım yazılmış satır"
+        },
+        {
+          "en": "Two transactions change different rows after reading the same data, and together break a rule",
+          "tr": "İki transaction aynı veriyi okuyup farklı satırları değiştirir ve birlikte bir kuralı bozar"
+        },
+        {
+          "en": "Reading uncommitted data",
+          "tr": "Onaylanmamış veriyi okumak"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Only SERIALIZABLE prevents it.",
+        "tr": "Yalnızca SERIALIZABLE engeller."
+      }
+    },
+    {
+      "question": {
+        "en": "What should a program do after 'could not serialize access'?",
+        "tr": "'could not serialize access' hatasından sonra program ne yapmalı?"
+      },
+      "options": [
+        {
+          "en": "Roll back and run the whole transaction again",
+          "tr": "Geri alıp bütün transaction'ı baştan çalıştırmalı"
+        },
+        {
+          "en": "Run only the last statement again",
+          "tr": "Yalnızca son komutu tekrar çalıştırmalı"
+        },
+        {
+          "en": "Commit anyway",
+          "tr": "Yine de COMMIT etmeli"
+        },
+        {
+          "en": "Lower the budget",
+          "tr": "Bütçeyi düşürmeli"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The reads must be repeated too: they may be out of date.",
+        "tr": "Okumalar da tekrarlanmalı: eskimiş olabilirler."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: the table isolation_answers exists",
+        "tr": "1. görev: isolation_answers tablosu var"
+      },
+      "sql": "SELECT to_regclass('public.isolation_answers') IS NOT NULL"
+    },
+    {
+      "label": {
+        "en": "Task 2: it has the four problems",
+        "tr": "2. görev: dört sorun da içinde"
+      },
+      "sql": "SELECT count(*) = 4 AND count(DISTINCT problem) = 4 FROM isolation_answers WHERE problem IN ('dirty read', 'non-repeatable read', 'phantom read', 'write skew')"
+    },
+    {
+      "label": {
+        "en": "Task 3: all twelve answers are right",
+        "tr": "3. görev: on iki cevabın hepsi doğru"
+      },
+      "sql": "SELECT count(*) = 4 AND count(DISTINCT a.problem) = 4 AND (SELECT count(*) FROM isolation_answers) = 4 FROM isolation_answers AS a JOIN (VALUES ('dirty read', false, false, false), ('non-repeatable read', true, false, false), ('phantom read', true, false, false), ('write skew', true, true, false)) AS k(problem, rc, rr, s) ON a.problem = k.problem AND a.in_read_committed = k.rc AND a.in_repeatable_read = k.rr AND a.in_serializable = k.s"
+    }
+  ]
+}

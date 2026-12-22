@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" width="780" height="320" role="img" aria-label="Beş çalışan satırı; GROUP BY iki satır döndürür, OVER beşini de grubun cevabıyla birlikte döndürür">
+<rect width="780" height="320" rx="14" fill="#0f0f17"/>
+<text x="20" y="30" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa">beş satır</text>
+<text x="270" y="30" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa">GROUP BY</text>
+<text x="490" y="30" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#a1a1aa">OVER (PARTITION BY …)</text>
+<rect x="20" y="44" width="200" height="24" rx="3" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="28" y="61" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Art</text>
+<text x="86" y="61" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Elena</text>
+<text x="170" y="61" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3300</text>
+<rect x="20" y="74" width="200" height="24" rx="3" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="28" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Art</text>
+<text x="86" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Sofia</text>
+<text x="170" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3300</text>
+<rect x="20" y="104" width="200" height="24" rx="3" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="28" y="121" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Art</text>
+<text x="86" y="121" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Deniz</text>
+<text x="170" y="121" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">2900</text>
+<rect x="20" y="134" width="200" height="24" rx="3" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="28" y="151" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Audio</text>
+<text x="86" y="151" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Kofi</text>
+<text x="170" y="151" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3100</text>
+<rect x="20" y="164" width="200" height="24" rx="3" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="28" y="181" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Audio</text>
+<text x="86" y="181" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Lucas</text>
+<text x="170" y="181" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3100</text>
+<rect x="270" y="74" width="170" height="24" rx="3" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="278" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Art</text>
+<text x="340" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3 · max 3300</text>
+<rect x="270" y="164" width="170" height="24" rx="3" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="278" y="181" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Audio</text>
+<text x="340" y="181" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">2 · max 3100</text>
+<rect x="490" y="44" width="270" height="24" rx="3" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="498" y="61" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Elena</text>
+<text x="560" y="61" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3300</text>
+<text x="620" y="61" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3 · max 3300</text>
+<rect x="490" y="74" width="270" height="24" rx="3" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="498" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Sofia</text>
+<text x="560" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3300</text>
+<text x="620" y="91" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3 · max 3300</text>
+<rect x="490" y="104" width="270" height="24" rx="3" fill="#fcd34d" fill-opacity="0.12" stroke="#fcd34d"/>
+<text x="498" y="121" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Deniz</text>
+<text x="560" y="121" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">2900</text>
+<text x="620" y="121" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3 · max 3300</text>
+<rect x="490" y="134" width="270" height="24" rx="3" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="498" y="151" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Kofi</text>
+<text x="560" y="151" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3100</text>
+<text x="620" y="151" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">2 · max 3100</text>
+<rect x="490" y="164" width="270" height="24" rx="3" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9"/>
+<text x="498" y="181" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">Lucas</text>
+<text x="560" y="181" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">3100</text>
+<text x="620" y="181" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#e4e4e7">2 · max 3100</text>
+<text x="20" y="230" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">GROUP BY: departman başına bir satır. İnsanlar kayboldu.</text>
+<text x="20" y="252" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#a1a1aa">OVER: herkes kalır ve departmanının cevabı yanına yazılır.</text>
+</svg>

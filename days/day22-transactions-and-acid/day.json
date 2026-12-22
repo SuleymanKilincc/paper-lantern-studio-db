@@ -1,0 +1,181 @@
+{
+  "day": 22,
+  "week": 4,
+  "title": {
+    "en": "Transactions and ACID",
+    "tr": "Transaction ve ACID"
+  },
+  "summary": {
+    "en": "Move money safely: group statements into one transaction with BEGIN, COMMIT, ROLLBACK and SAVEPOINT, and learn what ACID promises.",
+    "tr": "Parayı güvenle taşı: komutları BEGIN, COMMIT, ROLLBACK ve SAVEPOINT ile tek transaction yap ve ACID'in ne söz verdiğini öğren."
+  },
+  "concepts": {
+    "en": [
+      "transaction",
+      "BEGIN / COMMIT / ROLLBACK",
+      "SAVEPOINT",
+      "autocommit",
+      "atomicity",
+      "consistency",
+      "durability and the write-ahead log",
+      "aborted transaction"
+    ],
+    "tr": [
+      "transaction",
+      "BEGIN / COMMIT / ROLLBACK",
+      "SAVEPOINT",
+      "autocommit",
+      "bölünmezlik (atomicity)",
+      "tutarlılık (consistency)",
+      "kalıcılık ve write-ahead log",
+      "iptal olmuş transaction"
+    ]
+  },
+  "sql": [
+    "01_before.sql",
+    "02_transfer.sql",
+    "03_rollback.sql",
+    "04_savepoint.sql"
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "The power fails after the first UPDATE but before COMMIT. What is in the database?",
+        "tr": "İlk UPDATE'ten sonra, COMMIT'ten önce elektrik gidiyor. Veritabanında ne var?"
+      },
+      "options": [
+        {
+          "en": "Only the first change",
+          "tr": "Yalnızca ilk değişiklik"
+        },
+        {
+          "en": "Neither change",
+          "tr": "İki değişiklik de yok"
+        },
+        {
+          "en": "Both changes",
+          "tr": "İki değişiklik de"
+        },
+        {
+          "en": "A damaged table",
+          "tr": "Bozuk bir tablo"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "An unfinished transaction is rolled back.",
+        "tr": "Bitmemiş transaction geri alınır."
+      }
+    },
+    {
+      "question": {
+        "en": "In psql a statement inside BEGIN fails and you type COMMIT. What happens?",
+        "tr": "psql'de BEGIN içindeki bir komut hata veriyor ve COMMIT yazıyorsun. Ne olur?"
+      },
+      "options": [
+        {
+          "en": "The earlier statements are saved",
+          "tr": "Önceki komutlar kaydedilir"
+        },
+        {
+          "en": "Everything is saved",
+          "tr": "Her şey kaydedilir"
+        },
+        {
+          "en": "psql closes",
+          "tr": "psql kapanır"
+        },
+        {
+          "en": "The server answers ROLLBACK",
+          "tr": "Sunucu ROLLBACK cevabını verir"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "An aborted transaction can only be thrown away.",
+        "tr": "İptal olmuş transaction yalnızca atılabilir."
+      }
+    },
+    {
+      "question": {
+        "en": "What does ROLLBACK TO SAVEPOINT undo?",
+        "tr": "ROLLBACK TO SAVEPOINT neyi geri alır?"
+      },
+      "options": [
+        {
+          "en": "Only the work done after the savepoint",
+          "tr": "Yalnızca savepoint'ten sonraki işi"
+        },
+        {
+          "en": "The whole transaction",
+          "tr": "Bütün transaction'ı"
+        },
+        {
+          "en": "The work done before the savepoint",
+          "tr": "Savepoint'ten önceki işi"
+        },
+        {
+          "en": "Committed data",
+          "tr": "Onaylanmış veriyi"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The transaction stays open.",
+        "tr": "Transaction açık kalır."
+      }
+    },
+    {
+      "question": {
+        "en": "Which ACID letter keeps Marketing from getting money when QA's update is refused?",
+        "tr": "QA güncellemesi reddedilince Marketing'in para almasını hangi ACID harfi engeller?"
+      },
+      "options": [
+        {
+          "en": "Durability",
+          "tr": "Durability"
+        },
+        {
+          "en": "Isolation",
+          "tr": "Isolation"
+        },
+        {
+          "en": "Atomicity",
+          "tr": "Atomicity"
+        },
+        {
+          "en": "Autocommit",
+          "tr": "Autocommit"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "All of the transaction or none of it.",
+        "tr": "Transaction'ın ya tamamı ya hiçbiri."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: Audio has a budget of 15 000",
+        "tr": "1. görev: Audio'nun 15 000 bütçesi var"
+      },
+      "sql": "SELECT coalesce((SELECT budget FROM departments WHERE department_name = 'Audio') = 15000, false)"
+    },
+    {
+      "label": {
+        "en": "Task 2: Production gave 15 000 (55 000 left)",
+        "tr": "2. görev: Production 15 000 verdi (55 000 kaldı)"
+      },
+      "sql": "SELECT (SELECT budget FROM departments WHERE department_name = 'Production') = 55000"
+    },
+    {
+      "label": {
+        "en": "Task 3: the total of all budgets is unchanged",
+        "tr": "3. görev: bütün bütçelerin toplamı değişmedi"
+      },
+      "sql": "SELECT (SELECT sum(budget) FROM departments) = 870000.50 AND (SELECT budget FROM departments WHERE department_name = 'Audio') IS NOT NULL"
+    }
+  ]
+}
