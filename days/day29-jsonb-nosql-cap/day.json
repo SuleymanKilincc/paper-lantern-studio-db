@@ -1,0 +1,171 @@
+{
+  "day": 29,
+  "week": 4,
+  "title": {
+    "en": "JSONB, NoSQL, CAP",
+    "tr": "JSONB, NoSQL, CAP"
+  },
+  "sql": [
+    "01_saves.sql",
+    "02_reading.sql",
+    "03_searching.sql",
+    "04_gin_index.sql",
+    "05_changing.sql",
+    "06_leaderboard.sql"
+  ],
+  "summary": {
+    "en": "Player save files as JSONB, searching them with a GIN index, and where document and key-value stores, CAP and BASE fit in.",
+    "tr": "Oyuncu kayıt dosyaları JSONB olarak, GIN indeksiyle arama ve belge ile anahtar-değer depolarının, CAP ve BASE'in yeri."
+  },
+  "concepts": {
+    "en": [
+      "JSONB",
+      "-> and ->>",
+      "containment @>",
+      "GIN index",
+      "jsonb_set",
+      "document store",
+      "key-value store",
+      "CAP theorem",
+      "BASE",
+      "polyglot persistence"
+    ],
+    "tr": [
+      "JSONB",
+      "-> ve ->>",
+      "içerme @>",
+      "GIN indeksi",
+      "jsonb_set",
+      "belge deposu",
+      "anahtar-değer deposu",
+      "CAP teoremi",
+      "BASE",
+      "polyglot persistence"
+    ]
+  },
+  "quiz": [
+    {
+      "question": {
+        "en": "What is the difference between `->` and `->>`?",
+        "tr": "`->` ile `->>` arasındaki fark nedir?"
+      },
+      "options": [
+        {
+          "en": "`->` gives JSON, `->>` gives text",
+          "tr": "`->` JSON verir, `->>` metin verir"
+        },
+        {
+          "en": "`->` reads, `->>` writes",
+          "tr": "`->` okur, `->>` yazar"
+        },
+        {
+          "en": "There is none",
+          "tr": "Fark yoktur"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Use `->` to go deeper into the document and `->>` when you want the value as text.",
+        "tr": "Belgede daha derine inmek için `->`, değeri metin olarak almak için `->>` kullan."
+      }
+    },
+    {
+      "question": {
+        "en": "What happens when you ask for a key that a document does not have?",
+        "tr": "Belgede olmayan bir anahtarı istersen ne olur?"
+      },
+      "options": [
+        {
+          "en": "An error",
+          "tr": "Hata alırsın"
+        },
+        {
+          "en": "`NULL`",
+          "tr": "`NULL` gelir"
+        },
+        {
+          "en": "The row is skipped",
+          "tr": "Satır atlanır"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The result is `NULL`, without any warning. A typing mistake in a key looks exactly like missing data.",
+        "tr": "Sonuç hiçbir uyarı olmadan `NULL` olur. Anahtardaki bir yazım hatası eksik veriyle aynı görünür."
+      }
+    },
+    {
+      "question": {
+        "en": "What does a GIN index on a JSONB column do?",
+        "tr": "JSONB sütunundaki GIN indeksi ne yapar?"
+      },
+      "options": [
+        {
+          "en": "It sorts the documents alphabetically",
+          "tr": "Belgeleri alfabetik sıralar"
+        },
+        {
+          "en": "It compresses the table",
+          "tr": "Tabloyu sıkıştırır"
+        },
+        {
+          "en": "It lists which rows contain each key and value",
+          "tr": "Her anahtar ve değerin hangi satırlarda geçtiğini listeler"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "That is why `@>` can find the matching rows without reading every document.",
+        "tr": "Bu yüzden `@>` her belgeyi okumadan uyan satırları bulabilir."
+      }
+    },
+    {
+      "question": {
+        "en": "What does the CAP theorem say about a distributed database during a network partition?",
+        "tr": "CAP teoremi ağ bölünmesi sırasında dağıtık bir veritabanı için ne der?"
+      },
+      "options": [
+        {
+          "en": "It must choose between staying consistent and staying available",
+          "tr": "Tutarlı kalmak ile erişilebilir kalmak arasında seçim yapmalıdır"
+        },
+        {
+          "en": "It can always have both",
+          "tr": "İkisine de her zaman sahip olabilir"
+        },
+        {
+          "en": "It must delete the newest data",
+          "tr": "En yeni veriyi silmelidir"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "When two parts cannot talk, a node either refuses the request or answers with what it has, which may be old.",
+        "tr": "İki parça konuşamayınca bir düğüm ya isteği reddeder ya da elindekiyle cevap verir; o da eski olabilir."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: every level 40 save has the badge veteran",
+        "tr": "Görev 1: 40. seviyedeki her kayıtta veteran rozeti var"
+      },
+      "sql": "SELECT count(*) > 0 AND bool_and(coalesce(save ->> 'badge' = 'veteran', false)) FROM player_saves WHERE (save ->> 'level')::integer = 40"
+    },
+    {
+      "label": {
+        "en": "Task 2: an index on the level inside the document",
+        "tr": "Görev 2: belgenin içindeki seviyeye bir indeks"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'player_saves' AND indexdef ILIKE '%->>%level%::integer%')"
+    },
+    {
+      "label": {
+        "en": "Task 3: player 42 carries a paper_kite as well as everything before",
+        "tr": "Görev 3: 42 numaralı oyuncu eskilerin yanında bir paper_kite de taşıyor"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM player_saves WHERE player_id = 42 AND save -> 'inventory' @> '[\"lantern\", \"map\", \"golden_key\", \"paper_kite\"]')"
+    }
+  ]
+}
