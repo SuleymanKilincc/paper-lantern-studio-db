@@ -146,7 +146,8 @@ dayFolders.forEach((folder, i) => {
   // The browser sends a whole file as one query, so statements written before BEGIN join that
   // transaction and a later ROLLBACK undoes them too. psql runs them one by one and hides this.
   for (const f of sqlFiles.filter(f => existsSync(join(dir, f)))) {
-    const code = readFileSync(join(dir, f), 'utf8').replace(/--[^\n]*/g, '').trim()
+    // (a BEGIN inside a $$ function body is PL/pgSQL, not a transaction)
+    const code = readFileSync(join(dir, f), 'utf8').replace(/--[^\n]*/g, '').replace(/(\$[a-z_]*\$)[\s\S]*?\1/gi, '').trim()
     if (/\bBEGIN\b/i.test(code) && !/^BEGIN\b/i.test(code)) errors.push(`${where}/${f}: BEGIN must be the first statement of the file`)
   }
 

@@ -1215,4 +1215,105 @@ for (const [lang, t] of Object.entries(text)) {
   mkdirSync(day25, { recursive: true })
   writeFileSync(`${day25}b-tree${suffix}.svg`, btree(t.btree))
 }
+// ---- Days 26-30: boxes and arrows ----
+function boxes(d) {
+  const w = 720
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${d.h}" width="${w}" height="${d.h}" role="img" aria-label="${esc(d.aria)}">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${C.muted}"/></marker></defs>
+<rect width="${w}" height="${d.h}" rx="14" fill="${C.bg}"/>`
+  for (const [x1, y1, x2, y2, label, lx, ly] of d.arrows ?? []) {
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.muted}" stroke-width="1.5" marker-end="url(#a)"/>`
+    if (label) s += `<text x="${lx}" y="${ly}" fill="${C.muted}" font-size="12" text-anchor="middle" ${SANS}>${esc(label)}</text>`
+  }
+  for (const [x, y, bw, bh, color, title, ...lines] of d.boxes) {
+    s += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="none" stroke="${color}" stroke-width="1.5"/>`
+    s += `<text x="${x + bw / 2}" y="${y + 24}" fill="${color}" font-size="14" font-weight="600" text-anchor="middle" ${SANS}>${esc(title)}</text>`
+    lines.forEach((line, i) => (s += `<text x="${x + bw / 2}" y="${y + 46 + i * 18}" fill="${C.text}" font-size="12" text-anchor="middle" ${SANS}>${esc(line)}</text>`))
+  }
+  ;(d.captions ?? []).forEach((c, i) => (s += `<text x="${w / 2}" y="${d.h - 20 - (d.captions.length - 1 - i) * 18}" fill="${C.muted}" font-size="12" text-anchor="middle" ${SANS}>${esc(c)}</text>`))
+  return s + '</svg>\n'
+}
+
+const scaling = t => ({
+  h: 280, aria: t[0],
+  boxes: [
+    [30, 40, 190, 150, C.row, t[1], t[2], t[3]],
+    [420, 30, 150, 66, C.col, 'primary', t[4]],
+    [300, 150, 150, 66, C.cell, t[5] + ' 1', t[6]],
+    [540, 150, 150, 66, C.cell, t[5] + ' 2', t[6]],
+  ],
+  arrows: [[470, 96, 390, 148, t[7], 386, 118], [520, 96, 600, 148, t[7], 608, 118]],
+  captions: [t[8]],
+})
+const roles = t => ({
+  h: 270, aria: t[0],
+  boxes: [
+    [30, 70, 170, 110, C.row, 'employees', t[1], 'salary · manager_id'],
+    [280, 30, 180, 76, C.col, 'staff_directory', t[2]],
+    [530, 30, 160, 76, C.cell, 'staff_reader', 'SELECT (view)'],
+    [530, 150, 160, 76, C.cell, 'finance_reader', t[3]],
+  ],
+  arrows: [[200, 100, 278, 70], [460, 68, 528, 68], [610, 150, 610, 108, t[4], 660, 132], [200, 160, 528, 190, t[5], 360, 196]],
+  captions: [t[6]],
+})
+const trigger = t => ({
+  h: 230, aria: t[0],
+  boxes: [
+    [30, 60, 180, 80, C.col, 'UPDATE', t[1]],
+    [270, 60, 180, 80, C.cell, 'trigger', 'salary_change_log'],
+    [510, 60, 180, 80, C.row, 'salary_audit', t[2]],
+  ],
+  arrows: [[210, 100, 268, 100], [450, 100, 508, 100]],
+  captions: [t[3]],
+})
+const stores = t => ({
+  h: 250, aria: t[0],
+  boxes: [
+    [24, 40, 156, 140, C.col, t[1], 'id | name | floor', ' 1 | Art  | 2', t[5]],
+    [196, 40, 156, 140, C.row, t[2], '{"level": 3,', ' "coins": 40}', t[6]],
+    [368, 40, 156, 140, C.cell, t[3], 'session:42', '→ "Hana"', t[7]],
+    [540, 40, 156, 140, C.muted, t[4], 'Hana — Emre', 'Emre — Marek', t[8]],
+  ],
+  captions: [t[9]],
+})
+const recovery = t => ({
+  h: 240, aria: t[0],
+  boxes: [
+    [30, 50, 170, 90, C.col, t[1], '02:00', t[2]],
+    [275, 50, 170, 90, C.row, t[3], t[4], t[5]],
+    [520, 50, 170, 90, C.cell, t[6], '13:59', t[7]],
+  ],
+  arrows: [[200, 95, 273, 95], [445, 95, 518, 95]],
+  captions: [t[8]],
+})
+
+const more = {
+  en: {
+    scaling: ['One bigger server, or a primary with two read replicas', 'vertical', 'one bigger machine', 'more CPU, memory, disk', 'all writes', 'replica', 'reads only', 'changes', 'Horizontal scaling: a replica can be a moment behind the primary.'],
+    roles: ['A view without salaries read by one role, three columns read by another', 'the whole table', 'no salary column', '+ 3 columns', 'member of', '3 columns', 'Each role can reach only what an arrow gives it.'],
+    trigger: ['An update fires a trigger that writes an audit row', 'SET salary = …', 'who, when, old, new', 'Change and note are one transaction: both happen or neither does.'],
+    stores: ['Four shapes of storing data: table, document, key-value and graph', 'relational', 'document', 'key-value', 'graph', 'rules, joins', 'shape varies', 'one fast lookup', 'follow links', 'Choose by the question you must answer, not by fashion.'],
+    recovery: ['A nightly full backup, then the log of changes, then a chosen moment', 'full backup', 'the whole database', 'WAL', 'every change since', 'kept in order', 'restore to', 'just before the mistake', 'Backup + log = the database as it was at any minute in between.'],
+  },
+  tr: {
+    scaling: ['Ya daha büyük tek sunucu, ya da iki okuma kopyalı bir primary', 'dikey', 'daha büyük bir makine', 'daha çok CPU, bellek, disk', 'bütün yazmalar', 'kopya', 'yalnız okuma', 'değişiklikler', 'Yatay ölçekleme: kopya primary\'nin bir an gerisinde olabilir.'],
+    roles: ['Maaşsız view bir rol tarafından, üç sütun başka bir rol tarafından okunuyor', 'tablonun tamamı', 'maaş sütunu yok', '+ 3 sütun', 'üyesi', '3 sütun', 'Her rol yalnızca bir okun verdiği yere ulaşabilir.'],
+    trigger: ['Bir güncelleme, denetim satırı yazan trigger\'ı tetikler', 'SET salary = …', 'kim, ne zaman, eski, yeni', 'Değişiklik ve not tek transaction: ya ikisi de olur ya hiçbiri.'],
+    stores: ['Veri saklamanın dört biçimi: tablo, belge, anahtar-değer ve çizge', 'ilişkisel', 'belge', 'anahtar-değer', 'çizge', 'kurallar, join', 'biçim değişir', 'tek hızlı arama', 'bağları izle', 'Modaya göre değil, cevaplaman gereken soruya göre seç.'],
+    recovery: ['Gece alınan tam yedek, ardından değişiklik günlüğü, ardından seçilen an', 'tam yedek', 'veritabanının tamamı', 'WAL', 'o günden beri', 'sırayla saklanır', 'şuraya dön', 'hatadan hemen önce', 'Yedek + günlük = aradaki herhangi bir dakikadaki veritabanı.'],
+  },
+}
+const day26 = fileURLToPath(new URL('../../days/day26-explain-and-large-data/', import.meta.url))
+const day27 = fileURLToPath(new URL('../../days/day27-views-roles-and-grant/', import.meta.url))
+const day28 = fileURLToPath(new URL('../../days/day28-functions-and-triggers/', import.meta.url))
+const day29 = fileURLToPath(new URL('../../days/day29-jsonb-nosql-cap/', import.meta.url))
+const day30 = fileURLToPath(new URL('../../days/day30-backup-migrations-and-cloud/', import.meta.url))
+for (const [lang, t] of Object.entries(more)) {
+  const suffix = lang === 'en' ? '' : `.${lang}`
+  writeFileSync(`${day26}scaling${suffix}.svg`, boxes(scaling(t.scaling)))
+  writeFileSync(`${day27}roles${suffix}.svg`, boxes(roles(t.roles)))
+  writeFileSync(`${day28}trigger${suffix}.svg`, boxes(trigger(t.trigger)))
+  writeFileSync(`${day29}stores${suffix}.svg`, boxes(stores(t.stores)))
+  writeFileSync(`${day30}recovery${suffix}.svg`, boxes(recovery(t.recovery)))
+}
 console.log('✓ diagrams written to', day01)
