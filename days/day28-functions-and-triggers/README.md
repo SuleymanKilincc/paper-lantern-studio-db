@@ -101,7 +101,7 @@ CREATE PROCEDURE give_raise(p_employee_id integer, p_percent numeric)
 LANGUAGE plpgsql
 AS $$
 BEGIN
-    IF p_percent <= 0 OR p_percent > 30 THEN
+    IF p_percent IS NULL OR p_percent <= 0 OR p_percent > 30 THEN
         RAISE EXCEPTION 'raise must be between 0 and 30 percent, got %', p_percent;
     END IF;
 
@@ -121,6 +121,7 @@ SELECT full_name, salary FROM employees WHERE employee_id = 4;
 ```
 
 - `give_raise` refuses a silly percentage and an employee without a salary. Every program that uses it gets the same rules.
+- `IS NULL` is there on purpose: `NULL <= 0` is unknown, not true (Day 2). Without it, `CALL give_raise(4, NULL)` would set the salary to NULL.
 - `RAISE EXCEPTION` stops the whole statement, and with it the transaction.
 
 ### Step 4 — a place for the notes
