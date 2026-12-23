@@ -1,0 +1,167 @@
+{
+  "day": 26,
+  "week": 4,
+  "title": {
+    "en": "EXPLAIN and large data",
+    "tr": "EXPLAIN ve büyük veri"
+  },
+  "sql": [
+    "01_players.sql",
+    "02_one_lookup_per_player.sql",
+    "03_one_join.sql",
+    "04_function_on_a_column.sql",
+    "05_summary_table.sql",
+    "06_stale_and_refresh.sql"
+  ],
+  "summary": {
+    "en": "The dashboard is slow: read a plan with EXPLAIN ANALYZE, find the wasted work, and decide when keeping a ready-made total is worth it.",
+    "tr": "Pano yavaş: EXPLAIN ANALYZE ile planı oku, boşa giden işi bul ve hazır bir toplam tutmanın ne zaman değdiğine karar ver."
+  },
+  "concepts": {
+    "en": [
+      "EXPLAIN ANALYZE",
+      "estimated vs actual rows",
+      "loops",
+      "Rows Removed by Filter",
+      "function on an indexed column",
+      "denormalisation",
+      "vertical and horizontal scaling",
+      "read replica"
+    ],
+    "tr": [
+      "EXPLAIN ANALYZE",
+      "tahmini ve gerçek satır sayısı",
+      "loops",
+      "Rows Removed by Filter",
+      "indeksli sütuna fonksiyon",
+      "denormalizasyon",
+      "dikey ve yatay ölçekleme",
+      "okuma kopyası (read replica)"
+    ]
+  },
+  "quiz": [
+    {
+      "question": {
+        "en": "What does `EXPLAIN ANALYZE` do that `EXPLAIN` does not?",
+        "tr": "`EXPLAIN ANALYZE`, `EXPLAIN`'in yapmadığı neyi yapar?"
+      },
+      "options": [
+        {
+          "en": "It runs the statement and reports what really happened",
+          "tr": "Komutu çalıştırır ve gerçekte ne olduğunu raporlar"
+        },
+        {
+          "en": "It creates the missing indexes",
+          "tr": "Eksik indeksleri oluşturur"
+        },
+        {
+          "en": "It updates the statistics",
+          "tr": "İstatistikleri günceller"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "It really runs the statement, so it shows actual row counts and loops next to the estimates. A `DELETE` really deletes.",
+        "tr": "Komutu gerçekten çalıştırır; tahminlerin yanında gerçek satır sayısını ve loops değerini gösterir. Bir `DELETE` gerçekten siler."
+      }
+    },
+    {
+      "question": {
+        "en": "A plan line says `loops=20000`. What does it mean?",
+        "tr": "Planda bir satır `loops=20000` diyor. Ne demek?"
+      },
+      "options": [
+        {
+          "en": "The table has 20 000 rows",
+          "tr": "Tabloda 20 000 satır var"
+        },
+        {
+          "en": "That step ran 20 000 times",
+          "tr": "O adım 20 000 kez çalıştı"
+        },
+        {
+          "en": "The query is stuck in a loop",
+          "tr": "Sorgu sonsuz döngüde"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The step ran 20 000 times, once for every row of the step above it. Its other numbers are per run.",
+        "tr": "Adım, üstündeki adımın her satırı için bir kez olmak üzere 20 000 kez çalıştı. Diğer sayıları tek çalışma içindir."
+      }
+    },
+    {
+      "question": {
+        "en": "Why could `started_at::date = '2027-09-10'` not use the index on `started_at`?",
+        "tr": "`started_at::date = '2027-09-10'` neden `started_at` indeksini kullanamadı?"
+      },
+      "options": [
+        {
+          "en": "Dates cannot be indexed",
+          "tr": "Tarihler indekslenemez"
+        },
+        {
+          "en": "The table is too small",
+          "tr": "Tablo çok küçük"
+        },
+        {
+          "en": "The index is sorted by `started_at`, not by the result of a function on it",
+          "tr": "İndeks `started_at`'e göre sıralı, ona uygulanan fonksiyonun sonucuna göre değil"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The index knows the order of `started_at`, not of `started_at::date`. Write the condition as a range on the bare column.",
+        "tr": "İndeks `started_at`'in sırasını bilir, `started_at::date`'in değil. Koşulu yalın sütun üzerinde bir aralık olarak yaz."
+      }
+    },
+    {
+      "question": {
+        "en": "What is the price of a summary table such as `daily_play_stats`?",
+        "tr": "`daily_play_stats` gibi bir özet tablonun bedeli nedir?"
+      },
+      "options": [
+        {
+          "en": "Queries on it become slower",
+          "tr": "Üzerindeki sorgular yavaşlar"
+        },
+        {
+          "en": "It can be out of date and must be refreshed",
+          "tr": "Güncelliğini yitirebilir, yenilenmesi gerekir"
+        },
+        {
+          "en": "It removes the original rows",
+          "tr": "Asıl satırları siler"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "It is a second copy of a fact. Somebody must keep it up to date, or it answers with old numbers.",
+        "tr": "Bilginin ikinci bir kopyasıdır. Birinin onu güncel tutması gerekir, yoksa eski sayılarla cevap verir."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: player_totals has one row for every player who has played",
+        "tr": "Görev 1: player_totals tablosunda oynayan her oyuncu için bir satır var"
+      },
+      "sql": "SELECT (SELECT count(*) FROM player_totals) = (SELECT count(DISTINCT player_id) FROM play_sessions) AND (SELECT count(DISTINCT player_id) FROM player_totals) = (SELECT count(*) FROM player_totals)"
+    },
+    {
+      "label": {
+        "en": "Task 2: the totals still match the sessions after the new session",
+        "tr": "Görev 2: yeni oturumdan sonra toplamlar hâlâ oturumlarla aynı"
+      },
+      "sql": "SELECT (SELECT sum(minutes) FROM player_totals) = (SELECT sum(minutes) FROM play_sessions) AND (SELECT count(*) FROM play_sessions) > 100001"
+    },
+    {
+      "label": {
+        "en": "Task 3: an index that serves started_at::date",
+        "tr": "Görev 3: started_at::date sorgusuna yarayan bir indeks"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'play_sessions' AND indexdef ILIKE '%((started_at)::date)%')"
+    }
+  ]
+}

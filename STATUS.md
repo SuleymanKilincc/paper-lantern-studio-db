@@ -4,12 +4,12 @@ Quick snapshot for the next session. Rules and full workflow live in [AGENTS.md]
 
 ## Current state
 
-- **Course:** 31 lessons, Day 0–Day 30; **Days 0–25 written**. **Next: Day 26** — `EXPLAIN ANALYZE`, large data, denormalisation trade-offs, ☁️ scaling box.
-- **Site:** `web/` (Vite 5, React 18, TypeScript, Tailwind 4, PGlite). `npm run build` passes: 26 day folders, 290 file-backed SQL blocks match.
-- **Hosting:** the live site is served by **Cloudflare** (`web/wrangler.jsonc`); `netlify.toml` is a leftover of the earlier host.
-- **Branch:** `main`. Never push/deploy without the owner's explicit approval (a push to `main` leads to a deployment). Days 21–25 are committed, **not pushed**.
+- **Course:** 31 lessons, Day 0–Day 30; **all 31 written**. Left from the roadmap: the two bonus items (🎓 Databases in the cloud, Final project) and the site extras (taster query, status card, progress bar, badges).
+- **Site:** `web/` (Vite 5, React 18, TypeScript, Tailwind 4, PGlite). `npm run build` passes: 31 day folders.
+- **Hosting:** the live site is served by **Cloudflare** (`web/wrangler.jsonc`); `netlify.toml` is a leftover of the earlier host. Days 0–25 are live (PR #1 merged). The Cloudflare check on non-main branches is red (preview build at the repo root); production builds from `main` work.
+- **Branch:** Days 26–30 are on `days-26-30`, not pushed. Never push/deploy without the owner's explicit approval (a push to `main` leads to a deployment).
 - **Engines differ:** Docker is PostgreSQL 16; PGlite 0.6.1 in the browser reports PostgreSQL 19. Query plans can differ (Day 25 explains skip scan), so check plan lessons in both.
-- **Docker:** `tools/verify_day.sh` needs Docker Desktop (`company-postgres`, port 5433).
+- **Docker:** `tools/verify_day.sh` needs Docker Desktop (`company-postgres`, port 5433). Roles created on Day 27 are server-wide, so they survive the schema wipe (the step creates them only if missing).
 
 ## Recent days (all EN + TR)
 
@@ -88,8 +88,16 @@ npm run dev --prefix web -- --port 5173
 - `make-diagrams.mjs` rewrites Day 1 SVGs too; restore `days/day01-your-first-table/` after running it.
 - Never push/deploy without explicit approval.
 
-## Next session checklist (Day 26)
+## Days 26–30
 
-1. Read ROADMAP Day 26 and the cloud thread (scaling box).
-2. Build on `play_sessions`; keep the browser replay fast (all days replay on every lesson).
-3. Follow the AGENTS.md workflow, then update this file.
+| Day | Folder | Lesson focus | Challenge (optional) |
+|----:|--------|--------------|----------------------|
+| 26 | `day26-explain-and-large-data/` | `EXPLAIN ANALYZE`, loops, function on a column, summary table, scaling | `player_totals`, expression index |
+| 27 | `day27-views-roles-and-grant/` | views, roles, column grants, SQL injection, parameters | `department_headcount`, `report_reader` |
+| 28 | `day28-functions-and-triggers/` | functions, procedure, trigger, audit table | `headcount()`, `no_pay_cut` |
+| 29 | `day29-jsonb-nosql-cap/` | JSONB, GIN, NoSQL, CAP, BASE | badge, expression index, inventory |
+| 30 | `day30-backup-migrations-and-cloud/` | migrations, backup/restore, manifest, PITR; final crisis | migration 2, `player_overview`, `support_reader` |
+
+Tables added: `players` (20 000) and `daily_play_stats` (26), views and roles `staff_reader`, `finance_reader` (27), `salary_audit` and trigger `salary_change_log` (28), `player_saves` (29), `schema_migrations`, `move_manifest`, schema `restored` and `players.status` (30). `play_sessions` has 100 001 rows from Day 26 on.
+
+Tested: `verify_day.sh` 26–30 on PostgreSQL 16; in the browser "Run all steps" (11–16 s), errors on purpose, checks 0 of 3 before and 3 of 3 after the challenge solutions.

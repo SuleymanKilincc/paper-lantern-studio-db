@@ -1,0 +1,167 @@
+{
+  "day": 27,
+  "week": 4,
+  "title": {
+    "en": "Views, roles and GRANT",
+    "tr": "View, roller ve GRANT"
+  },
+  "sql": [
+    "01_view.sql",
+    "02_role.sql",
+    "03_finance.sql",
+    "04_who_can_do_what.sql",
+    "05_injection.sql",
+    "06_parameters.sql"
+  ],
+  "summary": {
+    "en": "Give people the data they need and no more: views, roles and GRANT, and why user input must travel as a parameter, never glued into SQL.",
+    "tr": "İnsanlara ihtiyaç duydukları veriyi ver, fazlasını değil: view'ler, roller ve GRANT; kullanıcı girdisinin neden SQL'e yapıştırılmayıp parametre olarak gönderilmesi gerektiği."
+  },
+  "concepts": {
+    "en": [
+      "view",
+      "role",
+      "GRANT and REVOKE",
+      "column privileges",
+      "role membership",
+      "least privilege",
+      "SQL injection",
+      "parameterised query"
+    ],
+    "tr": [
+      "view",
+      "rol",
+      "GRANT ve REVOKE",
+      "sütun yetkisi",
+      "rol üyeliği",
+      "en az yetki",
+      "SQL injection",
+      "parametreli sorgu"
+    ]
+  },
+  "quiz": [
+    {
+      "question": {
+        "en": "What does a view store?",
+        "tr": "Bir view ne saklar?"
+      },
+      "options": [
+        {
+          "en": "A copy of the rows",
+          "tr": "Satırların bir kopyasını"
+        },
+        {
+          "en": "The query, not the rows",
+          "tr": "Satırları değil, sorguyu"
+        },
+        {
+          "en": "Only the column names",
+          "tr": "Yalnızca sütun adlarını"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "A view is a saved query. Every time it is read, the query runs on the current rows.",
+        "tr": "View kaydedilmiş bir sorgudur. Her okunduğunda sorgu güncel satırlar üzerinde çalışır."
+      }
+    },
+    {
+      "question": {
+        "en": "`staff_reader` may read the view but not `employees`. Why does reading the view work?",
+        "tr": "`staff_reader` view'i okuyabiliyor ama `employees`'i okuyamıyor. View'i okumak neden çalışıyor?"
+      },
+      "options": [
+        {
+          "en": "A view reads the table with its owner's rights",
+          "tr": "View tabloyu sahibinin yetkisiyle okur"
+        },
+        {
+          "en": "Views ignore all privileges",
+          "tr": "View'ler bütün yetkileri yok sayar"
+        },
+        {
+          "en": "The view has its own copy of the data",
+          "tr": "View'in verinin kendi kopyası vardır"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "By default a view reads its tables with the rights of the view's owner, so the reader only needs rights on the view.",
+        "tr": "Varsayılan olarak view, tablolarını view sahibinin yetkisiyle okur; okuyanın yalnızca view üzerinde yetkiye ihtiyacı vardır."
+      }
+    },
+    {
+      "question": {
+        "en": "How does a parameterised query stop SQL injection?",
+        "tr": "Parametreli sorgu SQL injection'ı nasıl engeller?"
+      },
+      "options": [
+        {
+          "en": "It removes quotes from the input",
+          "tr": "Girdideki tırnakları siler"
+        },
+        {
+          "en": "It hides the error messages",
+          "tr": "Hata mesajlarını gizler"
+        },
+        {
+          "en": "The value travels apart from the SQL, so it is never read as SQL",
+          "tr": "Değer SQL'den ayrı gider, hiçbir zaman SQL olarak okunmaz"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The statement is parsed first and the value is filled in afterwards. A value cannot change the shape of the query.",
+        "tr": "Komut önce çözümlenir, değer sonradan yerine konur. Bir değer sorgunun biçimini değiştiremez."
+      }
+    },
+    {
+      "question": {
+        "en": "What does the principle of least privilege ask?",
+        "tr": "En az yetki ilkesi ne ister?"
+      },
+      "options": [
+        {
+          "en": "Each role gets only what its job needs",
+          "tr": "Her rol yalnızca işinin gerektirdiğini alsın"
+        },
+        {
+          "en": "Only one person may use the database",
+          "tr": "Veritabanını yalnızca bir kişi kullansın"
+        },
+        {
+          "en": "Everyone reads, nobody writes",
+          "tr": "Herkes okusun, kimse yazmasın"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Then a mistake or a stolen password can reach only a small part of the data.",
+        "tr": "Böylece bir hata ya da çalınan bir parola verinin yalnızca küçük bir kısmına ulaşabilir."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: the view department_headcount exists and has one row per department",
+        "tr": "Görev 1: department_headcount view'i var ve her departman için bir satır veriyor"
+      },
+      "sql": "SELECT (SELECT count(*) FROM department_headcount) = (SELECT count(*) FROM departments)"
+    },
+    {
+      "label": {
+        "en": "Task 2: the role report_reader can read that view",
+        "tr": "Görev 2: report_reader rolü bu view'i okuyabiliyor"
+      },
+      "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'report_reader') THEN coalesce(has_table_privilege('report_reader', to_regclass('public.department_headcount')::oid, 'SELECT'), false) ELSE false END"
+    },
+    {
+      "label": {
+        "en": "Task 3: report_reader cannot read the employees table",
+        "tr": "Görev 3: report_reader employees tablosunu okuyamıyor"
+      },
+      "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'report_reader') THEN NOT has_any_column_privilege('report_reader', 'public.employees', 'SELECT') ELSE false END"
+    }
+  ]
+}

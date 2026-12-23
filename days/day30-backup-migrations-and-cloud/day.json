@@ -1,0 +1,169 @@
+{
+  "day": 30,
+  "week": 4,
+  "crisis": true,
+  "title": {
+    "en": "Backup, migrations and the cloud",
+    "tr": "Yedekleme, migration ve bulut"
+  },
+  "sql": [
+    "01_migration_log.sql",
+    "02_migration_1.sql",
+    "03_manifest.sql",
+    "04_restore_rehearsal.sql",
+    "05_find_the_difference.sql"
+  ],
+  "summary": {
+    "en": "The database moves to a new server: migrations with a log, backup and restore, how to check that everything arrived, and point-in-time recovery.",
+    "tr": "Veritabanı yeni bir sunucuya taşınıyor: kayıtlı migration'lar, yedek alıp geri yükleme, her şeyin vardığını kontrol etme ve zamanda bir noktaya dönüş."
+  },
+  "concepts": {
+    "en": [
+      "migration",
+      "schema_migrations table",
+      "transactional DDL",
+      "pg_dump and pg_restore",
+      "roles are not in a dump",
+      "restore test",
+      "WAL",
+      "point-in-time recovery",
+      "managed database"
+    ],
+    "tr": [
+      "migration",
+      "schema_migrations tablosu",
+      "transaction içinde DDL",
+      "pg_dump ve pg_restore",
+      "roller dökümde yoktur",
+      "geri yükleme testi",
+      "WAL",
+      "zamanda bir noktaya dönüş (PITR)",
+      "yönetilen veritabanı"
+    ]
+  },
+  "quiz": [
+    {
+      "question": {
+        "en": "What is a migration?",
+        "tr": "Migration nedir?"
+      },
+      "options": [
+        {
+          "en": "Copying the database to a new disk",
+          "tr": "Veritabanını yeni bir diske kopyalamak"
+        },
+        {
+          "en": "A numbered, repeatable change to the schema or data",
+          "tr": "Şemada ya da veride numaralı, tekrarlanabilir bir değişiklik"
+        },
+        {
+          "en": "Deleting old rows",
+          "tr": "Eski satırları silmek"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Each change is written as a script with a number, and the database records which ones it already has.",
+        "tr": "Her değişiklik numaralı bir betik olarak yazılır ve veritabanı hangilerini zaten aldığını kaydeder."
+      }
+    },
+    {
+      "question": {
+        "en": "Why did the failing migration leave no `nickname` column?",
+        "tr": "Başarısız migration neden geride `nickname` sütunu bırakmadı?"
+      },
+      "options": [
+        {
+          "en": "The transaction was rolled back as a whole",
+          "tr": "Transaction bütünüyle geri alındı"
+        },
+        {
+          "en": "`ALTER TABLE` never really runs",
+          "tr": "`ALTER TABLE` aslında hiç çalışmaz"
+        },
+        {
+          "en": "PostgreSQL deletes new columns at night",
+          "tr": "PostgreSQL yeni sütunları gece siler"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "In PostgreSQL schema changes are transactional too, so a half-done migration does not exist.",
+        "tr": "PostgreSQL'de şema değişiklikleri de transaction'a bağlıdır; yarım kalmış bir migration olmaz."
+      }
+    },
+    {
+      "question": {
+        "en": "What does `pg_dump` of one database leave out?",
+        "tr": "Tek bir veritabanının `pg_dump`'ı neyi içermez?"
+      },
+      "options": [
+        {
+          "en": "The indexes",
+          "tr": "İndeksleri"
+        },
+        {
+          "en": "The rows",
+          "tr": "Satırları"
+        },
+        {
+          "en": "The roles, which belong to the whole server",
+          "tr": "Bütün sunucuya ait olan rolleri"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Roles live in the server, not in one database. Dump them separately with `pg_dumpall`.",
+        "tr": "Roller tek bir veritabanında değil, sunucuda yaşar. Onları `pg_dumpall` ile ayrıca dök."
+      }
+    },
+    {
+      "question": {
+        "en": "When is a backup proven to work?",
+        "tr": "Bir yedeğin çalıştığı ne zaman kanıtlanmış olur?"
+      },
+      "options": [
+        {
+          "en": "When the file is large",
+          "tr": "Dosya büyük olduğunda"
+        },
+        {
+          "en": "When it has been restored and checked",
+          "tr": "Geri yüklenip kontrol edildiğinde"
+        },
+        {
+          "en": "When the command printed no error",
+          "tr": "Komut hata yazmadığında"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "A backup that was never restored is a hope, not a backup.",
+        "tr": "Hiç geri yüklenmemiş bir yedek, yedek değil umuttur."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: migration 2 is recorded and players has newsletter (boolean, NOT NULL, default false)",
+        "tr": "Görev 1: 2. migration kayıtlı ve players tablosunda newsletter var (boolean, NOT NULL, varsayılan false)"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM schema_migrations WHERE version = 2) AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'players' AND column_name = 'newsletter' AND data_type = 'boolean' AND is_nullable = 'NO' AND column_default = 'false')"
+    },
+    {
+      "label": {
+        "en": "Task 2: the view player_overview has one row for every player",
+        "tr": "Görev 2: player_overview view'i her oyuncu için bir satır veriyor"
+      },
+      "sql": "SELECT (SELECT count(*) FROM player_overview) = (SELECT count(*) FROM players) AND (SELECT sum(minutes) FROM player_overview) = (SELECT sum(minutes) FROM play_sessions)"
+    },
+    {
+      "label": {
+        "en": "Task 3: the role support_reader reads the view but not players",
+        "tr": "Görev 3: support_reader rolü view'i okuyor ama players'ı okuyamıyor"
+      },
+      "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'support_reader') THEN coalesce(has_table_privilege('support_reader', to_regclass('public.player_overview')::oid, 'SELECT'), false) AND NOT has_any_column_privilege('support_reader', 'public.players', 'SELECT') ELSE false END"
+    }
+  ]
+}

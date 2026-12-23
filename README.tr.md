@@ -39,6 +39,11 @@ PostgreSQL'i ve daha önemlisi **veritabanlarının neden böyle tasarlandığı
 | 23 | [İzolasyon ve MVCC](days/day23-isolation-and-mvcc/README.tr.md) | İki muhasebeci, tek bütçe: satır sürümleri, yalıtım seviyeleri, write skew, yeniden deneme |
 | 24 | [Kayıp güncelleme, kilitler, deadlock](days/day24-locks-and-deadlock/README.tr.md) | 4. dalga: 200 kişi, tek limit; FOR UPDATE, deadlock, kilit sırası |
 | 25 | [İndeksler](days/day25-indexes/README.tr.md) | Oyun yayında: 100 000 oturum; B-tree, bileşik, kapsayan, kısmi indeksler ve bedelleri |
+| 26 | [EXPLAIN ve büyük veri](days/day26-explain-and-large-data/README.tr.md) | Pano neden yavaş? EXPLAIN ANALYZE, loops, indeksi devre dışı bırakan fonksiyon, özet tablo, ölçekleme |
+| 27 | [View, roller ve GRANT](days/day27-views-roles-and-grant/README.tr.md) | Maaşsız personel listesi; roller, GRANT, SQL injection ve parametreler |
+| 28 | [Fonksiyonlar ve trigger'lar](days/day28-functions-and-triggers/README.tr.md) | Bu maaşı kim değiştirdi? Fonksiyonlar, procedure, trigger ve denetim tablosu |
+| 29 | [JSONB, NoSQL, CAP](days/day29-jsonb-nosql-cap/README.tr.md) | JSONB ile kayıt dosyaları ve GIN indeksi; belge ve anahtar-değer depoları, CAP, BASE |
+| 30 | [🔥 Yedekleme, migration ve bulut](days/day30-backup-migrations-and-cloud/README.tr.md) | Yeni sunucuya taşınma: migration, pg_dump ve geri yükleme, her şeyin vardığını kontrol etme, zamanda bir noktaya dönüş |
 
 Yeni günler yolda; plan için [yol haritasına](ROADMAP.md), karakterler için [kadroya](CAST.md) bak (İngilizce).
 

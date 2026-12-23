@@ -58,7 +58,7 @@ days/day16-inner-join/
 ```
 
 - `answer` is the index of the correct option. The website does **not** shuffle options, so vary the position of the correct answer from question to question (Days 12 to 17 once had it first every time, and learners can guess that).
-- A **check** is a read-only `SELECT` whose first column is a boolean: `true` means the task is done. Checks run against the learner's own in-browser database. Use `to_regclass('public.x') IS NOT NULL` for "table exists" so a missing table does not error. Errors 42P01 and 42703 are shown as "Not yet". The content check allows SELECT only.
+- A **check** is a read-only `SELECT` whose first column is a boolean: `true` means the task is done. Checks run against the learner's own in-browser database. Use `to_regclass('public.x') IS NOT NULL` for "table exists" so a missing table does not error. Errors 42P01, 42703 and 42883 are shown as "Not yet". The content check allows SELECT only.
 
 ## The workflow for one day
 
@@ -79,7 +79,7 @@ Long jobs (image downloads, big builds) belong in the background.
 
 ## Rules for the SQL files
 
-- Every file runs inside the browser as **one query**, in an implicit transaction. If a file uses a transaction, `BEGIN` must be its **first** statement (`check-content.mjs` enforces it); statements before `BEGIN` would be undone by a later `ROLLBACK`.
+- Every file runs inside the browser as **one query**, in an implicit transaction. If a file uses a transaction, `BEGIN` must be its **first** statement (`check-content.mjs` enforces it; a `BEGIN` inside a `$$` function body does not count); statements before `BEGIN` would be undone by a later `ROLLBACK`.
 - The website replays every earlier day's steps to prepare a later day, so a step must never fail. **Errors on purpose are not SQL steps**: write them as a plain ```sql block in the README **without** a `-- file:` line. They are runnable on the site but not replayed.
 - Identity values are not rolled back, and `ON CONFLICT` consumes identity values, so ids can have gaps.
 - Rows have no order unless `ORDER BY` says so; give every demo query an `ORDER BY`.
@@ -124,6 +124,8 @@ Each day builds on the previous days' tables. Change a table only through a day'
 
 Days 18–20 are read-only query lessons: their steps add no tables or rows, so the state above is still the state after Day 20. They only leave optional challenge tables: `dept_report` (18), `no_project` (19) and `org_levels` (20).
 
+Days 26–30 add `players`, `daily_play_stats`, two roles and a view, `salary_audit` with a trigger (from Day 28 every salary change is logged), `player_saves`, `schema_migrations` and `move_manifest`; details in STATUS.md.
+
 Days 21–25 add: eight hires including Omar, Zeynep and Burak (21), budget transfers (22), 200 hires and `salary_budget` (24), `play_sessions` with indexes (25). Details in STATUS.md.
 
 The browser engine (PGlite) is a newer PostgreSQL than the Docker one (16), so query plans can differ.
@@ -157,4 +159,4 @@ Optional challenge tables that a learner may have created: `pay_review` (15), `k
 
 ## What is next
 
-Days 0–25 are written and committed; **Day 26 (`EXPLAIN ANALYZE` and large data)** is next. See ROADMAP.md: rows still marked ⏳ are the days to write, in order, and STATUS.md for the current snapshot. Planned extras for the site: an optional taster query at the end of Day 0, a studio status card, a progress bar of 30 lanterns, badges, the cloud boxes on Days 26–30 and a bonus day "Databases in the cloud".
+All days, 0–30, are written. What is left in ROADMAP.md are the bonus items (marked ⏳); see STATUS.md for the current snapshot. Planned extras for the site: an optional taster query at the end of Day 0, a studio status card, a progress bar of 30 lanterns, badges, the cloud boxes on Days 26–30 and a bonus day "Databases in the cloud".
