@@ -1,0 +1,167 @@
+{
+  "day": 28,
+  "week": 4,
+  "title": {
+    "en": "Functions and triggers",
+    "tr": "Fonksiyonlar ve trigger'lar"
+  },
+  "sql": [
+    "01_sql_function.sql",
+    "02_plpgsql_function.sql",
+    "03_procedure.sql",
+    "04_audit_table.sql",
+    "05_trigger.sql",
+    "06_who_changed_it.sql"
+  ],
+  "summary": {
+    "en": "Put rules inside the database: SQL and PL/pgSQL functions, a procedure, and a trigger that writes down every salary change by itself.",
+    "tr": "Kuralları veritabanının içine koy: SQL ve PL/pgSQL fonksiyonları, bir procedure ve her maaş değişikliğini kendiliğinden not eden bir trigger."
+  },
+  "concepts": {
+    "en": [
+      "SQL function",
+      "PL/pgSQL",
+      "procedure and CALL",
+      "RAISE EXCEPTION",
+      "trigger",
+      "OLD and NEW",
+      "audit table",
+      "hidden logic"
+    ],
+    "tr": [
+      "SQL fonksiyonu",
+      "PL/pgSQL",
+      "procedure ve CALL",
+      "RAISE EXCEPTION",
+      "trigger",
+      "OLD ve NEW",
+      "denetim (audit) tablosu",
+      "gizli mantık"
+    ]
+  },
+  "quiz": [
+    {
+      "question": {
+        "en": "How does a procedure differ from a function here?",
+        "tr": "Burada procedure ile fonksiyonun farkı nedir?"
+      },
+      "options": [
+        {
+          "en": "A procedure is run with `CALL`; a function is used inside a query",
+          "tr": "Procedure `CALL` ile çalıştırılır; fonksiyon bir sorgunun içinde kullanılır"
+        },
+        {
+          "en": "A function cannot use `IF`",
+          "tr": "Fonksiyonda `IF` kullanılamaz"
+        },
+        {
+          "en": "A procedure cannot change data",
+          "tr": "Procedure veri değiştiremez"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "A function returns a value that a query uses. A procedure is an action you call.",
+        "tr": "Fonksiyon bir sorgunun kullandığı bir değer döndürür. Procedure çağırdığın bir iştir."
+      }
+    },
+    {
+      "question": {
+        "en": "Why is a trigger better than asking every program to write the audit row?",
+        "tr": "Her programdan denetim satırı yazmasını istemek yerine trigger neden daha iyidir?"
+      },
+      "options": [
+        {
+          "en": "It is faster than any program",
+          "tr": "Her programdan hızlıdır"
+        },
+        {
+          "en": "It runs for every change, whoever makes it",
+          "tr": "Değişikliği kim yaparsa yapsın çalışır"
+        },
+        {
+          "en": "It cannot be removed",
+          "tr": "Kaldırılamaz"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The rule lives next to the data, so a script, an app and a person at a keyboard are all recorded.",
+        "tr": "Kural verinin yanında durur; bir betik de, bir uygulama da, klavye başındaki bir insan da kaydedilir."
+      }
+    },
+    {
+      "question": {
+        "en": "In an `UPDATE` trigger, what are `OLD` and `NEW`?",
+        "tr": "`UPDATE` trigger'ında `OLD` ve `NEW` nedir?"
+      },
+      "options": [
+        {
+          "en": "Two copies of the table",
+          "tr": "Tablonun iki kopyası"
+        },
+        {
+          "en": "The first and last row of the table",
+          "tr": "Tablonun ilk ve son satırı"
+        },
+        {
+          "en": "The row before and after the change",
+          "tr": "Satırın değişiklikten önceki ve sonraki hâli"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "`OLD` is the row as it was, `NEW` is the row as it will be.",
+        "tr": "`OLD` satırın önceki hâli, `NEW` sonraki hâlidir."
+      }
+    },
+    {
+      "question": {
+        "en": "What is a risk of putting much logic into triggers?",
+        "tr": "Trigger'lara çok mantık koymanın riski nedir?"
+      },
+      "options": [
+        {
+          "en": "Work happens that nobody sees in the statement they wrote",
+          "tr": "Yazdığın komutta görünmeyen işler yapılır"
+        },
+        {
+          "en": "Triggers only work on Mondays",
+          "tr": "Trigger'lar yalnızca bazı günler çalışır"
+        },
+        {
+          "en": "The tables lose their keys",
+          "tr": "Tablolar anahtarlarını kaybeder"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "A simple `UPDATE` may then do surprising things and be slow for no visible reason. Keep triggers small.",
+        "tr": "Basit bir `UPDATE` o zaman şaşırtıcı şeyler yapabilir ve görünür bir neden olmadan yavaşlayabilir. Trigger'ları küçük tut."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": {
+        "en": "Task 1: headcount(text) returns the number of people in a department",
+        "tr": "Görev 1: headcount(text) bir departmandaki kişi sayısını veriyor"
+      },
+      "sql": "SELECT headcount('QA') = (SELECT count(*) FROM employees AS e JOIN departments AS d ON d.department_id = e.department_id WHERE d.department_name = 'QA') AND headcount('Art') = (SELECT count(*) FROM employees AS e JOIN departments AS d ON d.department_id = e.department_id WHERE d.department_name = 'Art')"
+    },
+    {
+      "label": {
+        "en": "Task 2: a BEFORE UPDATE trigger named no_pay_cut guards employees",
+        "tr": "Görev 2: no_pay_cut adlı bir BEFORE UPDATE trigger'ı employees tablosunu koruyor"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid = 'public.employees'::regclass AND tgname = 'no_pay_cut' AND (tgtype & 19) = 19)"
+    },
+    {
+      "label": {
+        "en": "Task 3: its function refuses with an error",
+        "tr": "Görev 3: fonksiyonu hata vererek reddediyor"
+      },
+      "sql": "SELECT EXISTS (SELECT 1 FROM pg_trigger AS t JOIN pg_proc AS p ON p.oid = t.tgfoid WHERE t.tgrelid = 'public.employees'::regclass AND t.tgname = 'no_pay_cut' AND p.prosrc ILIKE '%raise exception%')"
+    }
+  ]
+}
