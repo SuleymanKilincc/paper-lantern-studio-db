@@ -39,6 +39,11 @@ Learn PostgreSQL and, more importantly, **why databases are designed the way the
 | 23 | [Isolation and MVCC](days/day23-isolation-and-mvcc/README.md) | Two accountants, one budget: row versions, isolation levels, write skew, retry |
 | 24 | [Lost updates, locks, deadlock](days/day24-locks-and-deadlock/README.md) | Hiring wave 4: 200 hires, one limit; FOR UPDATE, deadlock detected, lock order |
 | 25 | [Indexes](days/day25-indexes/README.md) | The game is live: 100 000 play sessions; B-tree, composite, covering, partial indexes and their cost |
+| 26 | [EXPLAIN and large data](days/day26-explain-and-large-data/README.md) | Why is the dashboard slow? EXPLAIN ANALYZE, loops, a function that hides an index, summary tables, scaling |
+| 27 | [Views, roles and GRANT](days/day27-views-roles-and-grant/README.md) | A staff list without salaries; roles, GRANT, SQL injection and parameters |
+| 28 | [Functions and triggers](days/day28-functions-and-triggers/README.md) | Who changed this salary? Functions, a procedure, a trigger and an audit table |
+| 29 | [JSONB, NoSQL, CAP](days/day29-jsonb-nosql-cap/README.md) | Save files as JSONB with a GIN index; document and key-value stores, CAP, BASE |
+| 30 | [🔥 Backup, migrations and the cloud](days/day30-backup-migrations-and-cloud/README.md) | The move to a new server: migrations, pg_dump and restore, checking that everything arrived, point-in-time recovery |
 
 More days are on the way — see the [roadmap](ROADMAP.md) and meet the [cast](CAST.md).
 
