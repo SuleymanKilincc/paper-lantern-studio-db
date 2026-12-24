@@ -19,6 +19,12 @@
   --color-lantern-600: #b96a07;
 }
 
+/* Large screens (a TV, a 4K monitor): grow text and spacing together, up to half again. It follows
+   the width, but never more than the height allows. */
+html {
+  font-size: clamp(100%, calc(100% + (min(100vw, 190vh) - 1700px) / 170), 150%);
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
@@ -179,7 +185,7 @@ body::before {
 .lesson .code-block {
   max-width: 100%;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.6;
   background: #14110e;
   border: 1px solid rgb(255 255 255 / 0.1);

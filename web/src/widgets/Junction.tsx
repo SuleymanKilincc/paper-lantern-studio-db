@@ -116,7 +116,7 @@ export function Junction() {
             ))}
           </div>
         )}
-        <p className="mt-2 font-mono text-[11px] text-stone-600">
+        <p className="mt-2 font-mono text-[0.6875rem] text-stone-600">
           (<span className="text-lantern-300/70">game_id</span>, <span className="text-cyan-300/70">employee_id</span>)
         </p>
       </div>

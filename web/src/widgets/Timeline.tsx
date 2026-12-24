@@ -58,7 +58,7 @@ export function Timeline() {
                 {e.emoji}
               </span>
               <span className={`text-xs font-medium ${sel === i ? 'text-lantern-100' : 'text-stone-300'}`}>{e.title}</span>
-              <span className="font-mono text-[10px] text-stone-500">{e.years}</span>
+              <span className="font-mono text-[0.625rem] text-stone-500">{e.years}</span>
             </button>
           ))}
         </div>

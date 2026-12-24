@@ -121,7 +121,7 @@ export function Dikw() {
         </div>
 
         <div className="min-h-[11rem] rounded-xl border border-lantern-400/25 bg-[#14110e] p-4">
-          <p className="font-mono text-[11px] tracking-[0.18em] text-lantern-300/80 uppercase">
+          <p className="font-mono text-[0.6875rem] tracking-[0.18em] text-lantern-300/80 uppercase">
             {sel + 1} / {c.layers.length} · {layer.name}
           </p>
           {layer.chips ? (

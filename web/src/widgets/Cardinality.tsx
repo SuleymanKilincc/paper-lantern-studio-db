@@ -96,15 +96,15 @@ function Sketch({ a, b, manyA, manyB }: { a: string; b: string; manyA: boolean; 
     <svg viewBox="0 0 360 56" className="mx-auto w-full max-w-sm" role="img" aria-label={`${a} ${manyA ? 'N' : '1'} — ${manyB ? 'N' : '1'} ${b}`}>
       <rect x="1" y="10" width="110" height="36" rx="6" className="fill-white/[0.03] stroke-white/20" />
       <rect x="249" y="10" width="110" height="36" rx="6" className="fill-white/[0.03] stroke-white/20" />
-      <text x="56" y="33" textAnchor="middle" className="fill-stone-100 text-[13px]">{a}</text>
-      <text x="304" y="33" textAnchor="middle" className="fill-stone-100 text-[13px]">{b}</text>
+      <text x="56" y="33" textAnchor="middle" className="fill-stone-100 text-[0.8125rem]">{a}</text>
+      <text x="304" y="33" textAnchor="middle" className="fill-stone-100 text-[0.8125rem]">{b}</text>
       <g className="fill-none stroke-lantern-300" strokeWidth="1.8">
         <path d="M111 28 L249 28" />
         {end(111, 1, manyA)}
         {end(249, -1, manyB)}
       </g>
-      <text x="136" y="16" textAnchor="middle" className="fill-stone-400 font-mono text-[11px]">{manyA ? (manyB ? 'M' : 'N') : '1'}</text>
-      <text x="224" y="16" textAnchor="middle" className="fill-stone-400 font-mono text-[11px]">{manyB ? 'N' : '1'}</text>
+      <text x="136" y="16" textAnchor="middle" className="fill-stone-400 font-mono text-[0.6875rem]">{manyA ? (manyB ? 'M' : 'N') : '1'}</text>
+      <text x="224" y="16" textAnchor="middle" className="fill-stone-400 font-mono text-[0.6875rem]">{manyB ? 'N' : '1'}</text>
     </svg>
   )
 }

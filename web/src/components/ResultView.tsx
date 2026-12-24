@@ -16,7 +16,7 @@ function Grid({ result }: { result: StatementResult }) {
   return (
     <div>
       <div className="overflow-x-auto" onMouseLeave={() => setHover(null)}>
-        <table className="w-full border-collapse font-mono text-[13px]">
+        <table className="w-full border-collapse font-mono text-[0.8125rem]">
           <thead>
             <tr>
               {fields.map((f, c) => (
@@ -77,7 +77,7 @@ export function ResultView({ outcome }: { outcome: RunOutcome }) {
     return (
       <div className="border-t border-rose-400/20 bg-rose-500/[0.07] px-4 py-3 text-sm">
         <p className="font-medium text-rose-300">{t.errorTitle}</p>
-        <p className="mt-1 font-mono text-[13px] text-rose-100">{outcome.error}</p>
+        <p className="mt-1 font-mono text-[0.8125rem] text-rose-100">{outcome.error}</p>
         {outcome.detail && <p className="mt-1 font-mono text-xs text-rose-200/80">DETAIL: {outcome.detail}</p>}
         {outcome.hint && <p className="mt-1 font-mono text-xs text-rose-200/80">HINT: {outcome.hint}</p>}
         <p className="mt-2 text-xs text-stone-400">{t.errorTip}</p>
@@ -91,7 +91,7 @@ export function ResultView({ outcome }: { outcome: RunOutcome }) {
         res.fields.length > 0 ? (
           <Grid key={i} result={res} />
         ) : (
-          <p key={i} className="px-4 py-2 font-mono text-[13px] text-emerald-300">
+          <p key={i} className="px-4 py-2 font-mono text-[0.8125rem] text-emerald-300">
             ✓ {res.command ?? 'OK'}
             {res.command && COUNTED.has(res.command) && res.rowCount !== undefined && (
               <span className="text-stone-400"> · {t.rows(res.rowCount)}</span>

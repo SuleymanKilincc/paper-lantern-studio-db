@@ -20,7 +20,7 @@ function Legend() {
     </span>
   )
   return (
-    <p className="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-stone-500">
+    <p className="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-[0.6875rem] text-stone-500">
       {dot('bg-emerald-400', t.legendNew)}
       {dot('bg-yellow-300', t.legendChanged)}
       {dot('bg-rose-400', t.legendRemoved)}
@@ -39,7 +39,7 @@ function Rows({ table, flash }: { table: TableInfo; flash: Flash }) {
 
   return (
     <div className="overflow-x-auto px-1.5 pb-2">
-      <table className="w-full border-collapse font-mono text-[11px] leading-tight">
+      <table className="w-full border-collapse font-mono text-[0.6875rem] leading-tight">
         <thead>
           <tr>
             {table.columns.map(c => (
@@ -84,7 +84,7 @@ function Rows({ table, flash }: { table: TableInfo; flash: Flash }) {
           ))}
         </tbody>
       </table>
-      {more > 0 && <p className="px-1.5 pt-1.5 text-[11px] text-stone-500">{t.moreRows(more)}</p>}
+      {more > 0 && <p className="px-1.5 pt-1.5 text-[0.6875rem] text-stone-500">{t.moreRows(more)}</p>}
     </div>
   )
 }
@@ -146,13 +146,13 @@ function TableCard({ table, flash }: { table: TableInfo; flash: Flash }) {
       {table.rules.length > 0 && (
         <ul className="border-t border-white/[0.06] px-1.5 py-1.5" aria-label={t.rules}>
           {table.rules.map(rule => (
-            <li key={rule} className={`rounded px-1.5 py-0.5 font-mono text-[11px] break-words text-stone-400 transition-colors duration-700 ${glow(`k:${table.name}:${rule}`)}`}>
+            <li key={rule} className={`rounded px-1.5 py-0.5 font-mono text-[0.6875rem] break-words text-stone-400 transition-colors duration-700 ${glow(`k:${table.name}:${rule}`)}`}>
               {rule}
             </li>
           ))}
         </ul>
       )}
-      {!hasPk && <p className="px-3 pb-2 text-[11px] text-lantern-200/70">{t.noPrimaryKey}</p>}
+      {!hasPk && <p className="px-3 pb-2 text-[0.6875rem] text-lantern-200/70">{t.noPrimaryKey}</p>}
 
       {open && (
         <div className="border-t border-white/[0.06] pt-1.5">

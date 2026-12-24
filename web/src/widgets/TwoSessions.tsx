@@ -58,7 +58,7 @@ export function TwoSessions({ node, children }: ExtraProps & { children?: ReactN
             {[0, 1].map(side => (
               <div
                 key={side}
-                className={`min-w-0 break-words rounded-md px-2 py-1.5 text-[13px] leading-relaxed ${
+                className={`min-w-0 break-words rounded-md px-2 py-1.5 text-[0.8125rem] leading-relaxed ${
                   filled(cells, side) ? (i === shown - 1 ? 'bg-stone-800 ring-1 ring-lantern-400/60' : 'bg-stone-800/60') : ''
                 }`}
               >

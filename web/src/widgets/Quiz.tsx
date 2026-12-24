@@ -35,7 +35,7 @@ export function Quiz({ page }: { page: Page }) {
         const ok = sel === q.answer
         return (
           <div key={qi} className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
-            <p className="text-[15px] leading-snug font-medium text-stone-100">
+            <p className="text-[0.9375rem] leading-snug font-medium text-stone-100">
               {qi + 1}. {q.question[lang]}
             </p>
             <div className="mt-3 grid gap-2" role="radiogroup" aria-label={q.question[lang]}>

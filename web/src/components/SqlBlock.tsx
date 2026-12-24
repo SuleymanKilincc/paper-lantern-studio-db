@@ -20,7 +20,7 @@ export function SqlBlock({ code }: { code: string }) {
   return (
     <div className="not-prose my-5 overflow-hidden rounded-xl border border-white/10 bg-[#14110e]">
       {file && <div className="border-b border-white/[0.06] px-4 py-2 font-mono text-xs text-stone-500">{file}</div>}
-      <pre className="overflow-x-auto px-4 py-3 font-mono text-[13px] leading-relaxed">
+      <pre className="overflow-x-auto px-4 py-3 font-mono text-[0.8125rem] leading-relaxed">
         <code>
           <SqlCode code={body} />
         </code>

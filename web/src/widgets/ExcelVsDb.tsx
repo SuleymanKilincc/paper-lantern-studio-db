@@ -119,7 +119,7 @@ export function ExcelVsDb() {
         </div>
         {mode === 'excel' ? (
           <>
-            <p className="font-mono text-[11px] text-stone-500">{t.file}</p>
+            <p className="font-mono text-[0.6875rem] text-stone-500">{t.file}</p>
             <div className="mt-1.5 flex items-center justify-between rounded-md border border-emerald-400/25 bg-emerald-400/[0.05] px-3 py-2">
               <span className="text-xs text-stone-400">{t.row}</span>
               <span className="font-mono text-2xl font-semibold text-stone-50 tabular-nums" aria-label={`${p.copy} ${t.you}`}>
@@ -145,7 +145,7 @@ export function ExcelVsDb() {
           </>
         ) : (
           <>
-            <p className="font-mono text-[11px] leading-relaxed break-words text-lantern-200/90">{SQL}</p>
+            <p className="font-mono text-[0.6875rem] leading-relaxed break-words text-lantern-200/90">{SQL}</p>
             <button
               onClick={() => hire(who)}
               disabled={p.hired}

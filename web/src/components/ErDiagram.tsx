@@ -74,7 +74,7 @@ export default function ErDiagram({ tables, flash }: { tables: TableInfo[]; flas
 
   return (
     <figure className="rounded-xl border border-white/10 bg-white/[0.02] px-2 pt-2 pb-1.5">
-      <figcaption className="mb-1.5 px-1 font-mono text-[11px] text-stone-500">{t.relationships}</figcaption>
+      <figcaption className="mb-1.5 px-1 font-mono text-[0.6875rem] text-stone-500">{t.relationships}</figcaption>
       <svg viewBox={`0 0 ${WIDTH} ${height}`} className="mx-auto block w-full max-w-sm" role="img" aria-label={edges.map(e => `${e.from}.${e.column} → ${e.to}`).join(', ')}>
         {links.map(e => {
           const child = boxes.get(e.from)!

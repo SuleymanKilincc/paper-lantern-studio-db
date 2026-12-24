@@ -94,11 +94,11 @@ export function FdClosure() {
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
         {presets.map(p => (
-          <button key={p.join()} onClick={() => setPicked(p)} className="rounded-lg border border-white/10 px-2.5 py-1 font-mono text-[11px] text-stone-400 hover:border-lantern-400/50">
+          <button key={p.join()} onClick={() => setPicked(p)} className="rounded-lg border border-white/10 px-2.5 py-1 font-mono text-[0.6875rem] text-stone-400 hover:border-lantern-400/50">
             {p.join(' + ')}
           </button>
         ))}
-        <button onClick={() => setPicked([])} className="rounded-lg border border-white/10 px-2.5 py-1 text-[11px] text-stone-400 hover:border-lantern-400/50">
+        <button onClick={() => setPicked([])} className="rounded-lg border border-white/10 px-2.5 py-1 text-[0.6875rem] text-stone-400 hover:border-lantern-400/50">
           {c.clear}
         </button>
       </div>

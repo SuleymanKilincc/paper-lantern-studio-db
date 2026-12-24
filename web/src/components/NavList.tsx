@@ -36,7 +36,7 @@ export function NavList({ onNavigate }: { onNavigate?: () => void }) {
     <nav aria-label={t.allDays} className="space-y-5">
       {weeks.map(week => (
         <div key={week}>
-          <p className="mb-1.5 px-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-stone-500">
+          <p className="mb-1.5 px-2.5 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-stone-500">
             {t.week} {week} · {t.weeks[week]}
           </p>
           <ul className="space-y-0.5">
@@ -46,7 +46,7 @@ export function NavList({ onNavigate }: { onNavigate?: () => void }) {
       ))}
       {appendices.length > 0 && (
         <div>
-          <p className="mb-1.5 px-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-stone-500">{t.appendix}</p>
+          <p className="mb-1.5 px-2.5 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-stone-500">{t.appendix}</p>
           <ul className="space-y-0.5">
             {appendices.map(a => item(a.route, a.id.toUpperCase(), a.title[lang].replace(/^[^—]+—\s*/, '')))}
           </ul>

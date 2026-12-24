@@ -43,10 +43,10 @@ export function SectorCards() {
           </p>
           <p className="mt-1.5 font-medium text-stone-100">{s.title}</p>
           <p className="mt-1 text-sm leading-relaxed text-stone-400">{s.text}</p>
-          <p className="mt-3 text-[11px] tracking-wide text-stone-500 uppercase">{label[lang]}</p>
+          <p className="mt-3 text-[0.6875rem] tracking-wide text-stone-500 uppercase">{label[lang]}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {s.tables.map(tb => (
-              <span key={tb} className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[11px] text-lantern-200/90">
+              <span key={tb} className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[0.6875rem] text-lantern-200/90">
                 {tb}
               </span>
             ))}

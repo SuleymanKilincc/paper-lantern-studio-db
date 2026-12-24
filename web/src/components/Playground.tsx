@@ -44,7 +44,7 @@ export function Playground() {
           spellCheck={false}
           rows={5}
           aria-label={t.playground}
-          className="block w-full resize-y bg-transparent px-4 py-3 font-mono text-[13px] leading-relaxed text-stone-100 placeholder:text-stone-600 focus:outline-none"
+          className="block w-full resize-y bg-transparent px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-stone-100 placeholder:text-stone-600 focus:outline-none"
         />
         <div className="flex items-center gap-3 border-t border-white/[0.06] px-3 py-2">
           <button

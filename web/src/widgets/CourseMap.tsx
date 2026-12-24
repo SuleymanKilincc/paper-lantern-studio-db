@@ -30,7 +30,7 @@ export function CourseMap() {
       <div className="space-y-3">
         {weeks.map(week => (
           <div key={week} className="grid items-center gap-x-4 gap-y-1.5 sm:grid-cols-[9.5rem_minmax(0,1fr)]">
-            <p className="font-mono text-[11px] tracking-[0.14em] text-stone-500 uppercase">
+            <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-stone-500 uppercase">
               <span className="mr-1 text-sm" aria-hidden>
                 {weekIcon[week]}
               </span>
@@ -54,9 +54,9 @@ export function CourseMap() {
                       } ${isWritten ? '' : 'opacity-35'}`}
                     >
                       <Lantern lit={lit} size={22} />
-                      <span className="mt-0.5 font-mono text-[10px] text-stone-400 tabular-nums">{r.day}</span>
+                      <span className="mt-0.5 font-mono text-[0.625rem] text-stone-400 tabular-nums">{r.day}</span>
                       {r.crisis && (
-                        <span className="absolute -top-1 -right-1 text-[11px]" aria-hidden>
+                        <span className="absolute -top-1 -right-1 text-[0.6875rem]" aria-hidden>
                           🔥
                         </span>
                       )}
@@ -71,7 +71,7 @@ export function CourseMap() {
       <div className="mt-4 min-h-[5.5rem] rounded-xl border border-white/10 bg-[#14110e] p-4">
         {entry ? (
           <>
-            <p className="font-mono text-[11px] tracking-[0.16em] text-lantern-300/80 uppercase">
+            <p className="font-mono text-[0.6875rem] tracking-[0.16em] text-lantern-300/80 uppercase">
               {t.dayLabel(entry.day)} · {written.has(entry.day) ? (done.has(entry.day) ? c.lit : c.open) : c.soon}
               {entry.crisis && ` · 🔥 ${c.crisis}`}
             </p>
@@ -88,7 +88,7 @@ export function CourseMap() {
         )}
       </div>
 
-      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-stone-500">
+      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] text-stone-500">
         <span className="inline-flex items-center gap-1">
           <Lantern lit size={14} /> {c.lit}
         </span>

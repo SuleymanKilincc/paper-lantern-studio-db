@@ -32,7 +32,7 @@ export function Dialogue({ lines }: { lines: Line[] }) {
                 </span>
               </p>
               <div
-                className={`rounded-2xl border px-4 py-2.5 text-left text-[15px] leading-relaxed text-stone-100 ${right ? 'rounded-br-md' : 'rounded-bl-md'}`}
+                className={`rounded-2xl border px-4 py-2.5 text-left text-[0.9375rem] leading-relaxed text-stone-100 ${right ? 'rounded-br-md' : 'rounded-bl-md'}`}
                 style={{ borderColor: `${c.color}55`, background: `${c.color}14` }}
               >
                 {line.text}
