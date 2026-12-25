@@ -1,7 +1,7 @@
-# Cloudflare reads this file the same way Netlify did. Built files have content-hashed names,
-# so browsers may keep them for a year. PGlite's WebAssembly and data files are several megabytes.
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+# Cloudflare reads this file the same way Netlify did.
+# No long-lived Cache-Control for /assets/. A rule here also lands on the 404 returned while a
+# new version is still spreading, and browsers would keep that "not found" for a year. The
+# default (ask again, 304 if unchanged) is used instead.
 
 /*
   X-Content-Type-Options: nosniff
